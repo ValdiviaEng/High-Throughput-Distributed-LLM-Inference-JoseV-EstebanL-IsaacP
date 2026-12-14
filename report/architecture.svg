@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510">
+  <rect width="1000" height="510" fill="#ffffff"/>
+  <g font-family="Arial, sans-serif" fill="#14243a">
+    <text x="35" y="38" font-size="25" font-weight="bold">Single-node tensor-parallel serving</text>
+    <text x="35" y="64" font-size="15">Iris smoke-tested design; topology and workload measurements are run-specific</text>
+    <rect x="30" y="92" width="940" height="380" rx="14" fill="#f3f7fb" stroke="#8ba1b7" stroke-width="2"/>
+    <text x="52" y="119" font-size="18" font-weight="bold">Slurm allocation: one GPU compute node, one launcher task</text>
+    <rect x="57" y="155" width="230" height="106" rx="8" fill="#e1effc" stroke="#2f74b5"/>
+    <text x="74" y="182" font-size="16" font-weight="bold">CPU load generator</text>
+    <text x="74" y="207" font-size="14">C concurrent HTTP streams</text>
+    <text x="74" y="229" font-size="14">TTFT and token events</text>
+    <rect x="390" y="148" width="267" height="118" rx="8" fill="#e7f4e8" stroke="#4a9661"/>
+    <text x="410" y="175" font-size="16" font-weight="bold">vLLM server + scheduler</text>
+    <text x="410" y="201" font-size="14">Continuous batching; KV block pool</text>
+    <text x="410" y="224" font-size="14">/metrics, waiting and ITL histogram</text>
+    <path d="M288 195 H381" stroke="#315979" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <path d="M390 235 H298" stroke="#315979" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <text x="296" y="185" font-size="13">HTTP</text>
+    <text x="300" y="253" font-size="13">SSE</text>
+    <rect x="306" y="333" width="202" height="88" rx="8" fill="#fff1df" stroke="#ba7a2c"/>
+    <rect x="610" y="333" width="202" height="88" rx="8" fill="#fff1df" stroke="#ba7a2c"/>
+    <text x="325" y="360" font-size="16" font-weight="bold">TP rank 0 → GPU 0</text>
+    <text x="325" y="387" font-size="14">Weight / KV shard</text>
+    <text x="629" y="360" font-size="16" font-weight="bold">TP rank 1 → GPU 1</text>
+    <text x="629" y="387" font-size="14">Weight / KV shard</text>
+    <path d="M472 268 L411 325" stroke="#315979" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <path d="M575 268 L702 325" stroke="#315979" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <path d="M514 378 H603" stroke="#315979" stroke-width="2.5" marker-start="url(#arrowReverse)" marker-end="url(#arrow)"/>
+    <text x="510" y="362" font-size="13">TP collectives</text>
+    <text x="60" y="450" font-size="14">CPU threads: allocated by Slurm; telemetry samples engine, device UUIDs and the step cgroup.</text>
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#315979"/></marker>
+      <marker id="arrowReverse" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M8,0 L0,4 L8,8 Z" fill="#315979"/></marker>
+    </defs>
+  </g>
+</svg>

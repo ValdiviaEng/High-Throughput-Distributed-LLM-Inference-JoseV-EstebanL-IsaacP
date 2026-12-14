@@ -1,0 +1,27 @@
+[model]
+name = "EleutherAI/pythia-1.4b"
+# Replace with an immutable model snapshot path after staging.
+path = ""
+alias = "bench-model"
+max_model_len = 2048
+dtype = "half"
+gpu_memory_utilization = 0.85
+max_num_seqs = 64
+max_num_batched_tokens = 4096
+
+[workload]
+input_tokens = 512
+output_tokens = 128
+seed = 42
+requests = 256
+concurrency = [1, 4, 8, 16]
+tp = [1, 2]
+repeats = 3
+warmup_requests = 4
+request_timeout_seconds = 600
+
+[telemetry]
+interval_seconds = 0.5
+gpu_interval_seconds = 1.0
+startup_timeout_seconds = 600
+drain_timeout_seconds = 60
