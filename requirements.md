@@ -18,6 +18,7 @@ Status snapshot: 2026-12-15. `[x]` means completed with the stated evidence; `[ 
 
 - [x] Pin Pythia 1.4B revision `fedc38a16eea3bd36a96b906d78d11d2ce18ed79`, vLLM 0.10.2 V0 and FP16.
 - [x] Validate Iris runtime and TP=1/2/4 streaming smokes.
+- [x] Original 27-cell TP=1/2 campaign reviewed by a teammate ([campaign-results/review/REVIEW.md](campaign-results/review/REVIEW.md), 2026-12-15): all 27 accepted; the TP=2 cells under a documented criterion because the rank-to-UUID mapping was not logged. Team sign-off of that review is pending. The placement-instrumented replacement (`evidence/baseline-replacement-tp1-tp2/`) records the mapping directly.
 - [x] Frozen releases: both staged releases are byte-identical to commit `c9c7eed`.
 - [x] Matched cohort: 18 cells, three repeats, randomized within repeat blocks, serialized with dependencies, one pinned node. All accepted.
 - [x] TP=4 peak search: 4 single-run cells, one follow-up probe, three-repeat confirmations of the three best settings (9 cells). All accepted. One attempt (job 6537676) failed on a port clash before starting a server and was repeated.
@@ -25,11 +26,12 @@ Status snapshot: 2026-12-15. `[x]` means completed with the stated evidence; `[ 
 - [x] Bounded launcher startup and teardown with recorded evidence; none of the 32 accepted final-benchmark runs needed a forced shutdown. Earlier TP=1/2 runs used the older launcher without this record.
 - [x] Package the reviewed evidence (baseline, Phase 1 sweep, TP=4 N=1,024, final cohorts) with hashes: `python3 evidence/verify-package.py`.
 - [x] 43 local unit and mock-server tests pass. They do not replace GPU or result validation.
+- [x] Fresh-clone check on the development machine: install, 43 tests, evidence hash verification, independent re-derivation and `analyse --same-node` reproduce the 18-cell cohort (6 strong and 6 weak pairs).
+- [ ] Client-side ITL (per-token gaps at the client) for the final cohorts. The engine histogram's 10 ms first bucket makes engine ITL percentiles uninformative at low load (see the campaign review).
 - [ ] Explain the zero-valued HTTP KV gauge. Unresolved; the engine-log workaround is reported with its limits.
 - [ ] Identify the cause of sub-linear scaling and of the throughput plateau (no profiling done).
 - [ ] Peak search for TP=1/2 at larger scheduler limits (not run).
 - [ ] Two-replica layout comparison: experimental code only; its cleanup gate has not passed. Not reported.
-- [x] Fresh-clone check on the development machine: install, 43 tests, evidence hash verification, independent re-derivation and `analyse --same-node` reproduce the 18-cell cohort (6 strong and 6 weak pairs).
 - [ ] Repeat the fresh-clone check on another machine.
 
 ## Completion handoff

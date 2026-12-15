@@ -1,0 +1,6313 @@
+[
+  {
+    "status": "raw_complete",
+    "tp": 1,
+    "scope": "final",
+    "repeat": 1,
+    "concurrency": 16,
+    "count": 256,
+    "manifest_hash": "bf97ad02c38e74d602673adeaba2ab4053cfced8208ca06cb025a29ef2efc4b1",
+    "selected_workload_hash": "0af30cc084574af7ef4fbae48206da228ae15f129f5f867b08cef5ce75a71817",
+    "prefix_workload_hash": "0af30cc084574af7ef4fbae48206da228ae15f129f5f867b08cef5ce75a71817",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797272087.865771,
+    "slurm_job_id": "6533348",
+    "kv_capacity": {
+      "gpu_blocks": 3584,
+      "block_size_tokens": 16,
+      "capacity_tokens": 57344
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 23.623614275,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 1387.0866506094778,
+    "requests_s": 10.836614457886546,
+    "ttft_p50_ms": 261.148365,
+    "ttft_p95_ms": 326.76559225,
+    "tpot_p50_ms": 9.592623031496064,
+    "start_ns": 3312409819783913,
+    "end_ns": 3312433443398188,
+    "start_utc_ns": 1797272089380080979,
+    "end_utc_ns": 1797272113003694350,
+    "wall_clock_skew_ns": 904,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32186.0
+      ],
+      [
+        0.025,
+        32338.0
+      ],
+      [
+        0.05,
+        32338.0
+      ],
+      [
+        0.075,
+        32354.0
+      ],
+      [
+        0.1,
+        32426.0
+      ],
+      [
+        0.15,
+        32458.0
+      ],
+      [
+        0.2,
+        32465.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533348-tp1-c16-r1/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 16,
+      "coverage": 0.9997590800063976,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 5,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:14:51+00:00",
+          "running": 16,
+          "cache_percent": 16.1
+        },
+        {
+          "utc": "2026-12-14T18:14:56+00:00",
+          "running": 16,
+          "cache_percent": 17.9
+        },
+        {
+          "utc": "2026-12-14T18:15:01+00:00",
+          "running": 16,
+          "cache_percent": 15.2
+        },
+        {
+          "utc": "2026-12-14T18:15:06+00:00",
+          "running": 16,
+          "cache_percent": 17.0
+        },
+        {
+          "utc": "2026-12-14T18:15:11+00:00",
+          "running": 16,
+          "cache_percent": 14.3
+        }
+      ],
+      "mean_percent": 16.1,
+      "sampled_peak_percent": 17.9
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 16.62690867010969,
+      "cpu_samples": 24,
+      "memory_mean_mib": 8106.5966796875,
+      "memory_sampled_peak_mib": 8112.8828125
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 23,
+        "memory_mean_mib": 14252.869565217392,
+        "memory_sampled_peak_mib": 14254.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 83.73913043478261
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 2,
+    "scope": "final",
+    "repeat": 1,
+    "concurrency": 8,
+    "count": 256,
+    "manifest_hash": "bf97ad02c38e74d602673adeaba2ab4053cfced8208ca06cb025a29ef2efc4b1",
+    "selected_workload_hash": "0af30cc084574af7ef4fbae48206da228ae15f129f5f867b08cef5ce75a71817",
+    "prefix_workload_hash": "0af30cc084574af7ef4fbae48206da228ae15f129f5f867b08cef5ce75a71817",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797272165.284603,
+    "slurm_job_id": "6533349",
+    "kv_capacity": {
+      "gpu_blocks": 7929,
+      "block_size_tokens": 16,
+      "capacity_tokens": 126864
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 30.086643458,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 1089.1211592194752,
+    "requests_s": 8.50875905640215,
+    "ttft_p50_ms": 120.9654235,
+    "ttft_p95_ms": 126.23530475,
+    "tpot_p50_ms": 6.469582940944882,
+    "start_ns": 3312487681690380,
+    "end_ns": 3312517768333838,
+    "start_utc_ns": 1797272167241987587,
+    "end_utc_ns": 1797272197328629716,
+    "wall_clock_skew_ns": 1329,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32432.0
+      ],
+      [
+        0.025,
+        32432.0
+      ],
+      [
+        0.05,
+        32475.0
+      ],
+      [
+        0.075,
+        32506.0
+      ],
+      [
+        0.1,
+        32512.0
+      ],
+      [
+        0.15,
+        32512.0
+      ],
+      [
+        0.2,
+        32512.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533349-tp2-c8-r1/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 32,
+      "coverage": 0.9998043611276141,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 6,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:16:08+00:00",
+          "running": 8,
+          "cache_percent": 3.9
+        },
+        {
+          "utc": "2026-12-14T18:16:13+00:00",
+          "running": 8,
+          "cache_percent": 3.4
+        },
+        {
+          "utc": "2026-12-14T18:16:19+00:00",
+          "running": 8,
+          "cache_percent": 3.7
+        },
+        {
+          "utc": "2026-12-14T18:16:24+00:00",
+          "running": 8,
+          "cache_percent": 3.9
+        },
+        {
+          "utc": "2026-12-14T18:16:29+00:00",
+          "running": 8,
+          "cache_percent": 3.3
+        },
+        {
+          "utc": "2026-12-14T18:16:34+00:00",
+          "running": 8,
+          "cache_percent": 3.6
+        }
+      ],
+      "mean_percent": 3.6333333333333333,
+      "sampled_peak_percent": 3.9
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.494733854459964,
+      "cpu_samples": 31,
+      "memory_mean_mib": 15634.797127016129,
+      "memory_sampled_peak_mib": 15653.296875
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 29,
+        "memory_mean_mib": 14244.689655172413,
+        "memory_sampled_peak_mib": 14246.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 73.79310344827586
+      },
+      "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394": {
+        "samples": 29,
+        "memory_mean_mib": 14208.0,
+        "memory_sampled_peak_mib": 14208.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 73.55172413793103
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 2,
+    "scope": "final",
+    "repeat": 1,
+    "concurrency": 16,
+    "count": 256,
+    "manifest_hash": "bf97ad02c38e74d602673adeaba2ab4053cfced8208ca06cb025a29ef2efc4b1",
+    "selected_workload_hash": "0af30cc084574af7ef4fbae48206da228ae15f129f5f867b08cef5ce75a71817",
+    "prefix_workload_hash": "0af30cc084574af7ef4fbae48206da228ae15f129f5f867b08cef5ce75a71817",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797272249.6263154,
+    "slurm_job_id": "6533350",
+    "kv_capacity": {
+      "gpu_blocks": 7929,
+      "block_size_tokens": 16,
+      "capacity_tokens": 126864
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 19.495816002,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 1680.7708893353556,
+    "requests_s": 13.131022572932466,
+    "ttft_p50_ms": 199.0914885,
+    "ttft_p95_ms": 236.4740085,
+    "tpot_p50_ms": 7.8665989803149605,
+    "start_ns": 3312571383678625,
+    "end_ns": 3312590879494627,
+    "start_utc_ns": 1797272250943975793,
+    "end_utc_ns": 1797272270439790852,
+    "wall_clock_skew_ns": 943,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32320.0
+      ],
+      [
+        0.025,
+        32320.0
+      ],
+      [
+        0.05,
+        32384.0
+      ],
+      [
+        0.075,
+        32440.0
+      ],
+      [
+        0.1,
+        32448.0
+      ],
+      [
+        0.15,
+        32481.0
+      ],
+      [
+        0.2,
+        32496.0
+      ],
+      [
+        0.3,
+        32496.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533350-tp2-c16-r1/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 16,
+      "coverage": 0.9971805948007326,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 4,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:17:33+00:00",
+          "running": 16,
+          "cache_percent": 6.7
+        },
+        {
+          "utc": "2026-12-14T18:17:38+00:00",
+          "running": 16,
+          "cache_percent": 6.9
+        },
+        {
+          "utc": "2026-12-14T18:17:43+00:00",
+          "running": 16,
+          "cache_percent": 7.3
+        },
+        {
+          "utc": "2026-12-14T18:17:48+00:00",
+          "running": 16,
+          "cache_percent": 7.7
+        }
+      ],
+      "mean_percent": 7.15,
+      "sampled_peak_percent": 7.7
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.70422270579827,
+      "cpu_samples": 20,
+      "memory_mean_mib": 15620.0962890625,
+      "memory_sampled_peak_mib": 15626.3828125
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 19,
+        "memory_mean_mib": 14195.263157894737,
+        "memory_sampled_peak_mib": 14196.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 73.10526315789474
+      },
+      "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394": {
+        "samples": 19,
+        "memory_mean_mib": 14158.0,
+        "memory_sampled_peak_mib": 14158.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 70.21052631578948
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 2,
+    "scope": "final",
+    "repeat": 1,
+    "concurrency": 8,
+    "count": 512,
+    "manifest_hash": "bf97ad02c38e74d602673adeaba2ab4053cfced8208ca06cb025a29ef2efc4b1",
+    "selected_workload_hash": "7d3e41bb889859c1fa707bcfd35e19d7ad456fbba8d2e6d197a26d868fa2e62d",
+    "prefix_workload_hash": "0af30cc084574af7ef4fbae48206da228ae15f129f5f867b08cef5ce75a71817",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797272322.5385928,
+    "slurm_job_id": "6533351",
+    "kv_capacity": {
+      "gpu_blocks": 7929,
+      "block_size_tokens": 16,
+      "capacity_tokens": 126864
+    },
+    "attempted": 512,
+    "completed": 512,
+    "duration_s": 59.325135252,
+    "output_tokens_generated": 65536,
+    "output_tokens_s": 1104.6919610316543,
+    "requests_s": 8.630405945559799,
+    "ttft_p50_ms": 120.104084,
+    "ttft_p95_ms": 126.18956675,
+    "tpot_p50_ms": 6.340423031496063,
+    "start_ns": 3312644955519320,
+    "end_ns": 3312704280654572,
+    "start_utc_ns": 1797272324515817038,
+    "end_utc_ns": 1797272383840950710,
+    "wall_clock_skew_ns": 1580,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        64871.0
+      ],
+      [
+        0.025,
+        64871.0
+      ],
+      [
+        0.05,
+        64928.0
+      ],
+      [
+        0.075,
+        65008.0
+      ],
+      [
+        0.1,
+        65024.0
+      ],
+      [
+        0.15,
+        65024.0
+      ],
+      [
+        0.2,
+        65024.0
+      ],
+      [
+        0.3,
+        65024.0
+      ],
+      [
+        0.4,
+        65024.0
+      ],
+      [
+        0.5,
+        65024.0
+      ],
+      [
+        0.75,
+        65024.0
+      ],
+      [
+        1.0,
+        65024.0
+      ],
+      [
+        2.5,
+        65024.0
+      ],
+      [
+        5.0,
+        65024.0
+      ],
+      [
+        7.5,
+        65024.0
+      ],
+      [
+        10.0,
+        65024.0
+      ],
+      [
+        20.0,
+        65024.0
+      ],
+      [
+        40.0,
+        65024.0
+      ],
+      [
+        80.0,
+        65024.0
+      ],
+      [
+        "+Inf",
+        65024.0
+      ]
+    ],
+    "engine_itl_sample_count": 65024.0,
+    "engine_itl_expected_samples": 65024,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533351-tp2-c8-r1/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 64,
+      "coverage": 0.9998876074033093,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 12,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:18:46+00:00",
+          "running": 8,
+          "cache_percent": 3.9
+        },
+        {
+          "utc": "2026-12-14T18:18:51+00:00",
+          "running": 8,
+          "cache_percent": 3.3
+        },
+        {
+          "utc": "2026-12-14T18:18:56+00:00",
+          "running": 8,
+          "cache_percent": 3.7
+        },
+        {
+          "utc": "2026-12-14T18:19:01+00:00",
+          "running": 8,
+          "cache_percent": 4.0
+        },
+        {
+          "utc": "2026-12-14T18:19:06+00:00",
+          "running": 8,
+          "cache_percent": 3.4
+        },
+        {
+          "utc": "2026-12-14T18:19:11+00:00",
+          "running": 8,
+          "cache_percent": 3.8
+        },
+        {
+          "utc": "2026-12-14T18:19:16+00:00",
+          "running": 8,
+          "cache_percent": 3.3
+        },
+        {
+          "utc": "2026-12-14T18:19:21+00:00",
+          "running": 8,
+          "cache_percent": 3.6
+        },
+        {
+          "utc": "2026-12-14T18:19:26+00:00",
+          "running": 8,
+          "cache_percent": 4.0
+        },
+        {
+          "utc": "2026-12-14T18:19:31+00:00",
+          "running": 8,
+          "cache_percent": 3.5
+        },
+        {
+          "utc": "2026-12-14T18:19:36+00:00",
+          "running": 8,
+          "cache_percent": 3.9
+        },
+        {
+          "utc": "2026-12-14T18:19:41+00:00",
+          "running": 8,
+          "cache_percent": 3.3
+        }
+      ],
+      "mean_percent": 3.6416666666666666,
+      "sampled_peak_percent": 4.0
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.532125169191072,
+      "cpu_samples": 60,
+      "memory_mean_mib": 15641.7427734375,
+      "memory_sampled_peak_mib": 15663.58203125
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 57,
+        "memory_mean_mib": 14191.929824561403,
+        "memory_sampled_peak_mib": 14192.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 76.78947368421052
+      },
+      "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394": {
+        "samples": 57,
+        "memory_mean_mib": 14154.0,
+        "memory_sampled_peak_mib": 14154.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 73.6140350877193
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 2,
+    "scope": "final",
+    "repeat": 1,
+    "concurrency": 4,
+    "count": 256,
+    "manifest_hash": "bf97ad02c38e74d602673adeaba2ab4053cfced8208ca06cb025a29ef2efc4b1",
+    "selected_workload_hash": "0af30cc084574af7ef4fbae48206da228ae15f129f5f867b08cef5ce75a71817",
+    "prefix_workload_hash": "0af30cc084574af7ef4fbae48206da228ae15f129f5f867b08cef5ce75a71817",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797272437.5793529,
+    "slurm_job_id": "6533352",
+    "kv_capacity": {
+      "gpu_blocks": 7929,
+      "block_size_tokens": 16,
+      "capacity_tokens": 126864
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 51.627536655,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 634.7000481346131,
+    "requests_s": 4.958594126051665,
+    "ttft_p50_ms": 66.91591700000001,
+    "ttft_p95_ms": 70.935198,
+    "tpot_p50_ms": 5.8167409015748035,
+    "start_ns": 3312761368737533,
+    "end_ns": 3312812996274188,
+    "start_utc_ns": 1797272440929034676,
+    "end_utc_ns": 1797272492556570433,
+    "wall_clock_skew_ns": 898,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32495.0
+      ],
+      [
+        0.025,
+        32510.0
+      ],
+      [
+        0.05,
+        32512.0
+      ],
+      [
+        0.075,
+        32512.0
+      ],
+      [
+        0.1,
+        32512.0
+      ],
+      [
+        0.15,
+        32512.0
+      ],
+      [
+        0.2,
+        32512.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533352-tp2-c4-r1/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 64,
+      "coverage": 0.9998568304343205,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 11,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:20:41+00:00",
+          "running": 4,
+          "cache_percent": 1.8
+        },
+        {
+          "utc": "2026-12-14T18:20:46+00:00",
+          "running": 4,
+          "cache_percent": 1.9
+        },
+        {
+          "utc": "2026-12-14T18:20:51+00:00",
+          "running": 4,
+          "cache_percent": 2.0
+        },
+        {
+          "utc": "2026-12-14T18:20:56+00:00",
+          "running": 4,
+          "cache_percent": 2.0
+        },
+        {
+          "utc": "2026-12-14T18:21:01+00:00",
+          "running": 4,
+          "cache_percent": 1.7
+        },
+        {
+          "utc": "2026-12-14T18:21:06+00:00",
+          "running": 4,
+          "cache_percent": 1.8
+        },
+        {
+          "utc": "2026-12-14T18:21:11+00:00",
+          "running": 4,
+          "cache_percent": 1.9
+        },
+        {
+          "utc": "2026-12-14T18:21:16+00:00",
+          "running": 4,
+          "cache_percent": 2.0
+        },
+        {
+          "utc": "2026-12-14T18:21:21+00:00",
+          "running": 0,
+          "cache_percent": 0.0
+        },
+        {
+          "utc": "2026-12-14T18:21:26+00:00",
+          "running": 4,
+          "cache_percent": 1.7
+        },
+        {
+          "utc": "2026-12-14T18:21:31+00:00",
+          "running": 4,
+          "cache_percent": 1.8
+        }
+      ],
+      "mean_percent": 1.690909090909091,
+      "sampled_peak_percent": 2.0
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.37730508112111,
+      "cpu_samples": 52,
+      "memory_mean_mib": 15598.923903245191,
+      "memory_sampled_peak_mib": 15619.6796875
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 50,
+        "memory_mean_mib": 14106.0,
+        "memory_sampled_peak_mib": 14106.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 78.32
+      },
+      "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394": {
+        "samples": 50,
+        "memory_mean_mib": 14070.0,
+        "memory_sampled_peak_mib": 14070.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 73.64
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 1,
+    "scope": "final",
+    "repeat": 1,
+    "concurrency": 1,
+    "count": 256,
+    "manifest_hash": "bf97ad02c38e74d602673adeaba2ab4053cfced8208ca06cb025a29ef2efc4b1",
+    "selected_workload_hash": "0af30cc084574af7ef4fbae48206da228ae15f129f5f867b08cef5ce75a71817",
+    "prefix_workload_hash": "0af30cc084574af7ef4fbae48206da228ae15f129f5f867b08cef5ce75a71817",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797272533.766908,
+    "slurm_job_id": "6533353",
+    "kv_capacity": {
+      "gpu_blocks": 3584,
+      "block_size_tokens": 16,
+      "capacity_tokens": 57344
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 195.576731859,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 167.5454932114517,
+    "requests_s": 1.3089491657144665,
+    "ttft_p50_ms": 29.0400895,
+    "ttft_p95_ms": 29.71473075,
+    "tpot_p50_ms": 5.784854712598426,
+    "start_ns": 3312866470979394,
+    "end_ns": 3313062047711253,
+    "start_utc_ns": 1797272546031276584,
+    "end_utc_ns": 1797272741608007439,
+    "wall_clock_skew_ns": 1004,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32512.0
+      ],
+      [
+        0.025,
+        32512.0
+      ],
+      [
+        0.05,
+        32512.0
+      ],
+      [
+        0.075,
+        32512.0
+      ],
+      [
+        0.1,
+        32512.0
+      ],
+      [
+        0.15,
+        32512.0
+      ],
+      [
+        0.2,
+        32512.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533353-tp1-c1-r1/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 387,
+      "coverage": 0.9999716712108473,
+      "mean_percent": 0.9831687440434536,
+      "sampled_peak_percent": 1.1160714285714302
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 39,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:22:28+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:22:33+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:22:38+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:22:43+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:22:48+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:22:53+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:22:58+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:23:03+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:23:08+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:23:13+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:23:18+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:23:23+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:23:28+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:23:33+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:23:38+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:23:43+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:23:48+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:23:53+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:23:58+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:24:03+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:24:08+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:24:13+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:24:18+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:24:23+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:24:28+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:24:33+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:24:38+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:24:43+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:24:48+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:24:53+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:24:58+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:25:03+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:25:08+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:25:13+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:25:18+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:25:23+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:25:28+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:25:33+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:25:38+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        }
+      ],
+      "mean_percent": 1.0102564102564102,
+      "sampled_peak_percent": 1.1
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.998537125550161,
+      "cpu_samples": 196,
+      "memory_mean_mib": 8053.946249202806,
+      "memory_sampled_peak_mib": 8064.6171875
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 189,
+        "memory_mean_mib": 14026.0,
+        "memory_sampled_peak_mib": 14026.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 88.5026455026455
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 1,
+    "scope": "final",
+    "repeat": 1,
+    "concurrency": 8,
+    "count": 256,
+    "manifest_hash": "bf97ad02c38e74d602673adeaba2ab4053cfced8208ca06cb025a29ef2efc4b1",
+    "selected_workload_hash": "0af30cc084574af7ef4fbae48206da228ae15f129f5f867b08cef5ce75a71817",
+    "prefix_workload_hash": "0af30cc084574af7ef4fbae48206da228ae15f129f5f867b08cef5ce75a71817",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797272783.5734508,
+    "slurm_job_id": "6533354",
+    "kv_capacity": {
+      "gpu_blocks": 3584,
+      "block_size_tokens": 16,
+      "capacity_tokens": 57344
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 34.578457613,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 947.6420367483556,
+    "requests_s": 7.403453412096528,
+    "ttft_p50_ms": 162.588837,
+    "ttft_p95_ms": 165.518855,
+    "tpot_p50_ms": 7.231730267716536,
+    "start_ns": 3313106213553776,
+    "end_ns": 3313140792011389,
+    "start_utc_ns": 1797272785773850848,
+    "end_utc_ns": 1797272820352307609,
+    "wall_clock_skew_ns": 852,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32435.0
+      ],
+      [
+        0.025,
+        32435.0
+      ],
+      [
+        0.05,
+        32441.0
+      ],
+      [
+        0.075,
+        32466.0
+      ],
+      [
+        0.1,
+        32487.0
+      ],
+      [
+        0.15,
+        32512.0
+      ],
+      [
+        0.2,
+        32512.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533354-tp1-c8-r1/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 32,
+      "coverage": 0.9997964011559222,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 7,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:26:27+00:00",
+          "running": 8,
+          "cache_percent": 7.6
+        },
+        {
+          "utc": "2026-12-14T18:26:32+00:00",
+          "running": 8,
+          "cache_percent": 8.9
+        },
+        {
+          "utc": "2026-12-14T18:26:37+00:00",
+          "running": 8,
+          "cache_percent": 8.0
+        },
+        {
+          "utc": "2026-12-14T18:26:42+00:00",
+          "running": 8,
+          "cache_percent": 7.4
+        },
+        {
+          "utc": "2026-12-14T18:26:47+00:00",
+          "running": 8,
+          "cache_percent": 8.7
+        },
+        {
+          "utc": "2026-12-14T18:26:52+00:00",
+          "running": 8,
+          "cache_percent": 7.8
+        },
+        {
+          "utc": "2026-12-14T18:26:57+00:00",
+          "running": 8,
+          "cache_percent": 7.1
+        }
+      ],
+      "mean_percent": 7.928571428571429,
+      "sampled_peak_percent": 8.9
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 16.432944525867402,
+      "cpu_samples": 35,
+      "memory_mean_mib": 8087.527232142857,
+      "memory_sampled_peak_mib": 8105.7578125
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 34,
+        "memory_mean_mib": 14353.588235294117,
+        "memory_sampled_peak_mib": 14354.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 86.23529411764706
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 2,
+    "scope": "final",
+    "repeat": 1,
+    "concurrency": 1,
+    "count": 256,
+    "manifest_hash": "bf97ad02c38e74d602673adeaba2ab4053cfced8208ca06cb025a29ef2efc4b1",
+    "selected_workload_hash": "0af30cc084574af7ef4fbae48206da228ae15f129f5f867b08cef5ce75a71817",
+    "prefix_workload_hash": "0af30cc084574af7ef4fbae48206da228ae15f129f5f867b08cef5ce75a71817",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797272872.6157408,
+    "slurm_job_id": "6533355",
+    "kv_capacity": {
+      "gpu_blocks": 7929,
+      "block_size_tokens": 16,
+      "capacity_tokens": 126864
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 172.718467489,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 189.7191451289765,
+    "requests_s": 1.4821808213201288,
+    "ttft_p50_ms": 27.649339,
+    "ttft_p95_ms": 29.18809975,
+    "tpot_p50_ms": 5.140526874015748,
+    "start_ns": 3313204165563649,
+    "end_ns": 3313376884031138,
+    "start_utc_ns": 1797272883725860868,
+    "end_utc_ns": 1797273056444327162,
+    "wall_clock_skew_ns": 1195,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32512.0
+      ],
+      [
+        0.025,
+        32512.0
+      ],
+      [
+        0.05,
+        32512.0
+      ],
+      [
+        0.075,
+        32512.0
+      ],
+      [
+        0.1,
+        32512.0
+      ],
+      [
+        0.15,
+        32512.0
+      ],
+      [
+        0.2,
+        32512.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533355-tp2-c1-r1/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 342,
+      "coverage": 0.9999669776655449,
+      "mean_percent": 0.4407219934739534,
+      "sampled_peak_percent": 0.5044772354647509
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 34,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:28:06+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:28:11+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:28:16+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:28:21+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:28:26+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:28:31+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:28:36+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:28:41+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:28:46+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:28:51+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:28:56+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:29:01+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:29:06+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:29:11+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:29:16+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:29:21+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:29:26+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:29:31+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:29:36+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:29:41+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:29:46+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:29:51+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:29:56+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:30:01+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:30:06+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:30:11+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:30:16+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:30:21+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:30:26+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:30:31+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:30:36+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:30:41+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:30:46+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:30:51+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        }
+      ],
+      "mean_percent": 0.4676470588235294,
+      "sampled_peak_percent": 0.5
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.205904972079724,
+      "cpu_samples": 173,
+      "memory_mean_mib": 15635.645276372832,
+      "memory_sampled_peak_mib": 15655.1015625
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 166,
+        "memory_mean_mib": 14052.0,
+        "memory_sampled_peak_mib": 14052.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 75.57228915662651
+      },
+      "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394": {
+        "samples": 166,
+        "memory_mean_mib": 14018.0,
+        "memory_sampled_peak_mib": 14018.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 71.8433734939759
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 1,
+    "scope": "final",
+    "repeat": 1,
+    "concurrency": 4,
+    "count": 256,
+    "manifest_hash": "bf97ad02c38e74d602673adeaba2ab4053cfced8208ca06cb025a29ef2efc4b1",
+    "selected_workload_hash": "0af30cc084574af7ef4fbae48206da228ae15f129f5f867b08cef5ce75a71817",
+    "prefix_workload_hash": "0af30cc084574af7ef4fbae48206da228ae15f129f5f867b08cef5ce75a71817",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797273098.6995993,
+    "slurm_job_id": "6533356",
+    "kv_capacity": {
+      "gpu_blocks": 3584,
+      "block_size_tokens": 16,
+      "capacity_tokens": 57344
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 57.71250186,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 567.7799253875562,
+    "requests_s": 4.435780667090283,
+    "ttft_p50_ms": 76.7975785,
+    "ttft_p95_ms": 88.6430065,
+    "tpot_p50_ms": 6.478802472440945,
+    "start_ns": 3313422800625496,
+    "end_ns": 3313480513127356,
+    "start_utc_ns": 1797273102360922826,
+    "end_utc_ns": 1797273160073423640,
+    "wall_clock_skew_ns": 1046,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32350.0
+      ],
+      [
+        0.025,
+        32494.0
+      ],
+      [
+        0.05,
+        32506.0
+      ],
+      [
+        0.075,
+        32512.0
+      ],
+      [
+        0.1,
+        32512.0
+      ],
+      [
+        0.15,
+        32512.0
+      ],
+      [
+        0.2,
+        32512.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533356-tp1-c4-r1/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 60,
+      "coverage": 0.968777522132533,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 11,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:31:47+00:00",
+          "running": 4,
+          "cache_percent": 4.0
+        },
+        {
+          "utc": "2026-12-14T18:31:52+00:00",
+          "running": 4,
+          "cache_percent": 3.7
+        },
+        {
+          "utc": "2026-12-14T18:31:57+00:00",
+          "running": 4,
+          "cache_percent": 4.1
+        },
+        {
+          "utc": "2026-12-14T18:32:02+00:00",
+          "running": 4,
+          "cache_percent": 3.7
+        },
+        {
+          "utc": "2026-12-14T18:32:07+00:00",
+          "running": 4,
+          "cache_percent": 4.2
+        },
+        {
+          "utc": "2026-12-14T18:32:12+00:00",
+          "running": 4,
+          "cache_percent": 3.8
+        },
+        {
+          "utc": "2026-12-14T18:32:17+00:00",
+          "running": 4,
+          "cache_percent": 4.4
+        },
+        {
+          "utc": "2026-12-14T18:32:22+00:00",
+          "running": 4,
+          "cache_percent": 3.9
+        },
+        {
+          "utc": "2026-12-14T18:32:27+00:00",
+          "running": 4,
+          "cache_percent": 4.5
+        },
+        {
+          "utc": "2026-12-14T18:32:32+00:00",
+          "running": 4,
+          "cache_percent": 4.0
+        },
+        {
+          "utc": "2026-12-14T18:32:37+00:00",
+          "running": 4,
+          "cache_percent": 3.6
+        }
+      ],
+      "mean_percent": 3.9909090909090907,
+      "sampled_peak_percent": 4.5
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 16.312050809110016,
+      "cpu_samples": 58,
+      "memory_mean_mib": 8069.143049568966,
+      "memory_sampled_peak_mib": 8083.6875
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 56,
+        "memory_mean_mib": 14136.0,
+        "memory_sampled_peak_mib": 14136.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 87.55357142857143
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 1,
+    "scope": "final",
+    "repeat": 2,
+    "concurrency": 4,
+    "count": 256,
+    "manifest_hash": "5909955ecebef5048e37e1a1c493d5691b594ef68e3cc107f7deda2b48959ccf",
+    "selected_workload_hash": "7cdcf05cbe83fd2e708e178f406d25f2f4d443b5270f245b041e6ed26884c721",
+    "prefix_workload_hash": "7cdcf05cbe83fd2e708e178f406d25f2f4d443b5270f245b041e6ed26884c721",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797273201.0755584,
+    "slurm_job_id": "6533357",
+    "kv_capacity": {
+      "gpu_blocks": 3584,
+      "block_size_tokens": 16,
+      "capacity_tokens": 57344
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 57.767958039,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 567.2348670845842,
+    "requests_s": 4.431522399098314,
+    "ttft_p50_ms": 76.6894185,
+    "ttft_p95_ms": 88.13574825,
+    "tpot_p50_ms": 6.4900344133858265,
+    "start_ns": 3313525139590511,
+    "end_ns": 3313582907548550,
+    "start_utc_ns": 1797273204699888104,
+    "end_utc_ns": 1797273262467844745,
+    "wall_clock_skew_ns": 1398,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32338.0
+      ],
+      [
+        0.025,
+        32506.0
+      ],
+      [
+        0.05,
+        32509.0
+      ],
+      [
+        0.075,
+        32512.0
+      ],
+      [
+        0.1,
+        32512.0
+      ],
+      [
+        0.15,
+        32512.0
+      ],
+      [
+        0.2,
+        32512.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533357-tp1-c4-r2/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 61,
+      "coverage": 0.9839516410226217,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 12,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:33:25+00:00",
+          "running": 4,
+          "cache_percent": 4.4
+        },
+        {
+          "utc": "2026-12-14T18:33:30+00:00",
+          "running": 4,
+          "cache_percent": 3.9
+        },
+        {
+          "utc": "2026-12-14T18:33:35+00:00",
+          "running": 4,
+          "cache_percent": 4.5
+        },
+        {
+          "utc": "2026-12-14T18:33:40+00:00",
+          "running": 4,
+          "cache_percent": 4.0
+        },
+        {
+          "utc": "2026-12-14T18:33:45+00:00",
+          "running": 0,
+          "cache_percent": 0.0
+        },
+        {
+          "utc": "2026-12-14T18:33:50+00:00",
+          "running": 4,
+          "cache_percent": 4.1
+        },
+        {
+          "utc": "2026-12-14T18:33:55+00:00",
+          "running": 4,
+          "cache_percent": 3.7
+        },
+        {
+          "utc": "2026-12-14T18:34:00+00:00",
+          "running": 4,
+          "cache_percent": 4.1
+        },
+        {
+          "utc": "2026-12-14T18:34:05+00:00",
+          "running": 4,
+          "cache_percent": 3.7
+        },
+        {
+          "utc": "2026-12-14T18:34:10+00:00",
+          "running": 4,
+          "cache_percent": 4.2
+        },
+        {
+          "utc": "2026-12-14T18:34:15+00:00",
+          "running": 4,
+          "cache_percent": 3.8
+        },
+        {
+          "utc": "2026-12-14T18:34:20+00:00",
+          "running": 4,
+          "cache_percent": 4.4
+        }
+      ],
+      "mean_percent": 3.7333333333333334,
+      "sampled_peak_percent": 4.5
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 16.2087894731368,
+      "cpu_samples": 58,
+      "memory_mean_mib": 8059.115571120689,
+      "memory_sampled_peak_mib": 8065.19921875
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 56,
+        "memory_mean_mib": 14136.0,
+        "memory_sampled_peak_mib": 14136.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 87.41071428571429
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 1,
+    "scope": "final",
+    "repeat": 2,
+    "concurrency": 8,
+    "count": 256,
+    "manifest_hash": "5909955ecebef5048e37e1a1c493d5691b594ef68e3cc107f7deda2b48959ccf",
+    "selected_workload_hash": "7cdcf05cbe83fd2e708e178f406d25f2f4d443b5270f245b041e6ed26884c721",
+    "prefix_workload_hash": "7cdcf05cbe83fd2e708e178f406d25f2f4d443b5270f245b041e6ed26884c721",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797273304.7434068,
+    "slurm_job_id": "6533358",
+    "kv_capacity": {
+      "gpu_blocks": 3584,
+      "block_size_tokens": 16,
+      "capacity_tokens": 57344
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 34.997130459,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 936.3053361871631,
+    "requests_s": 7.314885438962212,
+    "ttft_p50_ms": 163.21081750000002,
+    "ttft_p95_ms": 166.32535274999998,
+    "tpot_p50_ms": 7.36650255511811,
+    "start_ns": 3313627421769553,
+    "end_ns": 3313662418900012,
+    "start_utc_ns": 1797273306982066723,
+    "end_utc_ns": 1797273341979196261,
+    "wall_clock_skew_ns": 921,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32438.0
+      ],
+      [
+        0.025,
+        32438.0
+      ],
+      [
+        0.05,
+        32438.0
+      ],
+      [
+        0.075,
+        32452.0
+      ],
+      [
+        0.1,
+        32476.0
+      ],
+      [
+        0.15,
+        32512.0
+      ],
+      [
+        0.2,
+        32512.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533358-tp1-c8-r2/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 32,
+      "coverage": 0.9998275300883005,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 7,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:35:08+00:00",
+          "running": 8,
+          "cache_percent": 7.4
+        },
+        {
+          "utc": "2026-12-14T18:35:13+00:00",
+          "running": 8,
+          "cache_percent": 8.5
+        },
+        {
+          "utc": "2026-12-14T18:35:18+00:00",
+          "running": 8,
+          "cache_percent": 7.6
+        },
+        {
+          "utc": "2026-12-14T18:35:23+00:00",
+          "running": 8,
+          "cache_percent": 8.7
+        },
+        {
+          "utc": "2026-12-14T18:35:28+00:00",
+          "running": 8,
+          "cache_percent": 7.8
+        },
+        {
+          "utc": "2026-12-14T18:35:33+00:00",
+          "running": 8,
+          "cache_percent": 7.1
+        },
+        {
+          "utc": "2026-12-14T18:35:38+00:00",
+          "running": 8,
+          "cache_percent": 8.3
+        }
+      ],
+      "mean_percent": 7.914285714285715,
+      "sampled_peak_percent": 8.7
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 16.44159823300609,
+      "cpu_samples": 35,
+      "memory_mean_mib": 8060.978348214286,
+      "memory_sampled_peak_mib": 8066.71484375
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 34,
+        "memory_mean_mib": 14353.764705882353,
+        "memory_sampled_peak_mib": 14354.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 85.0
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 1,
+    "scope": "final",
+    "repeat": 2,
+    "concurrency": 16,
+    "count": 256,
+    "manifest_hash": "5909955ecebef5048e37e1a1c493d5691b594ef68e3cc107f7deda2b48959ccf",
+    "selected_workload_hash": "7cdcf05cbe83fd2e708e178f406d25f2f4d443b5270f245b041e6ed26884c721",
+    "prefix_workload_hash": "7cdcf05cbe83fd2e708e178f406d25f2f4d443b5270f245b041e6ed26884c721",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797273383.9199235,
+    "slurm_job_id": "6533359",
+    "kv_capacity": {
+      "gpu_blocks": 3584,
+      "block_size_tokens": 16,
+      "capacity_tokens": 57344
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 23.247421997,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 1409.5326356715423,
+    "requests_s": 11.011973716183924,
+    "ttft_p50_ms": 248.2519585,
+    "ttft_p95_ms": 325.83197375000003,
+    "tpot_p50_ms": 9.478895755905512,
+    "start_ns": 3313705846855132,
+    "end_ns": 3313729094277129,
+    "start_utc_ns": 1797273385407152812,
+    "end_utc_ns": 1797273408654573301,
+    "wall_clock_skew_ns": 1508,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32230.0
+      ],
+      [
+        0.025,
+        32333.0
+      ],
+      [
+        0.05,
+        32333.0
+      ],
+      [
+        0.075,
+        32341.0
+      ],
+      [
+        0.1,
+        32445.0
+      ],
+      [
+        0.15,
+        32461.0
+      ],
+      [
+        0.2,
+        32461.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533359-tp1-c16-r2/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 16,
+      "coverage": 0.9997325350311617,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 5,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:36:27+00:00",
+          "running": 16,
+          "cache_percent": 14.7
+        },
+        {
+          "utc": "2026-12-14T18:36:32+00:00",
+          "running": 16,
+          "cache_percent": 17.0
+        },
+        {
+          "utc": "2026-12-14T18:36:37+00:00",
+          "running": 16,
+          "cache_percent": 14.7
+        },
+        {
+          "utc": "2026-12-14T18:36:42+00:00",
+          "running": 16,
+          "cache_percent": 16.5
+        },
+        {
+          "utc": "2026-12-14T18:36:47+00:00",
+          "running": 16,
+          "cache_percent": 14.3
+        }
+      ],
+      "mean_percent": 15.44,
+      "sampled_peak_percent": 17.0
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 16.659787976915037,
+      "cpu_samples": 24,
+      "memory_mean_mib": 8089.548665364583,
+      "memory_sampled_peak_mib": 8095.4609375
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 23,
+        "memory_mean_mib": 14253.652173913044,
+        "memory_sampled_peak_mib": 14254.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 85.6086956521739
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 2,
+    "scope": "final",
+    "repeat": 2,
+    "concurrency": 8,
+    "count": 256,
+    "manifest_hash": "5909955ecebef5048e37e1a1c493d5691b594ef68e3cc107f7deda2b48959ccf",
+    "selected_workload_hash": "7cdcf05cbe83fd2e708e178f406d25f2f4d443b5270f245b041e6ed26884c721",
+    "prefix_workload_hash": "7cdcf05cbe83fd2e708e178f406d25f2f4d443b5270f245b041e6ed26884c721",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797273460.9653375,
+    "slurm_job_id": "6533360",
+    "kv_capacity": {
+      "gpu_blocks": 7929,
+      "block_size_tokens": 16,
+      "capacity_tokens": 126864
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 29.490021916,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 1111.1554984033942,
+    "requests_s": 8.680902331276517,
+    "ttft_p50_ms": 116.5195595,
+    "ttft_p95_ms": 123.24411675,
+    "tpot_p50_ms": 6.3293393385826775,
+    "start_ns": 3313783371215262,
+    "end_ns": 3313812861237178,
+    "start_utc_ns": 1797273462931512404,
+    "end_utc_ns": 1797273492421533323,
+    "wall_clock_skew_ns": 997,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32424.0
+      ],
+      [
+        0.025,
+        32424.0
+      ],
+      [
+        0.05,
+        32444.0
+      ],
+      [
+        0.075,
+        32507.0
+      ],
+      [
+        0.1,
+        32512.0
+      ],
+      [
+        0.15,
+        32512.0
+      ],
+      [
+        0.2,
+        32512.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533360-tp2-c8-r2/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 32,
+      "coverage": 0.9997886984954522,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 6,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:37:44+00:00",
+          "running": 8,
+          "cache_percent": 3.8
+        },
+        {
+          "utc": "2026-12-14T18:37:49+00:00",
+          "running": 8,
+          "cache_percent": 3.3
+        },
+        {
+          "utc": "2026-12-14T18:37:54+00:00",
+          "running": 8,
+          "cache_percent": 3.7
+        },
+        {
+          "utc": "2026-12-14T18:37:59+00:00",
+          "running": 8,
+          "cache_percent": 3.2
+        },
+        {
+          "utc": "2026-12-14T18:38:04+00:00",
+          "running": 8,
+          "cache_percent": 3.6
+        },
+        {
+          "utc": "2026-12-14T18:38:09+00:00",
+          "running": 8,
+          "cache_percent": 4.0
+        }
+      ],
+      "mean_percent": 3.6,
+      "sampled_peak_percent": 4.0
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.548826587006703,
+      "cpu_samples": 30,
+      "memory_mean_mib": 15613.643098958333,
+      "memory_sampled_peak_mib": 15619.35546875
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 29,
+        "memory_mean_mib": 14182.0,
+        "memory_sampled_peak_mib": 14182.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 77.13793103448276
+      },
+      "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394": {
+        "samples": 29,
+        "memory_mean_mib": 14144.0,
+        "memory_sampled_peak_mib": 14144.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 73.75862068965517
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 2,
+    "scope": "final",
+    "repeat": 2,
+    "concurrency": 16,
+    "count": 256,
+    "manifest_hash": "5909955ecebef5048e37e1a1c493d5691b594ef68e3cc107f7deda2b48959ccf",
+    "selected_workload_hash": "7cdcf05cbe83fd2e708e178f406d25f2f4d443b5270f245b041e6ed26884c721",
+    "prefix_workload_hash": "7cdcf05cbe83fd2e708e178f406d25f2f4d443b5270f245b041e6ed26884c721",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797273544.5775177,
+    "slurm_job_id": "6533361",
+    "kv_capacity": {
+      "gpu_blocks": 7929,
+      "block_size_tokens": 16,
+      "capacity_tokens": 126864
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 19.181493102,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 1708.3133114691354,
+    "requests_s": 13.34619774585262,
+    "ttft_p50_ms": 196.1402025,
+    "ttft_p95_ms": 237.809849,
+    "tpot_p50_ms": 7.736359633858267,
+    "start_ns": 3313866298905040,
+    "end_ns": 3313885480398142,
+    "start_utc_ns": 1797273545859202071,
+    "end_utc_ns": 1797273565040694326,
+    "wall_clock_skew_ns": 847,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32295.0
+      ],
+      [
+        0.025,
+        32311.0
+      ],
+      [
+        0.05,
+        32359.0
+      ],
+      [
+        0.075,
+        32431.0
+      ],
+      [
+        0.1,
+        32439.0
+      ],
+      [
+        0.15,
+        32439.0
+      ],
+      [
+        0.2,
+        32496.0
+      ],
+      [
+        0.3,
+        32496.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533361-tp2-c16-r2/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 16,
+      "coverage": 0.9979616452279242,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 4,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:39:08+00:00",
+          "running": 16,
+          "cache_percent": 7.9
+        },
+        {
+          "utc": "2026-12-14T18:39:13+00:00",
+          "running": 16,
+          "cache_percent": 6.5
+        },
+        {
+          "utc": "2026-12-14T18:39:18+00:00",
+          "running": 16,
+          "cache_percent": 7.1
+        },
+        {
+          "utc": "2026-12-14T18:39:23+00:00",
+          "running": 16,
+          "cache_percent": 6.9
+        }
+      ],
+      "mean_percent": 7.1,
+      "sampled_peak_percent": 7.9
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.66914011348038,
+      "cpu_samples": 20,
+      "memory_mean_mib": 15641.446875,
+      "memory_sampled_peak_mib": 15648.7578125
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 19,
+        "memory_mean_mib": 14195.578947368422,
+        "memory_sampled_peak_mib": 14196.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 70.52631578947368
+      },
+      "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394": {
+        "samples": 19,
+        "memory_mean_mib": 14158.0,
+        "memory_sampled_peak_mib": 14158.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 67.15789473684211
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 2,
+    "scope": "final",
+    "repeat": 2,
+    "concurrency": 8,
+    "count": 512,
+    "manifest_hash": "5909955ecebef5048e37e1a1c493d5691b594ef68e3cc107f7deda2b48959ccf",
+    "selected_workload_hash": "ea78d2c1e7492d974c23ca3fcaae8e2fa2cc70cc69dd1cbe877888d559fbf720",
+    "prefix_workload_hash": "7cdcf05cbe83fd2e708e178f406d25f2f4d443b5270f245b041e6ed26884c721",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797273617.2511494,
+    "slurm_job_id": "6533362",
+    "kv_capacity": {
+      "gpu_blocks": 7929,
+      "block_size_tokens": 16,
+      "capacity_tokens": 126864
+    },
+    "attempted": 512,
+    "completed": 512,
+    "duration_s": 59.659265323,
+    "output_tokens_generated": 65536,
+    "output_tokens_s": 1098.5049789866316,
+    "requests_s": 8.58207014833306,
+    "ttft_p50_ms": 119.2452255,
+    "ttft_p95_ms": 123.1758414,
+    "tpot_p50_ms": 6.459418988188977,
+    "start_ns": 3313939680573581,
+    "end_ns": 3313999339838904,
+    "start_utc_ns": 1797273619240870748,
+    "end_utc_ns": 1797273678900135007,
+    "wall_clock_skew_ns": 1064,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        64865.0
+      ],
+      [
+        0.025,
+        64879.0
+      ],
+      [
+        0.05,
+        64929.0
+      ],
+      [
+        0.075,
+        65011.0
+      ],
+      [
+        0.1,
+        65024.0
+      ],
+      [
+        0.15,
+        65024.0
+      ],
+      [
+        0.2,
+        65024.0
+      ],
+      [
+        0.3,
+        65024.0
+      ],
+      [
+        0.4,
+        65024.0
+      ],
+      [
+        0.5,
+        65024.0
+      ],
+      [
+        0.75,
+        65024.0
+      ],
+      [
+        1.0,
+        65024.0
+      ],
+      [
+        2.5,
+        65024.0
+      ],
+      [
+        5.0,
+        65024.0
+      ],
+      [
+        7.5,
+        65024.0
+      ],
+      [
+        10.0,
+        65024.0
+      ],
+      [
+        20.0,
+        65024.0
+      ],
+      [
+        40.0,
+        65024.0
+      ],
+      [
+        80.0,
+        65024.0
+      ],
+      [
+        "+Inf",
+        65024.0
+      ]
+    ],
+    "engine_itl_sample_count": 65024.0,
+    "engine_itl_expected_samples": 65024,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533362-tp2-c8-r2/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 64,
+      "coverage": 0.9999001878087542,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 12,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:40:20+00:00",
+          "running": 8,
+          "cache_percent": 3.8
+        },
+        {
+          "utc": "2026-12-14T18:40:25+00:00",
+          "running": 8,
+          "cache_percent": 3.3
+        },
+        {
+          "utc": "2026-12-14T18:40:30+00:00",
+          "running": 8,
+          "cache_percent": 3.7
+        },
+        {
+          "utc": "2026-12-14T18:40:35+00:00",
+          "running": 8,
+          "cache_percent": 4.0
+        },
+        {
+          "utc": "2026-12-14T18:40:40+00:00",
+          "running": 8,
+          "cache_percent": 3.4
+        },
+        {
+          "utc": "2026-12-14T18:40:45+00:00",
+          "running": 8,
+          "cache_percent": 3.8
+        },
+        {
+          "utc": "2026-12-14T18:40:50+00:00",
+          "running": 8,
+          "cache_percent": 3.3
+        },
+        {
+          "utc": "2026-12-14T18:40:55+00:00",
+          "running": 8,
+          "cache_percent": 3.5
+        },
+        {
+          "utc": "2026-12-14T18:41:00+00:00",
+          "running": 8,
+          "cache_percent": 3.8
+        },
+        {
+          "utc": "2026-12-14T18:41:05+00:00",
+          "running": 8,
+          "cache_percent": 3.3
+        },
+        {
+          "utc": "2026-12-14T18:41:10+00:00",
+          "running": 8,
+          "cache_percent": 3.5
+        },
+        {
+          "utc": "2026-12-14T18:41:15+00:00",
+          "running": 8,
+          "cache_percent": 3.9
+        }
+      ],
+      "mean_percent": 3.6083333333333334,
+      "sampled_peak_percent": 4.0
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.584027482628892,
+      "cpu_samples": 60,
+      "memory_mean_mib": 15612.790299479168,
+      "memory_sampled_peak_mib": 15624.10546875
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 58,
+        "memory_mean_mib": 14245.931034482759,
+        "memory_sampled_peak_mib": 14246.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 77.87931034482759
+      },
+      "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394": {
+        "samples": 58,
+        "memory_mean_mib": 14208.0,
+        "memory_sampled_peak_mib": 14208.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 72.13793103448276
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 2,
+    "scope": "final",
+    "repeat": 2,
+    "concurrency": 4,
+    "count": 256,
+    "manifest_hash": "5909955ecebef5048e37e1a1c493d5691b594ef68e3cc107f7deda2b48959ccf",
+    "selected_workload_hash": "7cdcf05cbe83fd2e708e178f406d25f2f4d443b5270f245b041e6ed26884c721",
+    "prefix_workload_hash": "7cdcf05cbe83fd2e708e178f406d25f2f4d443b5270f245b041e6ed26884c721",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797273731.1310377,
+    "slurm_job_id": "6533364",
+    "kv_capacity": {
+      "gpu_blocks": 7929,
+      "block_size_tokens": 16,
+      "capacity_tokens": 126864
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 51.559590437,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 635.5364680415528,
+    "requests_s": 4.965128656574631,
+    "ttft_p50_ms": 65.391643,
+    "ttft_p95_ms": 70.000382,
+    "tpot_p50_ms": 5.798854181102362,
+    "start_ns": 3314054933999177,
+    "end_ns": 3314106493589614,
+    "start_utc_ns": 1797273734494296588,
+    "end_utc_ns": 1797273786053885870,
+    "wall_clock_skew_ns": 1155,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32479.0
+      ],
+      [
+        0.025,
+        32507.0
+      ],
+      [
+        0.05,
+        32512.0
+      ],
+      [
+        0.075,
+        32512.0
+      ],
+      [
+        0.1,
+        32512.0
+      ],
+      [
+        0.15,
+        32512.0
+      ],
+      [
+        0.2,
+        32512.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533364-tp2-c4-r2/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 64,
+      "coverage": 0.9998691752796555,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 10,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:42:19+00:00",
+          "running": 4,
+          "cache_percent": 1.7
+        },
+        {
+          "utc": "2026-12-14T18:42:24+00:00",
+          "running": 4,
+          "cache_percent": 1.9
+        },
+        {
+          "utc": "2026-12-14T18:42:29+00:00",
+          "running": 4,
+          "cache_percent": 2.0
+        },
+        {
+          "utc": "2026-12-14T18:42:34+00:00",
+          "running": 4,
+          "cache_percent": 2.0
+        },
+        {
+          "utc": "2026-12-14T18:42:39+00:00",
+          "running": 4,
+          "cache_percent": 1.6
+        },
+        {
+          "utc": "2026-12-14T18:42:44+00:00",
+          "running": 4,
+          "cache_percent": 1.8
+        },
+        {
+          "utc": "2026-12-14T18:42:49+00:00",
+          "running": 4,
+          "cache_percent": 1.9
+        },
+        {
+          "utc": "2026-12-14T18:42:54+00:00",
+          "running": 4,
+          "cache_percent": 2.0
+        },
+        {
+          "utc": "2026-12-14T18:42:59+00:00",
+          "running": 4,
+          "cache_percent": 1.6
+        },
+        {
+          "utc": "2026-12-14T18:43:04+00:00",
+          "running": 4,
+          "cache_percent": 1.8
+        }
+      ],
+      "mean_percent": 1.83,
+      "sampled_peak_percent": 2.0
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.426650020735462,
+      "cpu_samples": 52,
+      "memory_mean_mib": 15595.887319711539,
+      "memory_sampled_peak_mib": 15601.46484375
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 50,
+        "memory_mean_mib": 14106.0,
+        "memory_sampled_peak_mib": 14106.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 77.94
+      },
+      "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394": {
+        "samples": 50,
+        "memory_mean_mib": 14070.0,
+        "memory_sampled_peak_mib": 14070.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 73.42
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 1,
+    "scope": "final",
+    "repeat": 2,
+    "concurrency": 1,
+    "count": 256,
+    "manifest_hash": "5909955ecebef5048e37e1a1c493d5691b594ef68e3cc107f7deda2b48959ccf",
+    "selected_workload_hash": "7cdcf05cbe83fd2e708e178f406d25f2f4d443b5270f245b041e6ed26884c721",
+    "prefix_workload_hash": "7cdcf05cbe83fd2e708e178f406d25f2f4d443b5270f245b041e6ed26884c721",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797273828.212043,
+    "slurm_job_id": "6533368",
+    "kv_capacity": {
+      "gpu_blocks": 3584,
+      "block_size_tokens": 16,
+      "capacity_tokens": 57344
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 195.703235085,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 167.4371912440172,
+    "requests_s": 1.3081030565938845,
+    "ttft_p50_ms": 29.0610115,
+    "ttft_p95_ms": 29.80130575,
+    "tpot_p50_ms": 5.788686594488189,
+    "start_ns": 3314160931401815,
+    "end_ns": 3314356634636900,
+    "start_utc_ns": 1797273840491699525,
+    "end_utc_ns": 1797274036194933136,
+    "wall_clock_skew_ns": 1474,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32512.0
+      ],
+      [
+        0.025,
+        32512.0
+      ],
+      [
+        0.05,
+        32512.0
+      ],
+      [
+        0.075,
+        32512.0
+      ],
+      [
+        0.1,
+        32512.0
+      ],
+      [
+        0.15,
+        32512.0
+      ],
+      [
+        0.2,
+        32512.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533368-tp1-c1-r2/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 387,
+      "coverage": 0.9999689201049877,
+      "mean_percent": 0.9819617868855548,
+      "sampled_peak_percent": 1.1160714285714302
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 39,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:44:01+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:44:06+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:44:11+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:44:16+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:44:21+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:44:26+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:44:31+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:44:36+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:44:41+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:44:46+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:44:51+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:44:56+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:45:01+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:45:06+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:45:11+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:45:16+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:45:21+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:45:26+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:45:31+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:45:36+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:45:41+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:45:46+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:45:51+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:45:56+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:46:01+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:46:06+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:46:11+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:46:16+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:46:21+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:46:26+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:46:31+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:46:36+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:46:41+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:46:46+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:46:51+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T18:46:56+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:47:01+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T18:47:06+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T18:47:11+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        }
+      ],
+      "mean_percent": 1.005128205128205,
+      "sampled_peak_percent": 1.1
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.746054551698625,
+      "cpu_samples": 196,
+      "memory_mean_mib": 8078.378547512755,
+      "memory_sampled_peak_mib": 8096.30078125
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 190,
+        "memory_mean_mib": 14026.0,
+        "memory_sampled_peak_mib": 14026.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 88.30526315789474
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 2,
+    "scope": "final",
+    "repeat": 2,
+    "concurrency": 1,
+    "count": 256,
+    "manifest_hash": "5909955ecebef5048e37e1a1c493d5691b594ef68e3cc107f7deda2b48959ccf",
+    "selected_workload_hash": "7cdcf05cbe83fd2e708e178f406d25f2f4d443b5270f245b041e6ed26884c721",
+    "prefix_workload_hash": "7cdcf05cbe83fd2e708e178f406d25f2f4d443b5270f245b041e6ed26884c721",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797274088.4380372,
+    "slurm_job_id": "6533369",
+    "kv_capacity": {
+      "gpu_blocks": 7929,
+      "block_size_tokens": 16,
+      "capacity_tokens": 126864
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 174.697473631,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 187.56997064086522,
+    "requests_s": 1.4653903956317595,
+    "ttft_p50_ms": 27.768666,
+    "ttft_p95_ms": 29.372110499999998,
+    "tpot_p50_ms": 5.151882039370079,
+    "start_ns": 3314419966604722,
+    "end_ns": 3314594664078353,
+    "start_utc_ns": 1797274099526901899,
+    "end_utc_ns": 1797274274224374499,
+    "wall_clock_skew_ns": 1031,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32512.0
+      ],
+      [
+        0.025,
+        32512.0
+      ],
+      [
+        0.05,
+        32512.0
+      ],
+      [
+        0.075,
+        32512.0
+      ],
+      [
+        0.1,
+        32512.0
+      ],
+      [
+        0.15,
+        32512.0
+      ],
+      [
+        0.2,
+        32512.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533369-tp2-c1-r2/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 346,
+      "coverage": 0.9999676337219854,
+      "mean_percent": 0.4396529385420003,
+      "sampled_peak_percent": 0.5044772354647509
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 35,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:48:21+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:48:26+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:48:31+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:48:36+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:48:41+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:48:46+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:48:51+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:48:56+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:49:01+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:49:06+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:49:11+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:49:16+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:49:21+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:49:26+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:49:31+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:49:36+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:49:41+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:49:46+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:49:51+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:49:56+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:50:01+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:50:06+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:50:11+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:50:16+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:50:21+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:50:26+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:50:31+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:50:36+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:50:42+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:50:47+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:50:52+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:50:57+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:51:02+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:51:07+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:51:12+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        }
+      ],
+      "mean_percent": 0.4685714285714286,
+      "sampled_peak_percent": 0.5
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.219027864461035,
+      "cpu_samples": 175,
+      "memory_mean_mib": 15599.611830357142,
+      "memory_sampled_peak_mib": 15617.29296875
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 168,
+        "memory_mean_mib": 14052.0,
+        "memory_sampled_peak_mib": 14052.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 73.11904761904762
+      },
+      "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394": {
+        "samples": 168,
+        "memory_mean_mib": 14018.0,
+        "memory_sampled_peak_mib": 14018.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 71.36309523809524
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 2,
+    "scope": "final",
+    "repeat": 3,
+    "concurrency": 1,
+    "count": 256,
+    "manifest_hash": "e17ceee7e7035352440ced6b0a89c0add5f4a7c0f16a10231b719e67bc9359c6",
+    "selected_workload_hash": "b49f375e77c4f01ecceb33789aa620b2c98576cf677ce111e7a998505ad7dfbf",
+    "prefix_workload_hash": "b49f375e77c4f01ecceb33789aa620b2c98576cf677ce111e7a998505ad7dfbf",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797274326.548737,
+    "slurm_job_id": "6533370",
+    "kv_capacity": {
+      "gpu_blocks": 7929,
+      "block_size_tokens": 16,
+      "capacity_tokens": 126864
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 172.464484684,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 189.99853830798577,
+    "requests_s": 1.4843635805311388,
+    "ttft_p50_ms": 28.170268,
+    "ttft_p95_ms": 31.68213375,
+    "tpot_p50_ms": 5.044222267716536,
+    "start_ns": 3314657746780397,
+    "end_ns": 3314830211265081,
+    "start_utc_ns": 1797274337307077688,
+    "end_utc_ns": 1797274509771561358,
+    "wall_clock_skew_ns": 1014,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32504.0
+      ],
+      [
+        0.025,
+        32512.0
+      ],
+      [
+        0.05,
+        32512.0
+      ],
+      [
+        0.075,
+        32512.0
+      ],
+      [
+        0.1,
+        32512.0
+      ],
+      [
+        0.15,
+        32512.0
+      ],
+      [
+        0.2,
+        32512.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533370-tp2-c1-r3/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 341,
+      "coverage": 0.9999677617046189,
+      "mean_percent": 0.4377554710487605,
+      "sampled_peak_percent": 0.5044772354647509
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 34,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:52:20+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:52:25+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:52:30+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:52:35+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:52:40+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:52:45+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:52:50+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:52:55+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:53:00+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:53:05+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:53:10+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:53:15+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:53:20+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:53:25+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:53:30+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:53:35+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:53:40+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:53:45+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:53:50+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:53:55+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:54:00+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:54:05+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:54:10+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:54:15+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:54:20+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:54:25+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:54:30+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:54:35+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:54:40+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:54:45+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:54:50+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:54:55+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        },
+        {
+          "utc": "2026-12-14T18:55:00+00:00",
+          "running": 1,
+          "cache_percent": 0.5
+        },
+        {
+          "utc": "2026-12-14T18:55:05+00:00",
+          "running": 1,
+          "cache_percent": 0.4
+        }
+      ],
+      "mean_percent": 0.45,
+      "sampled_peak_percent": 0.5
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.248144848044557,
+      "cpu_samples": 173,
+      "memory_mean_mib": 15625.578802384392,
+      "memory_sampled_peak_mib": 15643.05078125
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 166,
+        "memory_mean_mib": 14052.0,
+        "memory_sampled_peak_mib": 14052.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 78.0421686746988
+      },
+      "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394": {
+        "samples": 166,
+        "memory_mean_mib": 14018.0,
+        "memory_sampled_peak_mib": 14018.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 71.49397590361446
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 1,
+    "scope": "final",
+    "repeat": 3,
+    "concurrency": 8,
+    "count": 256,
+    "manifest_hash": "e17ceee7e7035352440ced6b0a89c0add5f4a7c0f16a10231b719e67bc9359c6",
+    "selected_workload_hash": "b49f375e77c4f01ecceb33789aa620b2c98576cf677ce111e7a998505ad7dfbf",
+    "prefix_workload_hash": "b49f375e77c4f01ecceb33789aa620b2c98576cf677ce111e7a998505ad7dfbf",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797274550.9488695,
+    "slurm_job_id": "6533371",
+    "kv_capacity": {
+      "gpu_blocks": 3584,
+      "block_size_tokens": 16,
+      "capacity_tokens": 57344
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 34.750781276,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 942.9428288172223,
+    "requests_s": 7.3667408501345495,
+    "ttft_p50_ms": 163.600322,
+    "ttft_p95_ms": 165.37629800000002,
+    "tpot_p50_ms": 7.241187937007874,
+    "start_ns": 3314873604686386,
+    "end_ns": 3314908355467662,
+    "start_utc_ns": 1797274553164983526,
+    "end_utc_ns": 1797274587915763828,
+    "wall_clock_skew_ns": 974,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32471.0
+      ],
+      [
+        0.025,
+        32471.0
+      ],
+      [
+        0.05,
+        32471.0
+      ],
+      [
+        0.075,
+        32475.0
+      ],
+      [
+        0.1,
+        32475.0
+      ],
+      [
+        0.15,
+        32512.0
+      ],
+      [
+        0.2,
+        32512.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533371-tp1-c8-r3/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 32,
+      "coverage": 0.9997824714517938,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 7,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:55:55+00:00",
+          "running": 8,
+          "cache_percent": 8.7
+        },
+        {
+          "utc": "2026-12-14T18:56:00+00:00",
+          "running": 8,
+          "cache_percent": 7.8
+        },
+        {
+          "utc": "2026-12-14T18:56:05+00:00",
+          "running": 8,
+          "cache_percent": 7.1
+        },
+        {
+          "utc": "2026-12-14T18:56:10+00:00",
+          "running": 8,
+          "cache_percent": 8.3
+        },
+        {
+          "utc": "2026-12-14T18:56:15+00:00",
+          "running": 8,
+          "cache_percent": 7.4
+        },
+        {
+          "utc": "2026-12-14T18:56:20+00:00",
+          "running": 8,
+          "cache_percent": 8.7
+        },
+        {
+          "utc": "2026-12-14T18:56:25+00:00",
+          "running": 8,
+          "cache_percent": 8.0
+        }
+      ],
+      "mean_percent": 8.0,
+      "sampled_peak_percent": 8.7
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 16.35855870226572,
+      "cpu_samples": 35,
+      "memory_mean_mib": 8054.815848214285,
+      "memory_sampled_peak_mib": 8060.546875
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 34,
+        "memory_mean_mib": 14352.0,
+        "memory_sampled_peak_mib": 14352.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 85.26470588235294
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 1,
+    "scope": "final",
+    "repeat": 3,
+    "concurrency": 16,
+    "count": 256,
+    "manifest_hash": "e17ceee7e7035352440ced6b0a89c0add5f4a7c0f16a10231b719e67bc9359c6",
+    "selected_workload_hash": "b49f375e77c4f01ecceb33789aa620b2c98576cf677ce111e7a998505ad7dfbf",
+    "prefix_workload_hash": "b49f375e77c4f01ecceb33789aa620b2c98576cf677ce111e7a998505ad7dfbf",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797274628.7395797,
+    "slurm_job_id": "6533372",
+    "kv_capacity": {
+      "gpu_blocks": 3584,
+      "block_size_tokens": 16,
+      "capacity_tokens": 57344
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 23.39216778,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 1400.8107460658782,
+    "requests_s": 10.943833953639674,
+    "ttft_p50_ms": 231.9861875,
+    "ttft_p95_ms": 325.646787,
+    "tpot_p50_ms": 9.679706007874016,
+    "start_ns": 3314950666886507,
+    "end_ns": 3314974059054287,
+    "start_utc_ns": 1797274630227183672,
+    "end_utc_ns": 1797274653619350373,
+    "wall_clock_skew_ns": 1079,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32216.0
+      ],
+      [
+        0.025,
+        32344.0
+      ],
+      [
+        0.05,
+        32344.0
+      ],
+      [
+        0.075,
+        32352.0
+      ],
+      [
+        0.1,
+        32384.0
+      ],
+      [
+        0.15,
+        32472.0
+      ],
+      [
+        0.2,
+        32472.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533372-tp1-c16-r3/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 16,
+      "coverage": 0.9997472303954208,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 4,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:57:12+00:00",
+          "running": 16,
+          "cache_percent": 17.4
+        },
+        {
+          "utc": "2026-12-14T18:57:17+00:00",
+          "running": 16,
+          "cache_percent": 15.2
+        },
+        {
+          "utc": "2026-12-14T18:57:22+00:00",
+          "running": 16,
+          "cache_percent": 17.0
+        },
+        {
+          "utc": "2026-12-14T18:57:28+00:00",
+          "running": 16,
+          "cache_percent": 14.7
+        }
+      ],
+      "mean_percent": 16.075,
+      "sampled_peak_percent": 17.4
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 16.633705074967853,
+      "cpu_samples": 24,
+      "memory_mean_mib": 8066.505696614583,
+      "memory_sampled_peak_mib": 8072.45703125
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 23,
+        "memory_mean_mib": 14252.608695652174,
+        "memory_sampled_peak_mib": 14254.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 85.82608695652173
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 2,
+    "scope": "final",
+    "repeat": 3,
+    "concurrency": 4,
+    "count": 256,
+    "manifest_hash": "e17ceee7e7035352440ced6b0a89c0add5f4a7c0f16a10231b719e67bc9359c6",
+    "selected_workload_hash": "b49f375e77c4f01ecceb33789aa620b2c98576cf677ce111e7a998505ad7dfbf",
+    "prefix_workload_hash": "b49f375e77c4f01ecceb33789aa620b2c98576cf677ce111e7a998505ad7dfbf",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797274705.6100006,
+    "slurm_job_id": "6533373",
+    "kv_capacity": {
+      "gpu_blocks": 7929,
+      "block_size_tokens": 16,
+      "capacity_tokens": 126864
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 51.218898038,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 639.7638616841966,
+    "requests_s": 4.998155169407786,
+    "ttft_p50_ms": 65.2956025,
+    "ttft_p95_ms": 67.922742,
+    "tpot_p50_ms": 5.784571389763779,
+    "start_ns": 3315029360049970,
+    "end_ns": 3315080578948008,
+    "start_utc_ns": 1797274708920347199,
+    "end_utc_ns": 1797274760139244195,
+    "wall_clock_skew_ns": 1042,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32476.0
+      ],
+      [
+        0.025,
+        32504.0
+      ],
+      [
+        0.05,
+        32512.0
+      ],
+      [
+        0.075,
+        32512.0
+      ],
+      [
+        0.1,
+        32512.0
+      ],
+      [
+        0.15,
+        32512.0
+      ],
+      [
+        0.2,
+        32512.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533373-tp2-c4-r3/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 63,
+      "coverage": 0.9978827396692614,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 11,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T18:58:29+00:00",
+          "running": 4,
+          "cache_percent": 1.9
+        },
+        {
+          "utc": "2026-12-14T18:58:34+00:00",
+          "running": 4,
+          "cache_percent": 2.0
+        },
+        {
+          "utc": "2026-12-14T18:58:39+00:00",
+          "running": 4,
+          "cache_percent": 1.6
+        },
+        {
+          "utc": "2026-12-14T18:58:44+00:00",
+          "running": 4,
+          "cache_percent": 1.8
+        },
+        {
+          "utc": "2026-12-14T18:58:49+00:00",
+          "running": 4,
+          "cache_percent": 1.9
+        },
+        {
+          "utc": "2026-12-14T18:58:54+00:00",
+          "running": 4,
+          "cache_percent": 2.0
+        },
+        {
+          "utc": "2026-12-14T18:58:59+00:00",
+          "running": 4,
+          "cache_percent": 1.7
+        },
+        {
+          "utc": "2026-12-14T18:59:04+00:00",
+          "running": 4,
+          "cache_percent": 1.8
+        },
+        {
+          "utc": "2026-12-14T18:59:09+00:00",
+          "running": 4,
+          "cache_percent": 1.9
+        },
+        {
+          "utc": "2026-12-14T18:59:14+00:00",
+          "running": 4,
+          "cache_percent": 2.0
+        },
+        {
+          "utc": "2026-12-14T18:59:19+00:00",
+          "running": 4,
+          "cache_percent": 1.7
+        }
+      ],
+      "mean_percent": 1.8454545454545455,
+      "sampled_peak_percent": 2.0
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.47268255084116,
+      "cpu_samples": 52,
+      "memory_mean_mib": 15622.253530649039,
+      "memory_sampled_peak_mib": 15628.75
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 50,
+        "memory_mean_mib": 14106.0,
+        "memory_sampled_peak_mib": 14106.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 78.06
+      },
+      "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394": {
+        "samples": 50,
+        "memory_mean_mib": 14070.0,
+        "memory_sampled_peak_mib": 14070.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 74.12
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 2,
+    "scope": "final",
+    "repeat": 3,
+    "concurrency": 16,
+    "count": 256,
+    "manifest_hash": "e17ceee7e7035352440ced6b0a89c0add5f4a7c0f16a10231b719e67bc9359c6",
+    "selected_workload_hash": "b49f375e77c4f01ecceb33789aa620b2c98576cf677ce111e7a998505ad7dfbf",
+    "prefix_workload_hash": "b49f375e77c4f01ecceb33789aa620b2c98576cf677ce111e7a998505ad7dfbf",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797274812.294964,
+    "slurm_job_id": "6533374",
+    "kv_capacity": {
+      "gpu_blocks": 7929,
+      "block_size_tokens": 16,
+      "capacity_tokens": 126864
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 19.069438704,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 1718.3515733542065,
+    "requests_s": 13.424621666829738,
+    "ttft_p50_ms": 180.510558,
+    "ttft_p95_ms": 231.3565775,
+    "tpot_p50_ms": 7.768981724409449,
+    "start_ns": 3315134021574650,
+    "end_ns": 3315153091013354,
+    "start_utc_ns": 1797274813581871734,
+    "end_utc_ns": 1797274832651309610,
+    "wall_clock_skew_ns": 828,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32313.0
+      ],
+      [
+        0.025,
+        32329.0
+      ],
+      [
+        0.05,
+        32329.0
+      ],
+      [
+        0.075,
+        32449.0
+      ],
+      [
+        0.1,
+        32457.0
+      ],
+      [
+        0.15,
+        32457.0
+      ],
+      [
+        0.2,
+        32496.0
+      ],
+      [
+        0.3,
+        32496.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533374-tp2-c16-r3/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 16,
+      "coverage": 0.9982955170571862,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 4,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T19:00:16+00:00",
+          "running": 16,
+          "cache_percent": 6.5
+        },
+        {
+          "utc": "2026-12-14T19:00:21+00:00",
+          "running": 16,
+          "cache_percent": 7.1
+        },
+        {
+          "utc": "2026-12-14T19:00:26+00:00",
+          "running": 16,
+          "cache_percent": 7.7
+        },
+        {
+          "utc": "2026-12-14T19:00:31+00:00",
+          "running": 16,
+          "cache_percent": 7.5
+        }
+      ],
+      "mean_percent": 7.2,
+      "sampled_peak_percent": 7.7
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.730168162355584,
+      "cpu_samples": 20,
+      "memory_mean_mib": 15601.1677734375,
+      "memory_sampled_peak_mib": 15607.69140625
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 19,
+        "memory_mean_mib": 14194.947368421053,
+        "memory_sampled_peak_mib": 14196.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 71.57894736842105
+      },
+      "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394": {
+        "samples": 19,
+        "memory_mean_mib": 14158.0,
+        "memory_sampled_peak_mib": 14158.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 66.89473684210526
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 1,
+    "scope": "final",
+    "repeat": 3,
+    "concurrency": 1,
+    "count": 256,
+    "manifest_hash": "e17ceee7e7035352440ced6b0a89c0add5f4a7c0f16a10231b719e67bc9359c6",
+    "selected_workload_hash": "b49f375e77c4f01ecceb33789aa620b2c98576cf677ce111e7a998505ad7dfbf",
+    "prefix_workload_hash": "b49f375e77c4f01ecceb33789aa620b2c98576cf677ce111e7a998505ad7dfbf",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797274873.550063,
+    "slurm_job_id": "6533375",
+    "kv_capacity": {
+      "gpu_blocks": 3584,
+      "block_size_tokens": 16,
+      "capacity_tokens": 57344
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 195.563477682,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 167.5568484892822,
+    "requests_s": 1.3090378788225172,
+    "ttft_p50_ms": 29.004709499999997,
+    "ttft_p95_ms": 29.777057499999998,
+    "tpot_p50_ms": 5.784598094488189,
+    "start_ns": 3315206240294471,
+    "end_ns": 3315401803772153,
+    "start_utc_ns": 1797274885800591760,
+    "end_utc_ns": 1797275081364068260,
+    "wall_clock_skew_ns": 1182,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32512.0
+      ],
+      [
+        0.025,
+        32512.0
+      ],
+      [
+        0.05,
+        32512.0
+      ],
+      [
+        0.075,
+        32512.0
+      ],
+      [
+        0.1,
+        32512.0
+      ],
+      [
+        0.15,
+        32512.0
+      ],
+      [
+        0.2,
+        32512.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533375-tp1-c1-r3/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 387,
+      "coverage": 0.9999709658568803,
+      "mean_percent": 0.9784143666295033,
+      "sampled_peak_percent": 1.1160714285714302
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 39,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T19:01:27+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T19:01:32+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T19:01:37+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T19:01:42+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T19:01:47+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T19:01:52+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T19:01:57+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T19:02:02+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T19:02:07+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T19:02:12+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T19:02:17+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T19:02:22+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T19:02:27+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T19:02:32+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T19:02:37+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T19:02:42+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T19:02:47+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T19:02:52+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T19:02:57+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T19:03:02+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T19:03:07+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T19:03:12+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T19:03:17+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T19:03:22+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T19:03:27+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T19:03:32+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T19:03:37+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T19:03:42+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T19:03:47+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T19:03:52+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T19:03:57+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T19:04:02+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T19:04:07+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T19:04:12+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        },
+        {
+          "utc": "2026-12-14T19:04:17+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T19:04:22+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T19:04:27+00:00",
+          "running": 1,
+          "cache_percent": 0.9
+        },
+        {
+          "utc": "2026-12-14T19:04:32+00:00",
+          "running": 1,
+          "cache_percent": 1.1
+        },
+        {
+          "utc": "2026-12-14T19:04:37+00:00",
+          "running": 1,
+          "cache_percent": 1.0
+        }
+      ],
+      "mean_percent": 1.0128205128205128,
+      "sampled_peak_percent": 1.1
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.76711786425788,
+      "cpu_samples": 196,
+      "memory_mean_mib": 8084.27369658801,
+      "memory_sampled_peak_mib": 8095.40234375
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 189,
+        "memory_mean_mib": 14026.0,
+        "memory_sampled_peak_mib": 14026.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 88.42857142857143
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 1,
+    "scope": "final",
+    "repeat": 3,
+    "concurrency": 4,
+    "count": 256,
+    "manifest_hash": "e17ceee7e7035352440ced6b0a89c0add5f4a7c0f16a10231b719e67bc9359c6",
+    "selected_workload_hash": "b49f375e77c4f01ecceb33789aa620b2c98576cf677ce111e7a998505ad7dfbf",
+    "prefix_workload_hash": "b49f375e77c4f01ecceb33789aa620b2c98576cf677ce111e7a998505ad7dfbf",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797275122.2248878,
+    "slurm_job_id": "6533376",
+    "kv_capacity": {
+      "gpu_blocks": 3584,
+      "block_size_tokens": 16,
+      "capacity_tokens": 57344
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 57.768813085,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 567.2264713451141,
+    "requests_s": 4.431456807383704,
+    "ttft_p50_ms": 76.7259115,
+    "ttft_p95_ms": 88.81022200000001,
+    "tpot_p50_ms": 6.4942473622047245,
+    "start_ns": 3315446296499518,
+    "end_ns": 3315504065312603,
+    "start_utc_ns": 1797275125856796607,
+    "end_utc_ns": 1797275183625608664,
+    "wall_clock_skew_ns": 1028,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32341.0
+      ],
+      [
+        0.025,
+        32497.0
+      ],
+      [
+        0.05,
+        32511.0
+      ],
+      [
+        0.075,
+        32512.0
+      ],
+      [
+        0.1,
+        32512.0
+      ],
+      [
+        0.15,
+        32512.0
+      ],
+      [
+        0.2,
+        32512.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533376-tp1-c4-r3/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 60,
+      "coverage": 0.9787223890303682,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 12,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T19:05:26+00:00",
+          "running": 4,
+          "cache_percent": 4.1
+        },
+        {
+          "utc": "2026-12-14T19:05:31+00:00",
+          "running": 4,
+          "cache_percent": 3.7
+        },
+        {
+          "utc": "2026-12-14T19:05:36+00:00",
+          "running": 4,
+          "cache_percent": 4.2
+        },
+        {
+          "utc": "2026-12-14T19:05:41+00:00",
+          "running": 4,
+          "cache_percent": 3.8
+        },
+        {
+          "utc": "2026-12-14T19:05:46+00:00",
+          "running": 4,
+          "cache_percent": 4.4
+        },
+        {
+          "utc": "2026-12-14T19:05:51+00:00",
+          "running": 4,
+          "cache_percent": 3.9
+        },
+        {
+          "utc": "2026-12-14T19:05:56+00:00",
+          "running": 4,
+          "cache_percent": 4.5
+        },
+        {
+          "utc": "2026-12-14T19:06:01+00:00",
+          "running": 4,
+          "cache_percent": 4.0
+        },
+        {
+          "utc": "2026-12-14T19:06:06+00:00",
+          "running": 4,
+          "cache_percent": 4.5
+        },
+        {
+          "utc": "2026-12-14T19:06:11+00:00",
+          "running": 4,
+          "cache_percent": 4.0
+        },
+        {
+          "utc": "2026-12-14T19:06:16+00:00",
+          "running": 4,
+          "cache_percent": 3.6
+        },
+        {
+          "utc": "2026-12-14T19:06:21+00:00",
+          "running": 4,
+          "cache_percent": 4.1
+        }
+      ],
+      "mean_percent": 4.066666666666666,
+      "sampled_peak_percent": 4.5
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 16.276454345455925,
+      "cpu_samples": 58,
+      "memory_mean_mib": 8061.011853448276,
+      "memory_sampled_peak_mib": 8074.29296875
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 56,
+        "memory_mean_mib": 14136.0,
+        "memory_sampled_peak_mib": 14136.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 87.55357142857143
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 2,
+    "scope": "final",
+    "repeat": 3,
+    "concurrency": 8,
+    "count": 256,
+    "manifest_hash": "e17ceee7e7035352440ced6b0a89c0add5f4a7c0f16a10231b719e67bc9359c6",
+    "selected_workload_hash": "b49f375e77c4f01ecceb33789aa620b2c98576cf677ce111e7a998505ad7dfbf",
+    "prefix_workload_hash": "b49f375e77c4f01ecceb33789aa620b2c98576cf677ce111e7a998505ad7dfbf",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797275236.106436,
+    "slurm_job_id": "6533377",
+    "kv_capacity": {
+      "gpu_blocks": 7929,
+      "block_size_tokens": 16,
+      "capacity_tokens": 126864
+    },
+    "attempted": 256,
+    "completed": 256,
+    "duration_s": 29.724674515,
+    "output_tokens_generated": 32768,
+    "output_tokens_s": 1102.3838119224565,
+    "requests_s": 8.612373530644192,
+    "ttft_p50_ms": 117.10410350000001,
+    "ttft_p95_ms": 124.642069,
+    "tpot_p50_ms": 6.449249728346457,
+    "start_ns": 3315558554212518,
+    "end_ns": 3315588278887033,
+    "start_utc_ns": 1797275238114509649,
+    "end_utc_ns": 1797275267839183252,
+    "wall_clock_skew_ns": 912,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        32418.0
+      ],
+      [
+        0.025,
+        32430.0
+      ],
+      [
+        0.05,
+        32479.0
+      ],
+      [
+        0.075,
+        32506.0
+      ],
+      [
+        0.1,
+        32512.0
+      ],
+      [
+        0.15,
+        32512.0
+      ],
+      [
+        0.2,
+        32512.0
+      ],
+      [
+        0.3,
+        32512.0
+      ],
+      [
+        0.4,
+        32512.0
+      ],
+      [
+        0.5,
+        32512.0
+      ],
+      [
+        0.75,
+        32512.0
+      ],
+      [
+        1.0,
+        32512.0
+      ],
+      [
+        2.5,
+        32512.0
+      ],
+      [
+        5.0,
+        32512.0
+      ],
+      [
+        7.5,
+        32512.0
+      ],
+      [
+        10.0,
+        32512.0
+      ],
+      [
+        20.0,
+        32512.0
+      ],
+      [
+        40.0,
+        32512.0
+      ],
+      [
+        80.0,
+        32512.0
+      ],
+      [
+        "+Inf",
+        32512.0
+      ]
+    ],
+    "engine_itl_sample_count": 32512.0,
+    "engine_itl_expected_samples": 32512,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533377-tp2-c8-r3/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 32,
+      "coverage": 0.9997572261389656,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 6,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T19:07:19+00:00",
+          "running": 8,
+          "cache_percent": 3.8
+        },
+        {
+          "utc": "2026-12-14T19:07:24+00:00",
+          "running": 8,
+          "cache_percent": 3.2
+        },
+        {
+          "utc": "2026-12-14T19:07:29+00:00",
+          "running": 8,
+          "cache_percent": 3.5
+        },
+        {
+          "utc": "2026-12-14T19:07:34+00:00",
+          "running": 8,
+          "cache_percent": 3.9
+        },
+        {
+          "utc": "2026-12-14T19:07:39+00:00",
+          "running": 8,
+          "cache_percent": 3.4
+        },
+        {
+          "utc": "2026-12-14T19:07:44+00:00",
+          "running": 8,
+          "cache_percent": 3.8
+        }
+      ],
+      "mean_percent": 3.6,
+      "sampled_peak_percent": 3.9
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.507287278914266,
+      "cpu_samples": 30,
+      "memory_mean_mib": 15635.877473958333,
+      "memory_sampled_peak_mib": 15654.84765625
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 29,
+        "memory_mean_mib": 14245.379310344828,
+        "memory_sampled_peak_mib": 14246.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 75.48275862068965
+      },
+      "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394": {
+        "samples": 29,
+        "memory_mean_mib": 14208.0,
+        "memory_sampled_peak_mib": 14208.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 73.65517241379311
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  },
+  {
+    "status": "raw_complete",
+    "tp": 2,
+    "scope": "final",
+    "repeat": 3,
+    "concurrency": 8,
+    "count": 512,
+    "manifest_hash": "e17ceee7e7035352440ced6b0a89c0add5f4a7c0f16a10231b719e67bc9359c6",
+    "selected_workload_hash": "93525c52e5e50c288312f0eb40976da60fa559c19e0e61d44f659a81a132a7fa",
+    "prefix_workload_hash": "b49f375e77c4f01ecceb33789aa620b2c98576cf677ce111e7a998505ad7dfbf",
+    "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 256,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797275320.0802464,
+    "slurm_job_id": "6533378",
+    "kv_capacity": {
+      "gpu_blocks": 7929,
+      "block_size_tokens": 16,
+      "capacity_tokens": 126864
+    },
+    "attempted": 512,
+    "completed": 512,
+    "duration_s": 59.054901569,
+    "output_tokens_generated": 65536,
+    "output_tokens_s": 1109.747002514727,
+    "requests_s": 8.669898457146305,
+    "ttft_p50_ms": 117.184202,
+    "ttft_p95_ms": 123.8778066,
+    "tpot_p50_ms": 6.325061051181102,
+    "start_ns": 3315642476199912,
+    "end_ns": 3315701531101481,
+    "start_utc_ns": 1797275322036497277,
+    "end_utc_ns": 1797275381091397481,
+    "wall_clock_skew_ns": 1365,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        64833.0
+      ],
+      [
+        0.025,
+        64833.0
+      ],
+      [
+        0.05,
+        64953.0
+      ],
+      [
+        0.075,
+        65015.0
+      ],
+      [
+        0.1,
+        65024.0
+      ],
+      [
+        0.15,
+        65024.0
+      ],
+      [
+        0.2,
+        65024.0
+      ],
+      [
+        0.3,
+        65024.0
+      ],
+      [
+        0.4,
+        65024.0
+      ],
+      [
+        0.5,
+        65024.0
+      ],
+      [
+        0.75,
+        65024.0
+      ],
+      [
+        1.0,
+        65024.0
+      ],
+      [
+        2.5,
+        65024.0
+      ],
+      [
+        5.0,
+        65024.0
+      ],
+      [
+        7.5,
+        65024.0
+      ],
+      [
+        10.0,
+        65024.0
+      ],
+      [
+        20.0,
+        65024.0
+      ],
+      [
+        40.0,
+        65024.0
+      ],
+      [
+        80.0,
+        65024.0
+      ],
+      [
+        "+Inf",
+        65024.0
+      ]
+    ],
+    "engine_itl_sample_count": 65024.0,
+    "engine_itl_expected_samples": 65024,
+    "engine_itl_validated": true,
+    "path": "extracted/job-6533378-tp2-c8-r3/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 64,
+      "coverage": 0.9998702381716605,
+      "mean_percent": 0.0,
+      "sampled_peak_percent": 0.0
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 12,
+      "snapshots": [
+        {
+          "utc": "2026-12-14T19:08:43+00:00",
+          "running": 8,
+          "cache_percent": 3.7
+        },
+        {
+          "utc": "2026-12-14T19:08:48+00:00",
+          "running": 8,
+          "cache_percent": 3.2
+        },
+        {
+          "utc": "2026-12-14T19:08:53+00:00",
+          "running": 8,
+          "cache_percent": 3.6
+        },
+        {
+          "utc": "2026-12-14T19:08:58+00:00",
+          "running": 8,
+          "cache_percent": 4.0
+        },
+        {
+          "utc": "2026-12-14T19:09:03+00:00",
+          "running": 8,
+          "cache_percent": 3.5
+        },
+        {
+          "utc": "2026-12-14T19:09:08+00:00",
+          "running": 8,
+          "cache_percent": 3.8
+        },
+        {
+          "utc": "2026-12-14T19:09:13+00:00",
+          "running": 8,
+          "cache_percent": 3.3
+        },
+        {
+          "utc": "2026-12-14T19:09:18+00:00",
+          "running": 8,
+          "cache_percent": 3.7
+        },
+        {
+          "utc": "2026-12-14T19:09:23+00:00",
+          "running": 8,
+          "cache_percent": 3.2
+        },
+        {
+          "utc": "2026-12-14T19:09:28+00:00",
+          "running": 8,
+          "cache_percent": 3.6
+        },
+        {
+          "utc": "2026-12-14T19:09:33+00:00",
+          "running": 8,
+          "cache_percent": 4.0
+        },
+        {
+          "utc": "2026-12-14T19:09:38+00:00",
+          "running": 8,
+          "cache_percent": 3.4
+        }
+      ],
+      "mean_percent": 3.5833333333333335,
+      "sampled_peak_percent": 4.0
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.536224727552804,
+      "cpu_samples": 60,
+      "memory_mean_mib": 15622.189192708332,
+      "memory_sampled_peak_mib": 15633.34765625
+    },
+    "gpu": {
+      "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566": {
+        "samples": 57,
+        "memory_mean_mib": 14245.929824561403,
+        "memory_sampled_peak_mib": 14246.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 77.89473684210526
+      },
+      "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394": {
+        "samples": 57,
+        "memory_mean_mib": 14208.0,
+        "memory_sampled_peak_mib": 14208.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 73.52631578947368
+      }
+    },
+    "itl_p50_upper_ms": 10.0,
+    "itl_p95_upper_ms": 10.0,
+    "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+    "reasons": []
+  }
+]

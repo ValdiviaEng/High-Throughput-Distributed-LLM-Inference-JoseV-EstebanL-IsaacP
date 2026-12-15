@@ -40,7 +40,7 @@ Pythia 1.4B, FP16, 512 input and 128 output tokens, one pinned node (`iris-184`,
 | `tools/verify_evidence.py` | Independent recomputation of headline numbers from raw run data. |
 | `evidence/` | Reviewed, hash-listed run data and analyses; [layout and verification](evidence/README.md). |
 | `report/`, `presentation/` | Report, slides and architecture diagram (working drafts). |
-| `campaign-results/` | The original unreviewed 27-cell archive; its TP=2 cells are excluded (no rank-to-UUID record). |
+| `campaign-results/` | The original 27-cell TP=1/2 archive and a teammate's review of it (`review/REVIEW.md`: all 27 accepted; the TP=2 rank-to-UUID mapping was not logged, so those cells rest on a documented criterion). The placement-instrumented replacement in `evidence/` records the mapping. |
 | `requirements-serving.lock` | Observed Iris package freeze: evidence, not a portable install guarantee. |
 | [requirements.md](requirements.md) | Requirement checklist and status. |
 
