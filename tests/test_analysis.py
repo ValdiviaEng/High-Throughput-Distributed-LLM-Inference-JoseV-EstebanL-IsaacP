@@ -34,7 +34,8 @@ class AnalysisIntegrationTests(unittest.TestCase):
                        "engine_itl_bucket_counts": [[0.01, n], ["+Inf", n]],
                        "manifest_hash": "manifest", "selected_workload_hash": digest([f"p{i}" for i in range(n)]),
                        "prefix_workload_hash": digest(["p0", "p1"]), "config_hash": "config",
-                       "model": "fixture", "revision": "rev", "input_tokens": 3, "output_tokens": 2,
+                        "model": "fixture", "revision": "rev", "input_tokens": 3, "output_tokens": 2,
+                        "node": "iris-test", "warmup_manifest_hash": "warmup", "warmup_count": 16,
                        "duration_s": 30, "output_tokens_s": n / 15, "ttft_p50_ms": 5, "ttft_p95_ms": 10}
                 (cell / "status.json").write_text(json.dumps(row))
                 (cell / "requests.jsonl").write_text("".join(json.dumps(x) + "\n" for x in requests))
@@ -55,6 +56,18 @@ class AnalysisIntegrationTests(unittest.TestCase):
                             "kv_capacity_verified": True, "itl_semantics_verified": True,
                             "gpu_scope_verified": True, "cpu_scope_verified": True}
                 (cell / "accepted.json").write_text(json.dumps(approval))
-            summary = analyse_tree(run_root, root / "plots")
+            summary = analyse_tree(run_root, root / "plots", same_node=True)
             self.assertEqual((summary["accepted"], summary["strong_pairs"], summary["weak_pairs"]), (3, 1, 1))
             self.assertTrue((root / "plots/strong-speedup.svg").exists())
+            self.assertIn("output_tokens_s_per_gpu", (root / "plots/accepted.csv").read_text())
+
+            path = run_root / "weak/cell/status.json"
+            row = json.loads(path.read_text())
+            row["node"] = "other-node"
+            path.write_text(json.dumps(row))
+            with self.assertRaisesRegex(ValueError, "one recorded node"):
+                analyse_tree(run_root, root / "mixed", same_node=True)
+            row.update(node="iris-test", warmup_manifest_hash="other-warmup")
+            path.write_text(json.dumps(row))
+            with self.assertRaisesRegex(ValueError, "common recorded warmup"):
+                analyse_tree(run_root, root / "warmup-mismatch", same_node=True)

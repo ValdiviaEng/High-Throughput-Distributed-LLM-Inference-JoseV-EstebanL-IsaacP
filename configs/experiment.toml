@@ -8,6 +8,7 @@ dtype = "half"
 gpu_memory_utilization = 0.85
 max_num_seqs = 64
 max_num_batched_tokens = 4096
+enable_prefix_caching = false
 
 [workload]
 input_tokens = 512

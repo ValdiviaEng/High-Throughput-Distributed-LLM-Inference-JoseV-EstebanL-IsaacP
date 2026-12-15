@@ -55,6 +55,30 @@ def summarize(results, start_ns, end_ns):
     }
 
 
+def steady_state(results, concurrency, min_window_s=5.0):
+    """Output tokens/s while the closed loop is full (ramp-up and drain excluded).
+
+    The window opens when every one of the first `concurrency` requests has
+    produced a token and closes when the last request is sent, after which the
+    number of active streams only falls. Tokens are attributed by chunk arrival
+    time, so the rate is approximate to one stream chunk. Returns an empty
+    result when the run is too short for a window.
+    """
+    ok = sorted((r for r in results if r["status"] == "ok" and r["events"]), key=lambda r: r["send_ns"])
+    empty = {"steady_window_s": None, "steady_output_tokens_s": None, "steady_fraction": None}
+    if len(ok) <= concurrency or concurrency < 1:
+        return empty
+    opened = max(r["events"][0]["at_ns"] for r in ok[:concurrency])
+    closed = ok[-1]["send_ns"]
+    window = (closed - opened) / 1e9
+    if window < min_window_s:
+        return empty
+    tokens = sum(len(e["ids"]) for r in ok for e in r["events"] if opened < e["at_ns"] <= closed)
+    total = (max(r["terminal_ns"] for r in ok) - min(r["send_ns"] for r in ok)) / 1e9
+    return {"steady_window_s": window, "steady_output_tokens_s": tokens / window,
+            "steady_fraction": window / total}
+
+
 def speedup(baseline_seconds, parallel_seconds, gpus):
     if baseline_seconds <= 0 or parallel_seconds <= 0 or gpus < 1:
         raise ValueError("invalid scaling input")
@@ -134,6 +158,8 @@ def compatible_weak(base, other):
             "revision", "input_tokens", "output_tokens", "hardware_fingerprint")
     p = other.get("tp", 0)
     return (base.get("tp") == 1 and p > 1
+            and base["count"] == base.get("weak_baseline_count", base["count"])
+            and base["concurrency"] == base.get("weak_baseline_concurrency", base["concurrency"])
             and other.get("count") == base.get("count", 0) * p
             and other.get("concurrency") == base.get("concurrency", 0) * p
             and all(base.get(k) is not None and base.get(k) == other.get(k) for k in keys))
@@ -242,6 +268,7 @@ def make_plots(accepted, strong, weak, output):
     tps = sorted({r["tp"] for r in accepted})
     for filename, key, label in [
         ("throughput.svg", "output_tokens_s", "Output tokens/s"),
+        ("steady-throughput.svg", "steady_output_tokens_s", "Steady-state output tokens/s"),
         ("request-throughput.svg", "requests_s", "Completed requests/s"),
         ("elapsed.svg", "duration_s", "Timed run elapsed (s)"),
         ("ttft-p50.svg", "ttft_p50_ms", "Request TTFT p50 (ms)"),
@@ -284,7 +311,7 @@ def make_plots(accepted, strong, weak, output):
               "Weak serving output tokens/s", "GPUs (TP ranks)")
 
 
-def analyse_tree(results, output, campaign=None):
+def analyse_tree(results, output, campaign=None, *, same_node=False):
     target = Path(output)
     target.mkdir(parents=True, exist_ok=False)
     records = []
@@ -331,6 +358,11 @@ def analyse_tree(results, output, campaign=None):
                 reasons.append("insufficient CPU or memory samples")
             if len(row["gpu"]) != row.get("tp") or any(d["samples"] < 2 for d in row["gpu"].values()):
                 reasons.append("GPU sample count or device count mismatch")
+            duration = (row["end_ns"] - row["start_ns"]) / 1e9
+            if (duration <= 0 or not math.isclose(duration, row["duration_s"], rel_tol=1e-12)
+                    or not math.isclose(row["count"] * row["output_tokens"] / duration,
+                                        row["output_tokens_s"], rel_tol=1e-12)):
+                reasons.append("elapsed or throughput summary differs from run evidence")
             try:
                 approval = json.loads((path.parent / "accepted.json").read_text())
                 if (approval["manifest_hash"] != row["manifest_hash"]
@@ -358,7 +390,23 @@ def analyse_tree(results, output, campaign=None):
                 row["reasons"].append("multiple approved attempts for one cell; select one")
     (target / "audit.json").write_text(json.dumps(records, indent=2, allow_nan=False) + "\n")
     accepted = [r for r in records if not r["reasons"]]
+    if same_node and accepted:
+        nodes = {r.get("node") for r in accepted}
+        if len(nodes) != 1 or not next(iter(nodes)):
+            raise ValueError("same-node analysis requires one recorded node; see audit.json")
+        for repeat in {r["repeat"] for r in accepted}:
+            warmups = {(r.get("warmup_manifest_hash"), r.get("warmup_count"))
+                       for r in accepted if r["repeat"] == repeat}
+            if len(warmups) != 1 or not all(next(iter(warmups))):
+                raise ValueError(f"repeat {repeat} lacks a common recorded warmup; see audit.json")
+    for row in accepted:
+        row["output_tokens_s_per_gpu"] = row["output_tokens_s"] / row["tp"]
+    for row in accepted:
+        if row.get("steady_output_tokens_s"):
+            row["steady_output_tokens_s_per_gpu"] = row["steady_output_tokens_s"] / row["tp"]
     fields = ["path", "tp", "repeat", "concurrency", "count", "duration_s", "output_tokens_s",
+              "output_tokens_s_per_gpu", "steady_window_s", "steady_output_tokens_s",
+              "steady_output_tokens_s_per_gpu", "steady_fraction", "node",
               "ttft_p50_ms", "ttft_p95_ms", "itl_p50_upper_ms", "itl_p95_upper_ms", "selected_workload_hash"]
     with (target / "accepted.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields, extrasaction="ignore")

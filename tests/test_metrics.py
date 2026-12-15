@@ -1,12 +1,14 @@
 import unittest
 import json
 import tempfile
+import types
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 from llm_bench.analysis import analyse_tree, compatible_strong, compatible_weak, cpu_samples, engine_log_cache, gauge_coverage, gpu_samples, histogram_upper_ms, quantile, request_metrics, speedup
-from llm_bench.telemetry import cache_capacity, histogram_delta, histogram_quantile
-from llm_bench.workload import digest, generate
+from llm_bench.telemetry import cache_capacity, histogram_delta, histogram_quantile, merge_histograms
+from llm_bench.workload import create_manifest, digest, generate, generate_shared_prefix, read_manifest
 
 
 class MetricTests(unittest.TestCase):
@@ -39,6 +41,10 @@ class MetricTests(unittest.TestCase):
         self.assertIsNone(histogram_quantile(bins, 0.95))
         with self.assertRaises(ValueError):
             histogram_delta(after, before, "m")
+        for before_text, after_text in ((before, f'm_bucket{{le="+Inf"}} 8\n'),
+                                         (f'm_bucket{{le="+Inf"}} 2\n', after)):
+            with self.assertRaisesRegex(ValueError, "series changed"):
+                histogram_delta(before_text, after_text, "m")
 
     def test_cache_capacity(self):
         sample = 'vllm:cache_config_info{block_size="16",num_gpu_blocks="3584"} 1.0\n'
@@ -46,11 +52,80 @@ class MetricTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             cache_capacity("")
 
+    def test_merge_replica_histogram_counts_and_reject_invalid(self):
+        inf = float("inf")
+        self.assertEqual(merge_histograms([[(0.01, 2), (inf, 3)], [(0.01, 4), (inf, 5)]]),
+                         [(0.01, 6), (inf, 8)])
+        for invalid in [[], [[(0.01, 1), (inf, 2)], []],
+                        [[(0.01, 1), (inf, 2)], [(0.02, 1), (inf, 2)]],
+                        [[(0.01, 2), (inf, 1)]], [[(0.01, -1), (inf, 2)]],
+                        [[(0.01, 1)]], [[(0.01, float("nan")), (inf, 2)]]]:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                merge_histograms(invalid)
+
     def test_deterministic_unique_and_exclusion(self):
         a = generate(range(100), [0, 1], 10, 8, 42)
         self.assertEqual(digest(a), digest(generate(range(100), [0, 1], 10, 8, 42)))
         self.assertTrue(all(not ({0, 1} & set(row["prompt_ids"])) for row in a))
         self.assertEqual(len({row["prompt_hash"] for row in a}), 10)
+
+    def test_large_workload_prefix_is_deterministic(self):
+        rows = generate(range(100), [0, 1], 1025, 8, 43)
+        self.assertEqual(len(rows[:1024]), 1024)
+        self.assertEqual([r["request_id"] for r in rows[:1024]], list(range(1024)))
+        self.assertEqual(len({r["prompt_hash"] for r in rows}), 1025)
+        self.assertEqual(rows[:1024], generate(range(100), [0, 1], 1024, 8, 43))
+
+    def test_shared_prefix_workload_and_manifest_validation(self):
+        prefix, rows = generate_shared_prefix(range(100), [0, 1], 100, 16, 8, 43, 99)
+        again = generate_shared_prefix(range(100), [0, 1], 100, 16, 8, 43, 99)
+        self.assertEqual((prefix, rows), again)
+        self.assertTrue(all(r["prompt_ids"][:8] == prefix and len(r["prompt_ids"]) == 16 for r in rows))
+        self.assertEqual(len({r["prompt_hash"] for r in rows}), 100)
+        self.assertTrue(all(not ({0, 1} & set(r["prompt_ids"])) for r in rows))
+        other, _ = generate_shared_prefix(range(100), [0, 1], 1, 16, 8, 43, 100)
+        self.assertNotEqual(prefix, other)
+        for invalid in (0, 16, 17, -1):
+            with self.assertRaises(ValueError):
+                generate_shared_prefix(range(100), [0, 1], 1, 16, invalid, 43, 99)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "manifest.json"
+            data = {"input_tokens": 16, "output_tokens": 2, "rows": rows,
+                    "shared_prefix": {"length": 8, "seed": 99, "prefix_hash": digest(prefix)}}
+            data["manifest_hash"] = digest(data)
+            path.write_text(json.dumps(data))
+            self.assertEqual(read_manifest(path)["shared_prefix"]["length"], 8)
+            data["shared_prefix"]["prefix_hash"] = "invalid"
+            del data["manifest_hash"]
+            data["manifest_hash"] = digest(data)
+            path.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "shared-prefix"):
+                read_manifest(path)
+
+    def test_create_shared_prefix_manifest_from_mock_tokenizer(self):
+        tokenizer = types.SimpleNamespace(get_vocab=lambda: {str(i): i for i in range(100)},
+                                          all_special_ids=[0, 1])
+        factory = types.SimpleNamespace(from_pretrained=lambda path, local_files_only: tokenizer)
+        fake_transformers = types.SimpleNamespace(AutoTokenizer=factory)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            snapshot = root / "snapshots" / ("a" * 40)
+            snapshot.mkdir(parents=True)
+            cfg = {"model": {"path": str(snapshot), "name": "fixture"},
+                   "workload": {"input_tokens": 16, "output_tokens": 2}}
+            with patch.dict("sys.modules", {"transformers": fake_transformers}):
+                out = root / "measured.json"
+                result_hash = create_manifest(cfg, out, 100, 43, shared_prefix_tokens=8, prefix_seed=99)
+                result = read_manifest(out)
+                self.assertEqual(result["manifest_hash"], result_hash)
+                self.assertEqual(result["shared_prefix"]["length"], 8)
+                self.assertEqual(len(result["rows"]), 100)
+                with self.assertRaises(FileExistsError):
+                    create_manifest(cfg, out, 100, 43, shared_prefix_tokens=8, prefix_seed=99)
+                with self.assertRaises(ValueError):
+                    create_manifest(cfg, root / "bad.json", 10, 43, shared_prefix_tokens=8)
+                with self.assertRaises(ValueError):
+                    create_manifest(cfg, root / "bad.json", 10, 43, prefix_seed=99)
 
     def test_coverage_respects_missing_samples(self):
         samples = [

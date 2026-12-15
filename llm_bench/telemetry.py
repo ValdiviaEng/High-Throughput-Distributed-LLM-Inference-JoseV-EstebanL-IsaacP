@@ -43,17 +43,20 @@ def cache_capacity(text):
 
 def histogram_delta(before, after, metric):
     b, a = parse_prometheus(before), parse_prometheus(after)
+    prefix = metric + "_bucket{"
+    before_keys = {key for key in b if key.startswith(prefix)}
+    after_keys = {key for key in a if key.startswith(prefix)}
+    if before_keys != after_keys:
+        raise ValueError("histogram bucket series changed during run")
     buckets = {}
-    for key in a:
-        if not key.startswith(metric + "_bucket{"):
-            continue
-        if key not in b:
-            raise ValueError(f"histogram series appeared during run: {key}")
+    for key in after_keys:
         match = re.search(r'(?:^|[,{\s])le="([^"]+)"', key)
         if not match:
             raise ValueError("histogram bucket has no bound")
         # Refuse to combine multiple model/engine series accidentally.
         bound = float(match.group(1))
+        if math.isnan(bound) or bound < 0:
+            raise ValueError("invalid ITL histogram bucket bound")
         if bound in buckets:
             raise ValueError("multiple histogram label sets")
         delta = a[key] - b[key]
@@ -66,6 +69,31 @@ def histogram_delta(before, after, metric):
     if any(x[1] > y[1] for x, y in zip(ordered, ordered[1:])):
         raise ValueError("nonmonotone histogram")
     return ordered
+
+
+def merge_histograms(histograms):
+    """Sum cumulative histogram deltas with identical ordered bucket bounds.
+
+    The caller must independently verify that the input windows represent the
+    same measured phase and that every replica supplied a valid delta.
+    """
+    if not histograms or any(not buckets for buckets in histograms):
+        raise ValueError("all replica histograms are required")
+    bounds = [bound for bound, _ in histograms[0]]
+    if (bounds[-1] != float("inf") or any(not math.isfinite(b) for b in bounds[:-1])
+            or any(a >= b for a, b in zip(bounds, bounds[1:]))):
+        raise ValueError("invalid histogram bucket bounds")
+    totals = [0.0] * len(bounds)
+    for buckets in histograms:
+        if [bound for bound, _ in buckets] != bounds:
+            raise ValueError("replica histogram bounds differ")
+        counts = [count for _, count in buckets]
+        if any(not math.isfinite(v) or v < 0 for v in counts):
+            raise ValueError("invalid histogram count")
+        if any(a > b for a, b in zip(counts, counts[1:])):
+            raise ValueError("nonmonotone histogram")
+        totals = [a + b for a, b in zip(totals, counts)]
+    return list(zip(bounds, totals))
 
 
 def histogram_quantile(buckets, q):

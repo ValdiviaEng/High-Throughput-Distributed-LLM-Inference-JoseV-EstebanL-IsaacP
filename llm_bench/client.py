@@ -3,6 +3,7 @@
 import asyncio
 import json
 import time
+from urllib.parse import urlparse
 
 
 class SSEDecoder:
@@ -113,6 +114,40 @@ async def run_requests(session, base_url, alias, rows, output_tokens, concurrenc
             except asyncio.QueueEmpty:
                 return
             results.append(await one_request(session, base_url, alias, row, output_tokens))
+            queue.task_done()
+
+    await asyncio.gather(*(worker() for _ in range(min(concurrency, len(rows)))))
+    end = max((x["terminal_ns"] for x in results), default=time.monotonic_ns())
+    return start, end, sorted(results, key=lambda x: x["request_id"])
+
+
+async def run_requests_multi(session, base_urls, alias, rows, output_tokens, concurrency):
+    """Route whole requests round-robin with one global concurrency limit."""
+    if concurrency < 1:
+        raise ValueError("concurrency must be positive")
+    urls = []
+    for url in base_urls:
+        parsed = urlparse(url)
+        if parsed.scheme != "http" or parsed.hostname not in ("127.0.0.1", "localhost", "::1"):
+            raise ValueError("benchmark servers must be HTTP on loopback")
+        urls.append(url.rstrip("/"))
+    if not urls or len(set(urls)) != len(urls):
+        raise ValueError("distinct benchmark servers are required")
+    queue = asyncio.Queue()
+    for index, row in enumerate(rows):
+        queue.put_nowait((index % len(urls), row))
+    results = []
+    start = time.monotonic_ns()
+
+    async def worker():
+        while True:
+            try:
+                replica, row = queue.get_nowait()
+            except asyncio.QueueEmpty:
+                return
+            result = await one_request(session, urls[replica], alias, row, output_tokens)
+            result["replica_index"] = replica
+            results.append(result)
             queue.task_done()
 
     await asyncio.gather(*(worker() for _ in range(min(concurrency, len(rows)))))

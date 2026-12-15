@@ -3,8 +3,10 @@ import asyncio
 import importlib.util
 import json
 import tempfile
+import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from llm_bench.workload import digest
 
@@ -68,7 +70,8 @@ class MockServerTests(unittest.IsolatedAsyncioTestCase):
             model_path = root / revision
             model_path.mkdir()
             cfg = {"model": {"name": "fixture", "alias": "bench-model", "path": str(model_path)},
-                   "workload": {"input_tokens": 2, "output_tokens": 2, "request_timeout_seconds": 5, "requests": 2},
+                   "workload": {"input_tokens": 2, "output_tokens": 2, "request_timeout_seconds": 5,
+                                "requests": 2, "weak_requests": 1, "warmup_requests": 1},
                    "telemetry": {"interval_seconds": 0.05, "gpu_interval_seconds": 0.1}}
             def manifest(path, ids):
                 rows = [{"request_id": i, "prompt_ids": pair, "prompt_hash": digest(pair)}
@@ -78,7 +81,7 @@ class MockServerTests(unittest.IsolatedAsyncioTestCase):
                 data["manifest_hash"] = digest(data)
                 path.write_text(json.dumps(data))
             measured, warm = root / "measured.json", root / "warm.json"
-            manifest(measured, [[1, 2], [3, 4]])
+            manifest(measured, [[1, 2], [3, 4], [7, 8]])
             manifest(warm, [[5, 6]])
             args = argparse.Namespace(url=f"http://127.0.0.1:{self.port}", manifest=str(measured),
                                       warmup_manifest=str(warm), output=str(root / "output"),
@@ -90,6 +93,38 @@ class MockServerTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(result["output_tokens"], 2)
             self.assertEqual(result["output_tokens_generated"], 4)
             self.assertTrue(result["engine_itl_validated"])
+            self.assertEqual(result["weak_baseline_count"], 1)
+            self.assertEqual(result["prefix_workload_hash"], digest([digest([1, 2])]))
+            self.assertEqual(result["warmup_manifest_hash"], json.loads(warm.read_text())["manifest_hash"])
+            self.assertEqual(result["warmup_count"], 1)
+            self.assertTrue(result["node"])
+            records = [json.loads(line) for line in (root / "output/requests.jsonl").read_text().splitlines()]
+            self.assertEqual([r["request_id"] for r in records], [0, 1])
+            self.assertEqual([r["prompt_hash"] for r in records], [digest([1, 2]), digest([3, 4])])
+
+    async def test_large_queue_respects_concurrency(self):
+        from llm_bench.client import run_requests
+
+        active = 0
+        peak = 0
+
+        async def fake_request(_session, _url, _alias, row, _output_tokens):
+            nonlocal active, peak
+            active += 1
+            peak = max(peak, active)
+            await asyncio.sleep(0)
+            active -= 1
+            return {"request_id": row["request_id"], "terminal_ns": time.monotonic_ns(),
+                    "status": "ok"}
+
+        rows = [{"request_id": i} for i in range(1024)]
+        with patch("llm_bench.client.one_request", side_effect=fake_request):
+            start, end, result = await run_requests(None, "http://localhost", "model", rows, 128, 64)
+        self.assertEqual(peak, 64)
+        self.assertLessEqual(peak, 64)
+        self.assertGreater(end, start)
+        self.assertEqual([r["request_id"] for r in result], list(range(1024)))
+        self.assertTrue(all(r["status"] == "ok" for r in result))
 
     async def test_timeout_and_http_failure(self):
         import aiohttp

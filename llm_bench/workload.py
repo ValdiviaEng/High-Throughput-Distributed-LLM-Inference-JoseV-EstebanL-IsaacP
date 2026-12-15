@@ -31,7 +31,21 @@ def generate(vocabulary, special_ids, count, length, seed):
     return rows
 
 
-def create_manifest(config, output, count, seed):
+def generate_shared_prefix(vocabulary, special_ids, count, length, prefix_length, seed, prefix_seed):
+    allowed = sorted(set(vocabulary) - set(special_ids))
+    if not allowed or not 0 < prefix_length < length:
+        raise ValueError("shared prefix must leave a nonempty suffix and vocabulary")
+    rng = random.Random(prefix_seed)
+    prefix = [rng.choice(allowed) for _ in range(prefix_length)]
+    suffixes = generate(allowed, [], count, length - prefix_length, seed)
+    rows = []
+    for row in suffixes:
+        ids = prefix + row["prompt_ids"]
+        rows.append({"request_id": row["request_id"], "prompt_ids": ids, "prompt_hash": digest(ids)})
+    return prefix, rows
+
+
+def create_manifest(config, output, count, seed, shared_prefix_tokens=0, prefix_seed=None):
     from transformers import AutoTokenizer
 
     model_path = config["model"]["path"]
@@ -42,8 +56,17 @@ def create_manifest(config, output, count, seed):
     if snapshot.parent.name != "snapshots" or len(snapshot.name) != 40:
         raise ValueError("model.path must resolve to an immutable 40-character snapshot revision")
     vocab = tokenizer.get_vocab()
-    rows = generate(vocab.values(), tokenizer.all_special_ids, count,
-                    config["workload"]["input_tokens"], seed)
+    if shared_prefix_tokens:
+        if prefix_seed is None:
+            raise ValueError("shared-prefix workloads require an explicit prefix seed")
+        prefix, rows = generate_shared_prefix(
+            vocab.values(), tokenizer.all_special_ids, count, config["workload"]["input_tokens"],
+            shared_prefix_tokens, seed, prefix_seed)
+    else:
+        if prefix_seed is not None:
+            raise ValueError("prefix seed requires a shared-prefix workload")
+        rows = generate(vocab.values(), tokenizer.all_special_ids, count,
+                        config["workload"]["input_tokens"], seed)
     result = {
         "schema_version": 1,
         "model": config["model"]["name"],
@@ -53,6 +76,9 @@ def create_manifest(config, output, count, seed):
         "output_tokens": config["workload"]["output_tokens"],
         "rows": rows,
     }
+    if shared_prefix_tokens:
+        result["shared_prefix"] = {"length": shared_prefix_tokens, "seed": prefix_seed,
+                                   "prefix_hash": digest(prefix)}
     result["manifest_hash"] = digest(result)
     path = Path(output)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -77,4 +103,12 @@ def read_manifest(path):
         raise ValueError("duplicate prompt")
     if any(len(row["prompt_ids"]) != data["input_tokens"] for row in data["rows"]):
         raise ValueError("manifest prompt length mismatch")
+    if "shared_prefix" in data:
+        profile = data["shared_prefix"]
+        length = profile.get("length")
+        if (type(length) is not int or not 0 < length < data["input_tokens"]
+                or not data["rows"]
+                or any(digest(row["prompt_ids"][:length]) != profile.get("prefix_hash")
+                       for row in data["rows"])):
+            raise ValueError("invalid shared-prefix manifest")
     return data

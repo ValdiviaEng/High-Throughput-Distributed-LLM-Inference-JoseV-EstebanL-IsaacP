@@ -3,13 +3,14 @@
 import asyncio
 import json
 import os
+import socket
 import time
 from pathlib import Path
 from urllib.parse import urlparse
 
 import aiohttp
 
-from .analysis import summarize
+from .analysis import steady_state, summarize
 from .client import run_requests
 from .telemetry import cache_capacity, cgroup_loop, gpu_loop, histogram_delta, sample_loop, scrape
 from .workload import digest, read_manifest
@@ -49,19 +50,26 @@ async def run_cell(cfg, args):
         raise ValueError("count, concurrency, TP and repeat must be positive")
     if len(manifest["rows"]) < args.count or not warmup["rows"]:
         raise ValueError("insufficient manifest requests")
+    weak_requests = w.get("weak_requests", w["requests"])
+    if "weak_requests" in w and args.scope == "final" and len(warmup["rows"]) != w["warmup_requests"]:
+        raise ValueError("warmup request count differs from the benchmark profile")
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=False)
     result = {"status": "incomplete", "tp": args.tp, "scope": args.scope,
               "repeat": args.repeat, "concurrency": args.concurrency,
               "count": args.count, "manifest_hash": manifest["manifest_hash"],
               "selected_workload_hash": digest([x["prompt_hash"] for x in manifest["rows"][:args.count]]),
-              "prefix_workload_hash": digest([x["prompt_hash"] for x in manifest["rows"][:min(args.count, w["requests"])]]),
+              "prefix_workload_hash": digest([x["prompt_hash"] for x in manifest["rows"][:min(args.count, weak_requests)]]),
               "config_hash": digest(cfg), "model": model["name"],
               "input_tokens": w["input_tokens"], "output_tokens": w["output_tokens"],
               "baseline_count": w["requests"],
               "telemetry_interval_seconds": cfg["telemetry"]["interval_seconds"],
               "revision": manifest["revision"], "created_utc": time.time(),
-              "slurm_job_id": os.environ.get("SLURM_JOB_ID")}
+              "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
+              "node": os.environ.get("SLURMD_NODENAME") or socket.gethostname(),
+              "warmup_manifest_hash": warmup["manifest_hash"], "warmup_count": len(warmup["rows"])}
+    if "weak_requests" in w:
+        result.update(weak_baseline_count=weak_requests, weak_baseline_concurrency=w.get("weak_concurrency", 4))
     write_json(output / "status.json", result)
     timeout = aiohttp.ClientTimeout(total=w["request_timeout_seconds"], connect=10)
     connector = aiohttp.TCPConnector(limit=max(args.concurrency, 2))
@@ -75,7 +83,8 @@ async def run_cell(cfg, args):
                 if model["alias"] not in [item["id"] for item in models.get("data", [])]:
                     raise ValueError("expected model alias not served")
             _, _, warm = await run_requests(session, base, model["alias"], warmup["rows"],
-                                             w["output_tokens"], min(args.concurrency, len(warmup["rows"])))
+                                             w["output_tokens"], min(w.get("warmup_concurrency", args.concurrency),
+                                                                    len(warmup["rows"])))
             if any(row["status"] != "ok" for row in warm):
                 raise ValueError("warmup failed: " + repr([r.get("error") for r in warm if r["status"] != "ok"]))
             before = await scrape(session, base)
@@ -107,6 +116,7 @@ async def run_cell(cfg, args):
             after = await scrape(session, base)
             (output / "metrics-after.prom").write_text(after, encoding="utf-8")
             summary = summarize(rows, start, end)
+            summary.update(steady_state(rows, args.concurrency))
             summary["start_ns"], summary["end_ns"] = start, end
             summary["start_utc_ns"] = anchor_wall + (start - anchor_mono)
             summary["end_utc_ns"] = end_wall - (end_mono - end)
