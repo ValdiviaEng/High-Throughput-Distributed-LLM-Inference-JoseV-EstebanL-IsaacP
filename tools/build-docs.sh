@@ -9,6 +9,10 @@
 #   tools/build-docs.sh report          # only the report
 #   tools/build-docs.sh slides          # only the slides
 #   tools/build-docs.sh --data [what]   # export report/data/*.csv first
+#
+# A slides build also runs tools/build-notes.py: presentation/notes.md becomes slides.pdfpc
+# (pdfpc and Podium) and, when python-pptx is installed, slides.pptx. Set PYTHON to choose
+# the interpreter, for example PYTHON=.venv/bin/python.
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -34,5 +38,8 @@ make_pdf() {  # folder, main file stem
 }
 
 [[ $what == all || $what == report ]] && make_pdf report report
-[[ $what == all || $what == slides ]] && make_pdf presentation slides
+if [[ $what == all || $what == slides ]]; then
+    make_pdf presentation slides
+    "${PYTHON:-python3}" "$root/tools/build-notes.py"
+fi
 exit 0

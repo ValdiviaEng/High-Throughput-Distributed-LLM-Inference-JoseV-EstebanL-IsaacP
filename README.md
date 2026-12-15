@@ -2,7 +2,7 @@
 
 One vLLM model replica is served across 1, 2 or 4 tensor-parallel (TP) GPUs of a single Iris node. A closed-loop streaming client drives it and records throughput, time to first token (TTFT), inter-token latency (ITL), KV-cache occupancy and CPU/GPU resource use. The objective is the highest verified output-token throughput from one model using all four GPUs, plus strong and weak scaling.
 
-> **Status, 2026-12-15:** benchmark executed and reviewed. The [report](report/report.pdf) ([LaTeX source](report/report.tex), 5 pages) and [slides](presentation/slides.pdf) ([beamer source](presentation/slides.tex), 19 slides plus 1 backup) are complete and await team approval. Rebuild both with `tools/build-docs.sh`. Submission details (registration, exact cutoff and channel, presentation slot and time zone) are unconfirmed. See [requirements.md](requirements.md).
+> **Status, 2026-12-15:** benchmark executed and reviewed. The [report](report/report.pdf) ([LaTeX source](report/report.tex), 5 pages) and [slides](presentation/slides.pdf) ([beamer source](presentation/slides.tex), 19 slides plus 1 backup) are complete and await team approval. Speaker notes live in [presentation/notes.md](presentation/notes.md); the build turns them into `slides.pdfpc` (pdfpc and Podium) and [slides.pptx](presentation/slides.pptx) (PowerPoint, one picture per slide, with notes). Rebuild both with `tools/build-docs.sh`. Submission details (registration, exact cutoff and channel, presentation slot and time zone) are unconfirmed. See [requirements.md](requirements.md).
 
 ## Results
 
