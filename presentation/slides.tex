@@ -1,0 +1,414 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamerfont{title}{series=\bfseries}
+\setbeamerfont{subtitle}{series=\mdseries}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage{booktabs,array,listings,amssymb}
+
+\newcommand{\datadir}{../report/data}
+\input{../report/common/style.tex}
+\legendabovetrue
+
+\lstset{basicstyle=\ttfamily\scriptsize, columns=fullflexible, keepspaces=true,
+  breaklines=true, showstringspaces=false}
+
+% Large number with a short label, for result slides.
+\newcommand{\bignum}[3][iris]{\begin{minipage}[t]{\linewidth}\centering
+  {\fontsize{24}{26}\selectfont\bfseries\color{#1}#2}\\[2pt]{\footnotesize #3}\end{minipage}}
+\newcommand{\takeaway}[1]{\par\vspace{5mm}\begin{minipage}{\linewidth}\raggedright\small
+  \hangindent=1.1em\hangafter=1\textbf{\color{accent}$\blacktriangleright$}\ #1\end{minipage}\par}
+% Large number with a label, as a TikZ node under a plot panel (slide 12).
+\newcommand{\bignumnode}[4]{\node[anchor=north, text width=44mm, align=center] at ([yshift=-12mm]#1.south)
+  {{\fontsize{24}{26}\selectfont\bfseries\color{#2}#3}\\[2pt]{\footnotesize #4}};}
+
+\title{High-Throughput Distributed LLM Inference}
+\subtitle{One vLLM replica, tensor-parallel across the four GPUs of an Iris node}
+\author{Esteban Gerardo Leiva Montenegro\\Isaac Fabián Palma Medina\\José Ignacio Valdivia Agüero}
+\institute{Programming Machine Learning Algorithms for HPC\\Master in High Performance Computing, University of Luxembourg}
+\date{16 December 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ============================================================================
+\section{Project Overview}
+
+\begin{frame}{The question}
+  \begin{center}
+    {\Large Pythia 1.4B fits on one V100.}\\[2mm]
+    {\Large\bfseries\color{iris} What do four GPUs give it, and at what cost?}
+  \end{center}
+  \vspace{4mm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Goals}
+      \begin{enumerate}\small
+        \item Measure throughput and latency at TP\,=\,1, 2, 4.
+        \item Measure strong and weak scaling.
+        \item Find the highest throughput at TP\,=\,4.
+        \item Recompute each number from the raw records.
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Metrics}
+      \begin{itemize}\small
+        \item \textbf{Throughput}: output tokens per second.
+        \item \textbf{TTFT}: time from send to first token.
+        \item \textbf{ITL}: time between two tokens of one request.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Input and load}
+  \begin{columns}[c]
+    \begin{column}{0.4\textwidth}
+      \begin{itemize}\small
+        \item \textbf{Model}: Pythia 1.4B, FP16, 24 layers, pinned revision.
+        \item \textbf{Prompts}: 512 token IDs in, 128 tokens out.
+        \item The prompts are synthetic and deterministic.
+        \item Each TP size gets the same requests.
+        \item Fixed lengths remove length variance from the comparison.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \centering
+      \resizebox{\linewidth}{!}{\input{../report/figures/closed-loop.tex}}\\[2mm]
+      {\footnotesize Closed loop: at most $C$ requests in flight.\\A finished request starts the next request.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Why this is an HPC problem}
+  \begin{columns}[T, totalwidth=\textwidth]
+    \begin{column}{0.54\textwidth}
+      \vspace{0pt}\centering
+      \resizebox{\linewidth}{!}{\input{../report/figures/tp-layer.tex}}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \vspace{0pt}
+      \begin{itemize}\small
+        \item Each layer has two all-reduces. One forward pass has 48.
+        \item The count stays at 48 for each TP size. The arithmetic per GPU decreases.
+        \item The split also frees memory on each GPU.
+      \end{itemize}
+      \vspace{2mm}
+      {\scriptsize\centering\setlength{\tabcolsep}{4pt}
+      \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        TP & 1 & 2 & 4 \\
+        \midrule
+        Weights/GPU (GiB) & 2.64 & 1.32 & 0.66 \\
+        KV pool (k tokens) & 57 & 127 & 261 \\
+        \bottomrule
+      \end{tabular}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+\section{System Design}
+
+\begin{frame}{Architecture}
+  \centering
+  \resizebox{0.93\linewidth}{!}{\input{../report/figures/architecture.tex}}
+  \takeaway{Parallelism at three levels: HTTP streams on the host, one batch on each GPU, and one tensor split across the GPUs.}
+\end{frame}
+
+\begin{frame}{Execution model: one engine step}
+  \vspace{4mm}
+  \centering
+  \resizebox{\linewidth}{!}{\input{../report/figures/step-loop.tex}}
+  \vspace{5mm}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{itemize}\small
+        \item One process for each GPU. Rank 0 is in the engine.
+        \item Activations are on all ranks. Weights and KV cache are split by attention head.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{itemize}\small
+        \item Small all-reduces use the vLLM custom kernel. Large ones use an NCCL ring on NVLink.
+        \item NCCL logs and GPU UUIDs show one rank on each GPU.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+\section{Implementation Details}
+
+\begin{frame}[fragile]{Launch: one cell is one Slurm job}
+\begin{lstlisting}[language=bash, basicstyle=\ttfamily\footnotesize]
+# one node, one task, 7 CPUs per GPU (TP=4)
+sbatch --nodes=1 --ntasks=1 --cpus-per-task=28 \
+       --gpus-per-node=4 slurm/iris.sbatch
+# one vLLM replica, TP ranks joined by NCCL
+vllm serve "$MODEL_DIR" --tensor-parallel-size "$TP" \
+     --distributed-executor-backend mp
+\end{lstlisting}
+\begin{lstlisting}[language=python, basicstyle=\ttfamily\footnotesize]
+async def worker():           # C workers: at most C requests in flight
+    while queue:
+        results.append(await one_request(session, queue.popleft()))
+\end{lstlisting}
+  \takeaway{A campaign chains the jobs with \texttt{afterok} on one pinned node. Full code in the backup slide.}
+\end{frame}
+
+\begin{frame}{Life of one cell}
+  \centering
+  \resizebox{\linewidth}{!}{\input{../report/figures/lifecycle.tex}}
+  \vspace{2mm}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \textbf{Timed window}
+      \begin{itemize}\small
+        \item From the first request sent to the last token received.
+        \item Start-up, model load and warm-up are not in the window.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Acceptance checks}
+      \begin{itemize}\small
+        \item Slurm accounting, checksums, token counts.
+        \item Concurrency bound, rank placement, no preemption, clean teardown.
+        \item A separate script recomputes each headline number.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Software and settings}
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \textbf{Stack}
+      \begin{itemize}\small
+        \item vLLM 0.10.2, V0 engine, multiprocessing executor
+        \item PyTorch 2.8.0, NCCL 2.27.3
+        \item Python 3.11, asyncio and aiohttp client
+      \end{itemize}
+      \vspace{3mm}
+      \textbf{Scheduler limits}
+      \begin{itemize}\small
+        \item 64 sequences, 4,096 batched tokens
+        \item Larger limits only in the peak search
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Settings in each run}
+      \begin{itemize}\small
+        \item CUDA graphs for decode steps: less launch work for each step.
+        \item Custom all-reduce on NVLink.
+        \item PagedAttention, 16-token blocks, 85\% of GPU memory.
+        \item Prefix caching off: repeated prefixes do not increase throughput.
+        \item Prompts as token IDs: the server does no tokenization.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+\section{Performance Evaluation}
+
+\begin{frame}{Experimental setup}
+  \centering\small
+  \begin{tabular}{@{}l l l l r@{}}
+    \toprule
+    Experiment & Node & TP sizes & Load & Runs \\
+    \midrule
+    Concurrency sweep & iris-183 & 1, 2 & $C=1\dots64$, $N=$\,1,024 & 36 \\
+    Strong scaling & iris-184 & 1, 2, 4 & $C=64$, $N=$\,2,048 & 9 \\
+    Weak scaling & iris-184 & 1, 2, 4 & $C=4P$, $N=256P$ & 9 \\
+    Peak search & iris-184 & 4 & $C=$\,sequence limit\,$=64\dots384$ & 12 \\
+    \bottomrule
+  \end{tabular}
+  \vspace{6mm}
+  \begin{itemize}\small
+    \item Node: 4 $\times$ V100-SXM2-16GB, all GPU pairs on two NVLinks (NV2), 7 CPU cores for each GPU.
+    \item Strong and weak cells ran on the same node, in random order inside each repeat.
+    \item Each value is a median of three repeats. Bars show minimum to maximum.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Concurrency sweep, TP\,=\,1 and 2}
+  \centering
+  \def\sweepwidth{0.355\linewidth}
+  \input{../report/figures/plot-sweep.tex}
+  \takeaway{At TP\,=\,1, throughput increases by only 11\% from $C=32$ to 64, and TTFT p95 doubles. The TP\,=\,2 speedup increases with load: 1.15$\times$ at $C=1$, 1.39$\times$ at $C=64$.}
+\end{frame}
+
+\begin{frame}{Strong and weak scaling}
+  \centering
+  \def\scalingwidth{0.355\linewidth}
+  \def\scalingnotes{%
+    \bignumnode{group c1r1}{iris}{1.94$\times$}{4 GPUs, $C=64$: 48\% efficiency}
+    \bignumnode{group c2r1}{accent}{2.3$\times$}{lower TTFT p95: 1,254 to 547\,ms}
+    \bignumnode{group c3r1}{aion}{97.5\%}{weak efficiency: elapsed time stays at 59\,s}}
+  \input{../report/figures/plot-scaling.tex}
+\end{frame}
+
+\begin{frame}{Peak throughput at TP\,=\,4}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \def\peakwidth{\linewidth}
+      \input{../report/figures/plot-peak.tex}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \bignum{5,170}{output tokens/s: 384 sequences, 8,192 batched tokens}
+      \vspace{4mm}
+      \begin{itemize}\small
+        \item 1.31$\times$ the $C=64$ value, but 5.1$\times$ its TTFT p95.
+        \item Above 256 sequences, throughput changes by 1\% or less.
+        \item 256 sequences with 16,384 tokens: 99.4\% of the peak, 63\% of the TTFT p95.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Resource use at $C=64$}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \def\resourceswidth{\linewidth}
+      \input{../report/figures/plot-resources.tex}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \begin{itemize}\small
+        \item Mean GPU utilization decreases from 84\% to 62\%.
+        \item KV use decreases because the pool grows with the TP size.
+        \item KV use grows with load: 1\% at $C=1$ to 57\% at $C=64$ (TP\,=\,1).
+        \item Host CPU use stays at 15--17\% of the allocation.
+        \item GPU memory: 13.7--13.9\,GiB on each GPU in every cell. vLLM reserves 85\%.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+\section{Discussion}
+
+\begin{frame}{Bottlenecks}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      \begin{tikzpicture}\node[box, draw=iris, line width=0.8pt, font=\small, inner sep=6pt] {\parbox[t][40mm][t]{0.86\linewidth}{\raggedright%
+        \textbf{\color{iris}Communication}\\[2mm]
+        48 all-reduces in each step, for each TP size.\\[1mm]
+        Four GPUs cut the median ITL by only 1.85$\times$.\\[1mm]
+        We did not profile the steps.}};\end{tikzpicture}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{tikzpicture}\node[box, draw=aion, line width=0.8pt, font=\small, inner sep=6pt] {\parbox[t][40mm][t]{0.86\linewidth}{\raggedright%
+        \textbf{\color{aion!80!black}Memory}\\[2mm]
+        At $C=64$, TP\,=\,1 uses only 58\% of its KV pool.\\[1mm]
+        TP\,=\,1 holds approximately 89 sequences: too few for the peak batches.\\[1mm]
+        Memory helps only at large batches.}};\end{tikzpicture}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{tikzpicture}\node[box, draw=accent, line width=0.8pt, font=\small, inner sep=6pt] {\parbox[t][40mm][t]{0.86\linewidth}{\raggedright%
+        \textbf{\color{accent}Host and I/O}\\[2mm]
+        Client, server and engine share one cgroup.\\[1mm]
+        At 256 sequences and more, the p99 token gap is 0.4--0.5\,s.\\[1mm]
+        Our data do not show the cause of the plateau.}};\end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Replicas or one TP server?}
+  \centering\small
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    4 GPUs, 64 requests in flight & tokens/s & tokens/s per GPU & TTFT p95 & ITL p50 \\
+    \midrule
+    One TP\,=\,4 server, $C=64$ & 3,952 & 988 & 547\,ms & 11.4\,ms \\
+    Two TP\,=\,2 replicas, $C=32$ each$^\dagger$ & 4,677 & 1,169 & 454\,ms & 9.9\,ms \\
+    Four TP\,=\,1 replicas, $C=16$ each$^\dagger$ & \textbf{5,572} & \textbf{1,393} & \textbf{327\,ms} & \textbf{8.9\,ms} \\
+    \bottomrule
+  \end{tabular}\\[2mm]
+  {\footnotesize\raggedright $^\dagger$ Estimate from the concurrency sweep: ideal load balancing, no router cost. Not measured.\par}
+  \takeaway{The model fits one GPU. Under heavy load, replicas give more throughput and lower latency. TP helps a lightly loaded service.}
+\end{frame}
+
+\begin{frame}{Lessons learned}
+  \begin{itemize}\setlength{\itemsep}{4mm}
+    \item \textbf{Weak efficiency can hide idle GPUs.}\\ 97.5\% weak efficiency, but 554 tokens/s per GPU against 2,040 for one GPU.
+    \item \textbf{Scheduler limits are a second lever.}\\ Same 4 GPUs: batch limit 64 $\to$ 384 gives +31\%. TP\,=\,2 $\to$ 4 gives +40\%.
+    \item \textbf{Use more than one metric source.}\\ The HTTP KV gauge showed zero. The engine log showed the true values.
+    \item \textbf{Compare on one node.}\\ Matched cells in random order remove node-to-node variance.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Limitations and extensions}
+  \begin{columns}[T]
+    \begin{column}{0.4\textwidth}
+      \textbf{Limitations}
+      \begin{itemize}\small
+        \item One node type, one 1.4B model.
+        \item Fixed-length synthetic prompts.
+        \item The client runs on the same node as the server.
+        \item TP\,=\,1 and 2 were not searched at larger limits.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \textbf{Extensions}
+      \begin{itemize}\small
+        \item Measure four TP\,=\,1 replicas behind a router.
+        \item One all-reduce per layer (parallel residual): 24, not 48.
+        \item A model too large for one GPU: Pythia 6.9B or 12B.
+        \item Nsight traces: compute, all-reduce and host time.
+        \item Open-loop arrivals and real prompt lengths.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Summary}
+  \vspace{6mm}
+  \begin{columns}[T]
+    \begin{column}{0.3\textwidth}\bignum{1.94$\times$}{strong speedup on 4 GPUs}\end{column}
+    \begin{column}{0.3\textwidth}\bignum[aion]{97.5\%}{weak efficiency on 4 GPUs}\end{column}
+    \begin{column}{0.3\textwidth}\bignum{5,170}{peak tokens/s at TP\,=\,4}\end{column}
+  \end{columns}
+  \vspace{8mm}
+  \begin{center}
+    \small For a model that fits on one GPU, TP lowers latency at light load.\\
+    Under heavy load, replicas are the better use of the GPUs.\\[8mm]
+    {\large\bfseries Questions?}
+  \end{center}
+\end{frame}
+
+\appendix
+\begin{frame}[fragile]{Backup: launch and client code}
+\begin{lstlisting}[language=bash]
+sbatch --nodes=1 --ntasks=1 --cpus-per-task=28 --gpus-per-node=4 \
+       --time=00:12:00 slurm/iris.sbatch
+# slurm/iris.sbatch: a single task owns all TP GPUs
+srun --kill-on-bad-exit=1 --nodes=1 --ntasks=1 --gpus-per-task="$TP" \
+     bash -l slurm/serve-cell.sh
+# slurm/serve-cell.sh: one vLLM replica, TP ranks are local processes joined by NCCL
+vllm serve "$MODEL_DIR" --tensor-parallel-size "$TP" \
+     --distributed-executor-backend mp --dtype half --max-model-len 2048 \
+     --gpu-memory-utilization 0.85 --no-enable-prefix-caching \
+     --max-num-seqs "$max_seqs" --max-num-batched-tokens "$max_batched_tokens" &
+python -m llm_bench run --tp "$TP" --concurrency "$C" --count "$N"
+\end{lstlisting}
+\begin{lstlisting}[language=python]
+async def run_requests(session, rows, C):                     # client.py, simplified
+    queue = deque(rows)                                       # same order for each TP
+    async def worker():
+        while queue:                                          # a done request frees a slot
+            row = queue.popleft()
+            results.append(await one_request(session, row))   # one SSE stream, timed
+    await asyncio.gather(*(worker() for _ in range(C)))       # at most C in flight
+\end{lstlisting}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,15 @@
+% Life of one measured cell: one Slurm job, from submission to acceptance.
+\begin{tikzpicture}[x=1cm, y=1cm,
+    step/.style={box, minimum height=9mm, text width=#1},
+    step/.default=18mm]
+  \node[step] (s1) at (0,0)    {\textbf{sbatch}\\[-1pt]{\scriptsize afterok chain}};
+  \node[step] (s2) at (2.3,0) {\textbf{srun}\\[-1pt]{\scriptsize 1 task, $P$ GPUs}};
+  \node[step] (s3) at (4.6,0)  {\textbf{Serve}\\[-1pt]{\scriptsize vLLM, /health}};
+  \node[step] (s4) at (6.9,0) {\textbf{Warmup}\\[-1pt]{\scriptsize 16 requests}};
+  \node[step, draw=accent, line width=0.8pt] (s5) at (9.2,0) {\textbf{Measure}\\[-1pt]{\scriptsize $N$ requests, $\le C$}};
+  \node[step] (s6) at (11.5,0){\textbf{Teardown}\\[-1pt]{\scriptsize bounded, checked}};
+  \node[step=18mm, soft] (s7) at (13.8,0) {\textbf{Accept}\\[-1pt]{\scriptsize gates, recompute}};
+  \foreach \a/\b in {s1/s2, s2/s3, s3/s4, s4/s5, s5/s6, s6/s7} \draw[flow] (\a) -- (\b);
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}, slate]
+    ([yshift=-2pt]s5.south west) -- node[below=4pt, tag] {timed window: first send to last token} ([yshift=-2pt]s5.south east);
+\end{tikzpicture}

@@ -1,0 +1,40 @@
+% One vLLM replica, tensor-parallel across the GPUs of one Iris node (drawn for TP=4).
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % host side
+  \node[proc, text width=29mm] (client) at (-0.3, 1.5)
+       {\textbf{Closed-loop client}\\{\scriptsize asyncio, $\le C$ streams}};
+  \node[soft, text width=29mm] (samp) at (-0.3, -0.5)
+       {\textbf{Samplers}\\{\scriptsize GPU, cgroup, engine log}};
+  \node[proc, text width=25mm] (api) at (4.8, 1.5)
+       {\textbf{API server}\\{\scriptsize HTTP, token IDs}};
+  \node[proc, text width=25mm, draw=accent] (eng) at (4.8, -0.5)
+       {\textbf{Engine process}\\{\scriptsize scheduler, KV blocks}};
+  % GPUs in a 2 x 2 square so that every NVLink pair is visible
+  \foreach \i/\x/\y in {0/8.4/-0.5, 1/10.9/-0.5, 2/8.4/1.5, 3/10.9/1.5}
+    \node[gpu] (g\i) at (\x, \y) {\textbf{GPU \i}\\{\scriptsize rank \i}};
+  \begin{scope}[on background layer]
+    \foreach \a/\b in {g0/g1, g2/g3, g0/g2, g1/g3, g0/g3, g1/g2} \draw[link] (\a) -- (\b);
+  \end{scope}
+  % flows
+  \draw[flow] (client) -- node[above, tag] {HTTP / SSE} (api);
+  \draw[flow] (api) -- node[right, tag] {IPC} (eng);
+  \draw[hot] (eng) -- node[below, tag] {rank 0} (g0);
+  \draw[flow, dashed] (eng.north east) to[out=35, in=180] (g2.west);
+  \draw[flow, dotted, draw=slate] (samp) -- (client);
+  % groups
+  \node[group, fit=(client)(samp)(api)(eng)] (host) {};
+  \node[tag, anchor=north west] (hostlabel) at (host.south west) {Host: one task cgroup, 7 cores per rank};
+  \node[group, fit=(g0)(g1)(g2)(g3)] (gpus) {};
+  \node[tag, anchor=north west] (gpulabel) at (gpus.south west) {4 $\times$ V100-SXM2-16GB, every pair NV2};
+  \node[draw=navy, line width=0.6pt, rounded corners=4pt, inner sep=5pt,
+        fit=(host)(gpus)(hostlabel)(gpulabel)] (job) {};
+  \node[font=\footnotesize\bfseries, text=navy, anchor=south west, inner sep=2pt]
+       at (job.north west) {Slurm job: 1 node (iris-184), 1 task, $P \in \{1,2,4\}$ TP ranks};
+  % legend (report only)
+  \ifslides\else
+  \node[anchor=north west, font=\scriptsize, text=navy, inner sep=0pt] at ([yshift=-4pt]job.south west) {%
+    \tikz[baseline=-0.5ex]\draw[link] (0,0) -- (0.5,0); NVLink, all-reduce of partial sums\quad
+    \tikz[baseline=-0.5ex]\draw[hot] (0,0) -- (0.5,0); rank 0 runs inside the engine\quad
+    \tikz[baseline=-0.5ex]\draw[flow, dashed] (0,0) -- (0.5,0); step plan to ranks $1..P{-}1$};
+  \fi
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+% One Pythia (GPT-NeoX) layer under tensor parallelism: parallel residual, two all-reduces.
+\begin{tikzpicture}[x=1cm, y=1cm, font=\footnotesize]
+  \node[box, text width=13mm] (x) at (0,0) {$x$\\{\scriptsize $B \times d$}};
+  \foreach \k/\o in {2/0.18, 1/0.09, 0/0} {
+    \node[box, fill=iris!\the\numexpr 5+7*\k\relax, minimum width=40mm, minimum height=9mm]
+      (att\k) at (3.4+\o, 0.85+\o) {};
+    \node[box, fill=aion!\the\numexpr 5+7*\k\relax, minimum width=40mm, minimum height=9mm]
+      (mlp\k) at (3.4+\o, -0.85+\o) {};
+  }
+  \node[align=center, font=\footnotesize] at (att0) {Attention, $H/P$ heads\\{\scriptsize column split, then row split}};
+  \node[align=center, font=\footnotesize] at (mlp0) {MLP, $4d/P$ columns\\{\scriptsize column split, then row split}};
+  \node[circle, draw=accent, line width=0.7pt, inner sep=1pt] (ar1) at (6.5, 0.85) {$\Sigma$};
+  \node[circle, draw=accent, line width=0.7pt, inner sep=1pt] (ar2) at (6.5,-0.85) {$\Sigma$};
+  \node[circle, draw=navy, inner sep=0.5pt] (add) at (7.6, 0) {$+$};
+  \node[box] (y) at (8.6, 0) {$y$};
+  \draw[flow] (x.east) -- ++(0.35,0) |- (att0.west);
+  \draw[flow] (x.east) -- ++(0.35,0) |- (mlp0.west);
+  \draw[flow] (att2.east |- ar1) -- (ar1);
+  \draw[flow] (mlp2.east |- ar2) -- (ar2);
+  \draw[flow] (ar1) -| (add);
+  \draw[flow] (ar2) -| (add);
+  \draw[flow, slate] (x.south) |- (7.6,-1.75) node[pos=0.75, below, tag] {residual} -- (add.south);
+  \draw[flow] (add) -- (y);
+  \node[tag, above=1pt of ar1] {all-reduce};
+  \node[tag, below=1pt of ar2] {all-reduce};
+  \ifslides\else\node[tag] at (3.6,1.75) {one shard per rank, $P$ ranks};\fi
+\end{tikzpicture}

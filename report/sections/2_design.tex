@@ -1,0 +1,21 @@
+\section{System Design}
+
+\begin{figure}[H]
+  \centering
+  \resizebox{0.94\linewidth}{!}{\input{figures/architecture.tex}}
+  \caption{System architecture, drawn for TP\,=\,4. Parallelism occurs at three levels: concurrent HTTP streams on the host, continuous batching on each GPU, and tensor parallelism across GPUs, joined by all-reduce over NVLink.}
+  \label{fig:arch}
+\end{figure}
+
+\head{Components.} One measured cell is one Slurm job on one node with one task, $P$ GPUs and seven CPU cores per GPU (Figure~\ref{fig:arch}). Inside the task, the client, the vLLM API server, the engine and the samplers share one cgroup. The engine process holds the scheduler, the KV block table and TP rank~0. The multiprocessing executor starts ranks $1..P{-}1$ as separate worker processes, one per GPU. The node is \texttt{iris-184}: four Tesla V100-SXM2-16GB, every GPU pair connected by two NVLinks (NV2). For every TP\,>\,1 run, NCCL logs, process IDs, PCI bus IDs and GPU UUIDs confirm one rank per GPU.
+
+
+\begin{wrapfigure}{r}{0.47\linewidth}
+  \vspace{-12pt}
+  \centering
+  \resizebox{\linewidth}{!}{\input{figures/tp-layer.tex}}
+  \caption{One Pythia layer under TP. Each branch ends in a row-split projection, and an all-reduce sums its partial results.}
+  \label{fig:tp}
+  \vspace{-8pt}
+\end{wrapfigure}
+\head{Execution model.} The API server receives a request, keeps its stream open and passes it to the engine. At every step the scheduler forms one batch of at most \texttt{max\_num\_seqs} sequences and \texttt{max\_num\_batched\_tokens} tokens. The batch mixes prefills of new requests and one decode token for each running request. The engine sends the step plan to the workers through shared memory. Each rank then runs the same 24 layers on its shard (Figure~\ref{fig:tp}). Activations of size $B\times d$ are replicated, while weights and the KV cache are split by attention head. Two all-reduces per layer synchronize the ranks: vLLM's custom all-reduce kernel for small messages, and otherwise NCCL~2.27.3, which forms a ring over NVLink peer-to-peer. Rank~0 samples the next token of every sequence, and the API server streams it to the client as one server-sent event. The step is synchronous: the slowest rank and the collectives set its duration.

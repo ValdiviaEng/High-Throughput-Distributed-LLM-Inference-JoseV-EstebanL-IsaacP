@@ -1,0 +1,53 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage[margin=2cm, top=1.8cm, bottom=2cm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array,xcolor,enumitem,makecell}
+\usepackage{microtype}
+\usepackage{listings}
+\usepackage{wrapfig}
+\usepackage{float}
+
+\newcommand{\datadir}{data}
+\input{common/style.tex}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf, skip=4pt}
+
+% Run-in paragraph heading.
+\newcommand{\head}[1]{\textbf{#1}\enspace}
+\setlist{nosep, leftmargin=1.3em}
+\setlength{\parskip}{2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+
+\lstset{basicstyle=\ttfamily\scriptsize, columns=fullflexible, keepspaces=true,
+  frame=lines, aboveskip=4pt, belowskip=4pt, breaklines=true, showstringspaces=false}
+
+\title{\vspace{-8mm}High-Throughput Distributed LLM Inference\\[2pt]
+  \large One vLLM replica, tensor-parallel across the four GPUs of an Iris node}
+\author{Esteban Gerardo Leiva Montenegro \and Isaac Fabián Palma Medina \and José Ignacio Valdivia Agüero\\[3pt]
+  \small Programming Machine Learning Algorithms for HPC\\ \small Master in High Performance Computing, University of Luxembourg}
+\date{\small December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-6mm}
+\input{sections/0_abstract}
+\input{sections/1_overview}
+\input{sections/2_design}
+\input{sections/3_implementation}
+\input{sections/4_evaluation}
+\input{sections/5_discussion}
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{kwon2023} W.~Kwon et al., ``Efficient Memory Management for Large Language Model Serving with PagedAttention,'' \emph{SOSP}, 2023. \url{https://arxiv.org/abs/2309.06180}
+\bibitem{shoeybi2019} M.~Shoeybi et al., ``Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism,'' 2019. \url{https://arxiv.org/abs/1909.08053}
+\bibitem{pythia} EleutherAI, Pythia-1.4B model card. \url{https://huggingface.co/EleutherAI/pythia-1.4b}
+\bibitem{vllmmetrics} vLLM v0.10.2, \texttt{vllm/engine/metrics.py}. \url{https://github.com/vllm-project/vllm/blob/v0.10.2/vllm/engine/metrics.py}
+\end{thebibliography}
+\end{document}

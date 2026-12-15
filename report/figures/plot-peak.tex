@@ -1,0 +1,25 @@
+% Throughput against TTFT p95. TP=4 scheduler search (open: one run, filled: median of 3),
+% with the TP=1 and TP=2 strong-scaling cells (C=64) as reference.
+\providecommand{\peakwidth}{0.5\linewidth}
+\begin{tikzpicture}
+\begin{axis}[minimal, width=\peakwidth, height=0.6*\peakwidth,
+    xlabel={TTFT p95 (ms)}, ylabel={Output tokens/s}, xmin=0, xmax=3200, ymin=1500, ymax=6100,
+    title={Throughput against latency}]
+  \addplot[only marks, mark=square*, mark size=1.8pt, tpone] coordinates {(1254,2040)};
+  \addplot[only marks, mark=square*, mark size=1.8pt, tptwo] coordinates {(878,2822)};
+  \addplot[only marks, mark=o, mark size=2pt, tpfour, line width=0.7pt]
+    table[x=ttft95, y=tok, col sep=comma, restrict expr to domain={\thisrow{runs}}{1:1}] {\datadir/peak.csv};
+  \addplot[only marks, mark=*, mark size=2pt, tpfour,
+           error bars/x dir=both, error bars/x explicit, error bars/y dir=both, error bars/y explicit,
+           error bars/error bar style={line width=0.4pt}]
+    table[x=ttft95, y=tok, x error plus=ttft95p, x error minus=ttft95m, y error plus=tokp, y error minus=tokm,
+          col sep=comma, restrict expr to domain={\thisrow{runs}}{3:3}] {\datadir/peak.csv};
+  \node[tag, anchor=west] at (axis cs:1330,2040) {TP=1, $C=64$};
+  \node[tag, anchor=west] at (axis cs:960,2822) {TP=2, $C=64$};
+  \node[tag, anchor=west] at (axis cs:640,3915) {TP=4, 64 seq.};
+  \node[tag, anchor=west] at (axis cs:1140,4538) {128};
+  \node[tag, anchor=north west] at (axis cs:2110,4900) {256, 4k};
+  \draw[slate, line width=0.3pt] (axis cs:1790,5180) -- (axis cs:900,5650) node[tag, anchor=south] {256, 8k and 16k};
+  \draw[slate, line width=0.3pt] (axis cs:2796,5220) -- (axis cs:2796,5650) node[tag, anchor=south east] {384, 8k (peak)};
+\end{axis}
+\end{tikzpicture}

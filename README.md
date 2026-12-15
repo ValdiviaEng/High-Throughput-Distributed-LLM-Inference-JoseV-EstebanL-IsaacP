@@ -2,7 +2,7 @@
 
 One vLLM model replica is served across 1, 2 or 4 tensor-parallel (TP) GPUs of a single Iris node. A closed-loop streaming client drives it and records throughput, time to first token (TTFT), inter-token latency (ITL), KV-cache occupancy and CPU/GPU resource use. The objective is the highest verified output-token throughput from one model using all four GPUs, plus strong and weak scaling.
 
-> **Status, 2026-12-15:** benchmark executed and reviewed. The [report](report/report.md) and [slides](presentation/slides.md) are working drafts awaiting team review and final PDF inspection. Submission details (registration, exact cutoff and channel, presentation slot and time zone) are unconfirmed. See [requirements.md](requirements.md).
+> **Status, 2026-12-15:** benchmark executed and reviewed. The [report](report/report.pdf) ([LaTeX source](report/report.tex), 5 pages) and [slides](presentation/slides.pdf) ([beamer source](presentation/slides.tex), 19 slides plus 1 backup) are complete and await team approval. Rebuild both with `tools/build-docs.sh`. Submission details (registration, exact cutoff and channel, presentation slot and time zone) are unconfirmed. See [requirements.md](requirements.md).
 
 ## Results
 
@@ -40,7 +40,8 @@ Pythia 1.4B, FP16, 512 input and 128 output tokens, one pinned node (`iris-184`,
 | `tests/` | Unit and mock-server integration tests (43), no GPU needed. |
 | `tools/verify_evidence.py`, `tools/client_itl.py` | Independent recomputation of headline numbers from raw run data; client-side ITL per run. |
 | `evidence/` | Reviewed, hash-listed run data and analyses; [layout and verification](evidence/README.md). |
-| `report/`, `presentation/` | Report, slides and architecture diagram (working drafts). |
+| `report/`, `presentation/` | Report (`report.tex`, `sections/`) and beamer slides (`slides.tex`) with built PDFs. Standard article style and the default beamer theme. Figure colours and styles are in `report/common/style.tex`. TikZ diagrams and pgfplots figures in `report/figures/*.tex` read `report/data/*.csv`. |
+| `tools/build-docs.sh`, `tools/export_plot_data.py` | Builds both PDFs with latexmk. `--data` first exports the plot data from the committed evidence (standard library only). |
 | `campaign-results/` | The original 27-cell TP=1/2 archive and a teammate's review of it (`review/REVIEW.md`: all 27 accepted; the TP=2 rank-to-UUID mapping was not logged, so those cells rest on a documented criterion). The placement-instrumented replacement in `evidence/` records the mapping. |
 | `requirements-serving.lock` | Observed Iris package freeze: evidence, not a portable install guarantee. |
 | [requirements.md](requirements.md) | Requirement checklist and status. |

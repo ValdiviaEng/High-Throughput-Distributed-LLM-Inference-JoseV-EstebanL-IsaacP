@@ -1,0 +1,3 @@
+\begin{abstract}
+\noindent We measure how far one vLLM serving replica of Pythia~1.4B scales when it is tensor-parallel across the four V100 GPUs of one ULHPC Iris node. With 64 concurrent streams, four GPUs raise output throughput from 2,040 to 3,952 tokens/s (1.94$\times$, 48\% efficiency) and cut the p95 time to first token from 1.25\,s to 0.55\,s. When the load grows with the GPU count, efficiency stays at 97.5\%. Larger scheduler limits at four GPUs reach 5,170 tokens/s, at a p95 time to first token of 2.8\,s. By estimate, four single-GPU replicas would do better at this load. Every number is a median of three repeats, recomputed from raw records.
+\end{abstract}

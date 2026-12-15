@@ -1,0 +1,16 @@
+% One engine step of vLLM with TP=P. The loop repeats for every generated token.
+% All five boxes share one size, so the step badges sit on one line.
+\begin{tikzpicture}[x=1cm, y=1cm,
+    st/.style={box, text width=26mm, minimum height=16mm},
+    num/.style={circle, fill=navy, text=white, font=\scriptsize\bfseries, inner sep=1.2pt}]
+  \node[st] (a) at (0,0)    {\textbf{Schedule}\\{\scriptsize engine: pick $\le$ 64 sequences, $\le$ 4,096 tokens}};
+  \node[st] (b) at (3.3,0)  {\textbf{Broadcast}\\{\scriptsize step plan to ranks through shared memory}};
+  \node[st, draw=iris, fill=iris!6] (c) at (6.6,0) {\textbf{Forward pass}\\{\scriptsize $P$ ranks, 24 layers, 48 all-reduces}};
+  \node[st] (d) at (9.9,0)  {\textbf{Sample}\\{\scriptsize rank 0 picks one token per sequence}};
+  \node[st] (e) at (13.2,0) {\textbf{Stream}\\{\scriptsize API server sends one SSE event}};
+  \foreach \n/\k in {a/1, b/2, c/3, d/4, e/5} \node[num] at (\n.north west) {\k};
+  \foreach \u/\v in {a/b, b/c, c/d, d/e} \draw[flow] (\u) -- (\v);
+  \draw[flow, slate] (e.south) -- ++(0,-0.45) -| node[pos=0.25, below, tag] {next step: one more token for each active sequence, and new prefills join} (a.south);
+  \draw[decorate, decoration={brace, amplitude=4pt}, accent, line width=0.6pt]
+    ([yshift=3pt]c.north west) -- node[above=4pt, font=\scriptsize, text=accent] {synchronous: the slowest rank sets the step time} ([yshift=3pt]c.north east);
+\end{tikzpicture}

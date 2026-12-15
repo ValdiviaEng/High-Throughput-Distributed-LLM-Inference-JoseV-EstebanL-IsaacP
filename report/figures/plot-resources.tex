@@ -1,0 +1,20 @@
+% Resource use in the strong cells (C=64): one group per metric, one bar per TP size.
+\providecommand{\resourceswidth}{0.5\linewidth}
+\begin{tikzpicture}
+\begin{axis}[minimal, width=\resourceswidth, height=0.62*\resourceswidth,
+    ybar=1pt, bar width=7pt, ymin=0, ymax=100, ytick={0,25,50,75,100},
+    ylabel={Percent}, xtick={0,1,2},
+    xticklabels={GPU utilization, KV pool used, CPU used},
+    xticklabel style={font=\scriptsize}, enlarge x limits=0.22,
+    title={Resource use at $C=64$},
+    legend style={at={(0.98,0.97)}, anchor=north east}, legend columns=1,
+    legend image code/.code={\fill[#1] (0cm,-0.08cm) rectangle (0.25cm,0.12cm);}]
+  \foreach \tp/\col in {1/tpone, 2/tptwo, 4/tpfour} {
+    \edef\temp{\noexpand\addplot[fill=\col, draw=none,
+      error bars/y dir=both, error bars/y explicit, error bars/error bar style={navy, line width=0.4pt}]
+      table[col sep=comma, x=m, y=v, y error plus=p, y error minus=n] {\noexpand\datadir/resources-tp\tp.csv};
+      \noexpand\addlegendentry{TP=\tp}}
+    \temp
+  }
+\end{axis}
+\end{tikzpicture}

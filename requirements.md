@@ -9,9 +9,9 @@ Status snapshot: 2026-12-15. `[x]` means completed with the stated evidence; `[ 
 - [x] **Evaluate strong and weak scaling, speedup and efficiency.** Same-node matched cohort: 6 strong and 6 weak pairs, recomputed independently. Strong C=64: 1.38× (TP=2), 1.94× (TP=4). Weak: 98.2% and 97.5%.
 - [x] **Report elapsed time, throughput, CPU and GPU compute and memory utilization.** Tables and figures in the report and `evidence/final-benchmark/results-tables.md`.
 - [x] **Describe hardware, process/thread configuration, software and inputs.** Report sections 2 and 3; per-run `environment.txt` and `config.toml` in the archives.
-- [x] **Provide an architecture diagram.** `report/architecture.svg`, drawn for the four-GPU node.
-- [ ] **Report with the five sections** (Project Overview, System Design, Implementation Details, Performance Evaluation, Discussion). Working draft in `report/report.md`; page limits, team review and final PDF inspection remain.
-- [ ] **Presentation with the same five sections.** Working draft in `presentation/slides.md`; rehearsal of the roughly 20-minute talk and team review remain.
+- [x] **Provide an architecture diagram.** `report/figures/architecture.tex` (TikZ), drawn for the four-GPU node, with a TP layer diagram in `report/figures/tp-layer.tex`.
+- [ ] **Report with the five sections** (Project Overview, System Design, Implementation Details, Performance Evaluation, Discussion). `report/report.tex` → `report/report.pdf` (LaTeX, 5 A4 pages, built by `tools/build-docs.sh`). Includes the Slurm launch and client excerpts and an experimental-setup table, and each capped section is within its page. Numbers checked against `report/data/*.csv`, visually inspected 2026-12-15. **Team approval remains.**
+- [ ] **Presentation with the same five sections.** `presentation/slides.tex` → `presentation/slides.pdf` (default beamer theme, 19 slides plus a backup code slide, 16:9, TikZ diagrams). Slide text follows the structural rules of ASD-STE100: the structure check passes, but the vocabulary was not checked against the official dictionary. Visually inspected 2026-12-15. **Rehearsal of the roughly 20-minute talk and team approval remain.**
 - [ ] **Submit the report before December 16 and present December 16, 13:00–17:15.** Exact cutoff, channel, slot and time zone, and registration acceptance, are unconfirmed.
 
 ## Team methodology and execution
@@ -37,5 +37,5 @@ Status snapshot: 2026-12-15. `[x]` means completed with the stated evidence; `[ 
 ## Completion handoff
 
 - [x] README replaced with the final overview, commands, results and limitations.
-- [ ] Visually inspect the exported report and slide PDFs and obtain team approval.
+- [ ] Visually inspect the exported report and slide PDFs and obtain team approval. The PDFs were inspected on 2026-12-15 and the superseded draft and working PDFs removed; team approval remains.
 - [ ] Confirm submission requirements with the instructor.

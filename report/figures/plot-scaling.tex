@@ -1,0 +1,28 @@
+% Matched cohort on iris-184. Strong: C=64, N=2,048. Weak: C=4P, N=256P.
+\providecommand{\scalingwidth}{0.36\linewidth}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=12mm},
+    minimal, width=\scalingwidth, height=0.68*\scalingwidth,
+    xtick={0,1,2}, xticklabels={1,2,4}, xlabel={GPUs (TP ranks $P$)},
+    xmin=-0.6, xmax=2.6, enlarge x limits=false,
+    nodes near coords style={font=\scriptsize, text=navy, fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt}]
+  \nextgroupplot[title={Strong speedup, $C=64$}, ymin=0, ymax=4.4, ytick={0,1,2,3,4}]
+    \addplot[only marks, mark=-, mark size=8pt, slate, line width=0.8pt] coordinates {(0,1) (1,2) (2,4)};
+    \node[tag, anchor=east] at (axis cs:1.62,4) {ideal};
+    \addplot[bars, fill=iris, bar width=10pt, nodes near coords={\pgfmathprintnumber[fixed, precision=2]{\pgfplotspointmeta}$\times$},
+             error bars/y dir=both, error bars/y explicit, error bars/error bar style={navy, line width=0.5pt}]
+      table[x expr=\coordindex, y=speedup, y error plus expr=\thisrow{speedupmax}-\thisrow{speedup},
+            y error minus expr=\thisrow{speedup}-\thisrow{speedupmin}, col sep=comma] {\datadir/strong.csv};
+  \nextgroupplot[title={TTFT p95 at $C=64$ (ms)}, ymin=0, ymax=1500]
+    \addplot[bars, fill=accent, bar width=10pt, nodes near coords={\pgfmathprintnumber[fixed, precision=0]{\pgfplotspointmeta}},
+             error bars/y dir=both, error bars/y explicit, error bars/error bar style={navy, line width=0.5pt}]
+      table[x expr=\coordindex, y=ttft95, y error plus=ttft95p, y error minus=ttft95m, col sep=comma] {\datadir/strong.csv};
+  \nextgroupplot[title={Weak efficiency, $C=4P$ (\%)}, ymin=0, ymax=118, ytick={0,25,50,75,100}]
+    \addplot[draw=slate, dashed, line width=0.6pt, mark=none] coordinates {(-0.6,100) (2.6,100)};
+    \addplot[bars, fill=aion, bar width=10pt, nodes near coords={\pgfmathprintnumber[fixed, precision=1]{\pgfplotspointmeta}},
+             error bars/y dir=both, error bars/y explicit, error bars/error bar style={navy, line width=0.5pt}]
+      table[x expr=\coordindex, y=eff, y error plus=effp, y error minus=effm, col sep=comma] {\datadir/weak.csv};
+\end{groupplot}
+% Optional hook: the slides place one callout under each panel.
+\ifdefined\scalingnotes\scalingnotes\fi
+\end{tikzpicture}

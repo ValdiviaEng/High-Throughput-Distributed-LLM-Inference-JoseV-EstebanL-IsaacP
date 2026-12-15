@@ -1,0 +1,27 @@
+% Concurrency sweep, TP=1/2, N=1,024 (iris-183). Medians, bars = min-max of 3 repeats.
+% \sweepwidth sets the width of each panel.
+\providecommand{\sweepwidth}{0.36\linewidth}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=11mm},
+    minimal, width=\sweepwidth, height=0.68*\sweepwidth,
+    xmode=log, log basis x=2, xtick={1,4,8,16,32,64}, xticklabels={1,4,8,16,32,64},
+    xlabel={Concurrency $C$}, xmin=0.8, xmax=80]
+  \nextgroupplot[title={Output tokens/s}, ymin=0, ymax=3000,
+                 legend to name=sweeplegend, legend columns=\iflegendabove 2\else 1\fi]
+    \addplot[series, tpone] table[x=c, y=tok, y error plus=tokp, y error minus=tokm, col sep=comma] {\datadir/sweep-tp1.csv};
+    \addlegendentry{TP=1}
+    \addplot[series, tptwo] table[x=c, y=tok, y error plus=tokp, y error minus=tokm, col sep=comma] {\datadir/sweep-tp2.csv};
+    \addlegendentry{TP=2}
+  \nextgroupplot[title={TTFT p95 (ms)}, ymin=0]
+    \addplot[series, tpone] table[x=c, y=ttft95, y error plus=ttft95p, y error minus=ttft95m, col sep=comma] {\datadir/sweep-tp1.csv};
+    \addplot[series, tptwo] table[x=c, y=ttft95, y error plus=ttft95p, y error minus=ttft95m, col sep=comma] {\datadir/sweep-tp2.csv};
+  \nextgroupplot[title={ITL p50 (ms)}, ymin=0, ymax=24]
+    \addplot[series, tpone] table[x=c, y=itl50, y error plus=itl50p, y error minus=itl50m, col sep=comma] {\datadir/sweep-tp1.csv};
+    \addplot[series, tptwo] table[x=c, y=itl50, y error plus=itl50p, y error minus=itl50m, col sep=comma] {\datadir/sweep-tp2.csv};
+\end{groupplot}
+\iflegendabove
+  \node[anchor=south] at ([yshift=6mm]group c2r1.north) {\pgfplotslegendfromname{sweeplegend}};
+\else
+  \node[anchor=north west] at ([xshift=4mm, yshift=-1mm]group c1r1.north west) {\pgfplotslegendfromname{sweeplegend}};
+\fi
+\end{tikzpicture}

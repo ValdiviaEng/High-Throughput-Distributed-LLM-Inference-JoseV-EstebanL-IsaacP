@@ -1,0 +1,44 @@
+\section{Implementation Details}
+
+\head{Launch.} Each cell is one batch job. A campaign chains the jobs with \texttt{--dependency=afterok} on one pinned node. Account, partition and reservation options are omitted below.
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=bash]
+# One cell (TP=4 shown): one node, one task, 7 CPUs per GPU
+sbatch --nodes=1 --ntasks=1 --cpus-per-task=28 --gpus-per-node=4 \
+       --time=00:12:00 slurm/iris.sbatch
+# slurm/iris.sbatch: a single task owns all TP GPUs
+srun --kill-on-bad-exit=1 --nodes=1 --ntasks=1 --gpus-per-task="$TP" \
+     bash -l slurm/serve-cell.sh
+\end{lstlisting}
+\end{minipage}
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=bash, aboveskip=0pt]
+# slurm/serve-cell.sh: one vLLM replica, TP ranks are local processes joined by NCCL
+vllm serve "$MODEL_DIR" --tensor-parallel-size "$TP" \
+     --distributed-executor-backend mp --dtype half --max-model-len 2048 \
+     --gpu-memory-utilization 0.85 --no-enable-prefix-caching \
+     --max-num-seqs "$max_seqs" --max-num-batched-tokens "$max_batched_tokens" &
+# wait for /health, record PIDs, GPU UUIDs and NCCL topology, then run the client
+python -m llm_bench run --tp "$TP" --concurrency "$CONCURRENCY" \
+       --count "$REQUESTS" ...
+\end{lstlisting}
+\end{minipage}
+
+\head{Client.} The client sends prompts as token IDs, so the server does no tokenization. It times every streamed token and never interpolates.
+\par\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[language=python]
+async def run_requests(session, rows, C):                     # llm_bench/client.py, simplified
+    queue = deque(rows)                                       # manifest order, same for every TP size
+    async def worker():
+        while queue:                                          # a finished request frees its slot
+            row = queue.popleft()
+            results.append(await one_request(session, row))   # one SSE stream, every token timed
+    await asyncio.gather(*(worker() for _ in range(C)))       # at most C requests in flight
+\end{lstlisting}
+\end{minipage}
+
+\head{Parallel strategy.} Parallelism is intra-node TP with $P\in\{1,2,4\}$ ranks, one process per GPU, plus request-level concurrency: $C$ asyncio streams feed one continuously batched server. The final campaign has no inter-node communication. All-reduce traffic stays on NVLink.
+
+\head{Libraries and optimizations.} vLLM~0.10.2 (V0 engine, multiprocessing executor), PyTorch~2.8.0+cu128, NCCL~2.27.3, Transformers~4.55.4, Python~3.11.5, aiohttp. Every run uses CUDA graphs for decode steps, which remove most kernel-launch work, and vLLM's custom all-reduce over NVLink. PagedAttention uses 16-token blocks and 85\% of GPU memory. Prefix caching is off, so repeated prefixes do not inflate throughput. The scheduler limits are 64 sequences and 4,096 batched tokens unless stated.
+
+\head{Acceptance.} Each cell runs start-up, a 16-request warm-up, the timed measurement and a bounded teardown. It counts only if automated checks pass. The checks cover Slurm job and step accounting, checksummed transfer, request identities and token counts, the concurrency bound, KV samples, GPU and cgroup scope, rank placement, absence of preemption, and bounded teardown. A separate script recomputes every headline number from the raw records.

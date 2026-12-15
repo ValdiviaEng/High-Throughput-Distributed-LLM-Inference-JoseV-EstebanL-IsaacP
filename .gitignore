@@ -9,3 +9,14 @@ models/
 .env
 .env.*
 !.env.example
+
+# LaTeX build files (tools/build-docs.sh writes them to a temporary folder)
+*.aux
+*.fdb_latexmk
+*.fls
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.synctex.gz

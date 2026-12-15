@@ -1,0 +1,61 @@
+% Shared colours, TikZ and pgfplots styles for the report and the slides.
+% The including file defines \datadir (path to report/data) before \input of this file.
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{groupplots}
+
+\definecolor{navy}{HTML}{1D3345}
+\definecolor{slate}{HTML}{61717D}
+\definecolor{accent}{HTML}{E13B21}
+\definecolor{mist}{HTML}{CED6DB}
+\definecolor{iris}{HTML}{5C34AD}
+\definecolor{aion}{HTML}{00939A}
+\definecolor{kabre}{HTML}{E8590C}
+\definecolor{paper}{HTML}{F3F5F6}
+% One colour per TP size, used in every plot and diagram.
+\colorlet{tpone}{slate}
+\colorlet{tptwo}{aion}
+\colorlet{tpfour}{iris}
+
+% \slidestrue (set by the slides) hides secondary figure annotations.
+\newif\ifslides
+% \legendabovetrue puts the sweep legend above the three panels (slides).
+\newif\iflegendabove
+
+% ---- TikZ ------------------------------------------------------------------
+\tikzset{
+  >={Stealth[length=4pt]},
+  box/.style={draw=navy, line width=0.5pt, rounded corners=2pt, fill=white,
+              align=center, inner sep=3pt, font=\footnotesize},
+  soft/.style={box, draw=mist!80!slate, fill=paper},
+  gpu/.style={box, draw=iris, fill=iris!6, minimum width=17mm, minimum height=9mm},
+  proc/.style={box, minimum height=7mm},
+  group/.style={draw=slate, dashed, line width=0.4pt, rounded corners=3pt, inner sep=5pt},
+  tag/.style={font=\scriptsize\color{slate}, inner sep=1pt},
+  flow/.style={->, line width=0.6pt, draw=navy},
+  link/.style={line width=1.4pt, draw=iris!70},
+  hot/.style={->, line width=0.8pt, draw=accent},
+}
+
+% ---- pgfplots --------------------------------------------------------------
+\pgfplotsset{
+  minimal/.style={
+    width=\linewidth, height=0.62\linewidth,
+    axis lines=left, axis line style={slate, line width=0.4pt},
+    tick style={slate, line width=0.4pt}, tick align=outside,
+    major tick length=2pt, every tick label/.append style={font=\scriptsize, text=navy},
+    label style={font=\footnotesize, text=navy}, title style={font=\footnotesize\bfseries, text=navy},
+    ymajorgrids, grid style={mist!70, line width=0.3pt},
+    legend style={draw=none, fill=none, font=\scriptsize, text=navy},
+    legend cell align=left, scaled ticks=false,
+    yticklabel style={/pgf/number format/1000 sep={,}},
+    xticklabel style={/pgf/number format/1000 sep={,}},
+  },
+  series/.style={mark=*, mark size=1.4pt, line width=0.9pt,
+                 error bars/y dir=both, error bars/y explicit,
+                 error bars/error bar style={line width=0.5pt}},
+  bars/.style={ybar, bar width=9pt, fill opacity=0.9, draw=none},
+}

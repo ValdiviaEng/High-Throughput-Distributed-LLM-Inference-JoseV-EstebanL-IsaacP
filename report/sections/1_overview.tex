@@ -1,0 +1,23 @@
+\section{Project Overview}
+
+\head{Problem.} An online LLM service keeps many streaming requests in flight and is judged on two quantities at once: output tokens per second (throughput) and the time each user waits (latency). Pythia~1.4B fits on one 16\,GB V100, so splitting it across GPUs is a choice, not a necessity. We ask what tensor parallelism (TP) across the four GPUs of one node gives such a model, and what it costs in latency and resources.
+
+\head{Goals.}
+\begin{enumerate}[label=\textbf{G\arabic*}, leftmargin=2.2em]
+  \item Measure throughput, time to first token (TTFT) and inter-token latency (ITL) at TP\,=\,1, 2, 4.
+  \item Report strong and weak scaling as speedup and efficiency, with resource use per run.
+  \item Find the highest output throughput at TP\,=\,4 by tuning the scheduler limits.
+  \item Make every reported number recomputable from raw, checksummed records.
+\end{enumerate}
+
+\head{Input.} The model is EleutherAI Pythia~1.4B~\cite{pythia} (24 layers, hidden size 2,048, 16 heads), pinned revision \texttt{fedc38a1}, in FP16. The workload is synthetic: a pinned tokenizer generates deterministic prompts of 512 token IDs, and each request asks for exactly 128 output tokens (greedy, end-of-sequence ignored). No dataset is read. Fixed lengths remove length variance, and every TP size receives the same requests.
+
+\head{Key design ideas.}
+\begin{itemize}
+  \item \emph{One replica, sharded.} TP splits the weights of every layer across $P$ ranks and sums partial results with an all-reduce~\cite{shoeybi2019}.
+  \item \emph{A batching server.} vLLM keeps the KV cache in fixed blocks (PagedAttention) and adds requests to the running batch at every step (continuous batching)~\cite{kwon2023}. Throughput then depends on how many sequences the scheduler admits.
+  \item \emph{Controlled load.} A closed-loop client keeps at most $C$ requests in flight. Runs at different TP sizes then see the same offered load.
+  \item \emph{Matched, reviewed runs.} The final cells share one node, run in randomized order, and are accepted only after automated checks.
+\end{itemize}
+
+\head{Why HPC matters.} TP turns every transformer layer into a collective operation: two all-reduces per layer, 48 per engine step, and each step gives one token to every running sequence. Whether this pays depends on the ratio of computation to communication, which is lowest for a small model and a small batch. The same split also moves memory: weights per GPU fall from 2.64 to 0.66\,GiB, and the KV pool grows from 57,344 to 261,248 tokens. Using it requires Slurm placement of GPUs and cores, NVLink and NCCL, and repeatable measurement on shared nodes.
