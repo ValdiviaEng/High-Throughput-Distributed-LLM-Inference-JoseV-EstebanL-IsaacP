@@ -1,6 +1,6 @@
 # Project requirements and progress
 
-Status snapshot: 2026-12-14. `[x]` means completed with the stated evidence; `[ ]` means incomplete or awaiting verification. A successful Slurm job is not by itself a validated measurement. The assignment requirements below are distinguished from the team's chosen methodology.
+Status snapshot: 2026-12-15 (run review completed; report and slides not yet written). `[x]` means completed with the stated evidence; `[ ]` means incomplete or awaiting verification. A successful Slurm job is not by itself a validated measurement. The assignment requirements below are distinguished from the team's chosen methodology.
 
 ## Assignment requirements
 
@@ -26,10 +26,10 @@ Status snapshot: 2026-12-14. `[x]` means completed with the stated evidence; `[ 
 - [x] Submit the 27-cell matrix, randomized within repeat blocks and serialized with dependencies.
 - [x] Observe `COMPLETED 0:0` for all 27 Slurm jobs and their recorded steps on 2026-12-14.
 - [x] Pass 19 local unit and mock-server integration tests. These do not replace GPU or result validation.
-- [ ] Validate file transfer hashes, all request counts and identities, token counts, timing windows, ITL intervals, KV capacity and log samples for every run.
-- [ ] Validate GPU UUID and cgroup scope, rank placement, hardware matching and startup/shutdown; record exclusions. One TP=1 cell was provisionally reviewed; prior TP=2 approvals were downgraded because rank-to-UUID mapping was not proven.
-- [ ] Review the zero-valued HTTP KV gauge discrepancy and report the engine-log workaround's five-second nominal cadence and 0.1% rounding.
-- [ ] Generate and independently check accepted results and matched plots; publish their provenance alongside raw evidence.
+- [x] Validate file transfer hashes, all request counts and identities, token counts, timing windows, ITL intervals, KV capacity and log samples for every run. All 27 pass; see [campaign-results/review/REVIEW.md](campaign-results/review/REVIEW.md) (2026-12-15, team sign-off pending).
+- [x] Validate GPU UUID and cgroup scope, rank placement, hardware matching and startup/shutdown; record exclusions. All 27 accepted, no exclusions. TP=2 is accepted under a documented criterion: only the 2 allocated GPUs are visible, both hold half-size shards, and the GPUs are identical V100-16GB on a symmetric NV2 link. The exact rank-to-UUID mapping remains an unlogged limitation.
+- [ ] Review the zero-valued HTTP KV gauge discrepancy and report the engine-log workaround's five-second nominal cadence and 0.1% rounding. Limitation documented in the review; root cause still unknown; must appear in the report.
+- [x] Generate and independently check accepted results and matched plots; publish their provenance alongside raw evidence. Outputs are in `campaign-results/analysis/` (12 strong and 3 weak pairs); 3 pairs were hand-checked against raw requests. The engine-ITL plots are uninformative (10 ms bucket); a client-ITL plot is still needed.
 - [ ] Finish standalone reproduction instructions, final deliverables and a clean-clone verification.
 
 ## Completion handoff

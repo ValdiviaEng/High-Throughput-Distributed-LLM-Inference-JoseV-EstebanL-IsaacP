@@ -1,0 +1,38 @@
+[
+  {
+    "base": "extracted/job-6533356-tp1-c4-r1/cell",
+    "other": "extracted/job-6533351-tp2-c8-r1/cell",
+    "tp": 2,
+    "repeat": 1,
+    "base_seconds": 57.71250186,
+    "other_seconds": 59.325135252,
+    "base_tokens_s": 567.7799253875562,
+    "other_tokens_s": 1104.6919610316543,
+    "efficiency": 0.9728170296595213,
+    "throughput_ratio": 1.9456340593190429
+  },
+  {
+    "base": "extracted/job-6533357-tp1-c4-r2/cell",
+    "other": "extracted/job-6533362-tp2-c8-r2/cell",
+    "tp": 2,
+    "repeat": 2,
+    "base_seconds": 57.767958039,
+    "other_seconds": 59.659265323,
+    "base_tokens_s": 567.2348670845842,
+    "other_tokens_s": 1098.5049789866316,
+    "efficiency": 0.9682981801106616,
+    "throughput_ratio": 1.936596360221323
+  },
+  {
+    "base": "extracted/job-6533376-tp1-c4-r3/cell",
+    "other": "extracted/job-6533378-tp2-c8-r3/cell",
+    "tp": 2,
+    "repeat": 3,
+    "base_seconds": 57.768813085,
+    "other_seconds": 59.054901569,
+    "base_tokens_s": 567.2264713451141,
+    "other_tokens_s": 1109.747002514727,
+    "efficiency": 0.9782221551500287,
+    "throughput_ratio": 1.9564443103000575
+  }
+]

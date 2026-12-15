@@ -1,0 +1,56 @@
+{
+  "manifest_hash": "bf97ad02c38e74d602673adeaba2ab4053cfced8208ca06cb025a29ef2efc4b1",
+  "config_hash": "ef7ed6205100ffceeb5e8323aed3a0a38957c83ece567b281833df50f07a5ebd",
+  "reviewer": "isaac-pm (Claude-assisted audit, 2026-12-15; team sign-off pending)",
+  "hardware_fingerprint": "iris-183; Tesla V100-SXM2-16GB (NV2 between GPU0/GPU1, NUMA 0); vLLM 0.10.2 V0; torch 2.8.0+cu128; pip-freeze sha256[:16] 495908cc4b86f43a",
+  "rank_placement_verified": true,
+  "kv_capacity_verified": true,
+  "itl_semantics_verified": true,
+  "gpu_scope_verified": true,
+  "cpu_scope_verified": true,
+  "review_tool": "campaign-results/review/audit_runs.py + llm_bench analyse automated checks",
+  "evidence": {
+    "slurm": "job and 3 steps COMPLETED 0:0 on iris-183",
+    "workload": "manifest/selected/prefix hashes recomputed from manifest-1.json; config hash recomputed with logged MODEL_DIR; config.toml identical to repo",
+    "devices": {
+      "CUDA_VISIBLE_DEVICES": "0",
+      "listed_and_sampled_uuids": [
+        "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+      ],
+      "nvlink": null
+    },
+    "cpus": {
+      "Cpus_allowed_list": "0-5,7",
+      "count": 7
+    },
+    "ranks": {
+      "tp_ranks_logged": [
+        0
+      ],
+      "worker_processes": 0,
+      "weights_gib_per_rank": [
+        2.64
+      ],
+      "startup_free_gib_per_rank": [
+        15.46
+      ]
+    },
+    "kv": {
+      "gpu_blocks": 3584,
+      "capacity_tokens": 57344,
+      "in_window_snapshots": 5
+    },
+    "itl": {
+      "histogram_count": 32512.0,
+      "expected": 32512,
+      "all_events_single_token": true
+    },
+    "teardown": "1 teardown traceback(s), only after shutdown began; shutdown logged after timed window"
+  },
+  "limitations": [
+    "ITL p50/p95 are histogram bucket upper bounds; the first bucket (10 ms) holds >=99% of intervals, so engine ITL percentiles are uninformative. Use client per-token gaps (all events single-token) for ITL resolution.",
+    "KV occupancy from engine log: nominal 5 s cadence, 0.1% rounding, 5 in-window snapshots; HTTP KV gauge was zero (diagnostic only).",
+    "GPU memory (~14 GB/device) is vLLM's 0.85 gpu_memory_utilization pre-allocation, not live working set.",
+    "Cgroup v1 memory_usage includes page cache; CPU% is of all allocated CPUs."
+  ]
+}

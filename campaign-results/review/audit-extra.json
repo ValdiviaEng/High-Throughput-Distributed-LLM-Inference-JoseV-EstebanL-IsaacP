@@ -1,0 +1,3119 @@
+{
+ "runs": 27,
+ "manifest_seeds": {
+  "1": 43,
+  "2": 44,
+  "3": 45
+ },
+ "warmup_seeds": {
+  "1": 10043,
+  "2": 10044,
+  "3": 10045
+ },
+ "warmup_disjoint_from_all_measured": true,
+ "pip_freeze_variants": [
+  "495908cc4b86f43a"
+ ],
+ "gpu_uuid_sets": [
+  [
+   "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+  ],
+  [
+   "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566",
+   "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394"
+  ]
+ ],
+ "runs_with_problems": [],
+ "results": [
+  {
+   "run": "job-6533348-tp1-c16-r1",
+   "job": "6533348",
+   "tp": 1,
+   "concurrency": 16,
+   "count": 256,
+   "repeat": 1,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0",
+   "cpus": "0-5,7",
+   "ncpu": 7,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ]
+   ],
+   "nvlink": "NODE",
+   "tp_ranks": [
+    0
+   ],
+   "worker_processes": 0,
+   "weights_gib": [
+    2.64
+   ],
+   "startup_free_gib": [
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     16,
+     0,
+     16.1
+    ],
+    [
+     16,
+     0,
+     17.9
+    ],
+    [
+     16,
+     0,
+     15.2
+    ],
+    [
+     16,
+     0,
+     17.0
+    ],
+    [
+     16,
+     0,
+     14.3
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.00369435
+  },
+  {
+   "run": "job-6533349-tp2-c8-r1",
+   "job": "6533349",
+   "tp": 2,
+   "concurrency": 8,
+   "count": 256,
+   "repeat": 1,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0,1",
+   "cpus": "0-13",
+   "ncpu": 14,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ],
+    [
+     "1",
+     "Tesla V100-SXM2-16GB",
+     "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394"
+    ]
+   ],
+   "nvlink": "NV2",
+   "tp_ranks": [
+    0,
+    1
+   ],
+   "worker_processes": 1,
+   "weights_gib": [
+    1.32,
+    1.32
+   ],
+   "startup_free_gib": [
+    15.46,
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     8,
+     0,
+     3.9
+    ],
+    [
+     8,
+     0,
+     3.4
+    ],
+    [
+     8,
+     0,
+     3.7
+    ],
+    [
+     8,
+     0,
+     3.9
+    ],
+    [
+     8,
+     0,
+     3.3
+    ],
+    [
+     8,
+     0,
+     3.6
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.328629716
+  },
+  {
+   "run": "job-6533350-tp2-c16-r1",
+   "job": "6533350",
+   "tp": 2,
+   "concurrency": 16,
+   "count": 256,
+   "repeat": 1,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0,1",
+   "cpus": "0-13",
+   "ncpu": 14,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ],
+    [
+     "1",
+     "Tesla V100-SXM2-16GB",
+     "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394"
+    ]
+   ],
+   "nvlink": "NV2",
+   "tp_ranks": [
+    0,
+    1
+   ],
+   "worker_processes": 1,
+   "weights_gib": [
+    1.32,
+    1.32
+   ],
+   "startup_free_gib": [
+    15.46,
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     16,
+     0,
+     6.7
+    ],
+    [
+     16,
+     0,
+     6.9
+    ],
+    [
+     16,
+     0,
+     7.3
+    ],
+    [
+     16,
+     0,
+     7.7
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.439790852
+  },
+  {
+   "run": "job-6533351-tp2-c8-r1",
+   "job": "6533351",
+   "tp": 2,
+   "concurrency": 8,
+   "count": 512,
+   "repeat": 1,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0,1",
+   "cpus": "0-13",
+   "ncpu": 14,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ],
+    [
+     "1",
+     "Tesla V100-SXM2-16GB",
+     "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394"
+    ]
+   ],
+   "nvlink": "NV2",
+   "tp_ranks": [
+    0,
+    1
+   ],
+   "worker_processes": 1,
+   "weights_gib": [
+    1.32,
+    1.32
+   ],
+   "startup_free_gib": [
+    15.46,
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     8,
+     0,
+     3.9
+    ],
+    [
+     8,
+     0,
+     3.3
+    ],
+    [
+     8,
+     0,
+     3.7
+    ],
+    [
+     8,
+     0,
+     4.0
+    ],
+    [
+     8,
+     0,
+     3.4
+    ],
+    [
+     8,
+     0,
+     3.8
+    ],
+    [
+     8,
+     0,
+     3.3
+    ],
+    [
+     8,
+     0,
+     3.6
+    ],
+    [
+     8,
+     0,
+     4.0
+    ],
+    [
+     8,
+     0,
+     3.5
+    ],
+    [
+     8,
+     0,
+     3.9
+    ],
+    [
+     8,
+     0,
+     3.3
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": 0.15904929
+  },
+  {
+   "run": "job-6533352-tp2-c4-r1",
+   "job": "6533352",
+   "tp": 2,
+   "concurrency": 4,
+   "count": 256,
+   "repeat": 1,
+   "problems": [],
+   "notes": [
+    "running != concurrency in snapshot(s): [4, 4, 4, 4, 4, 4, 4, 4, 0, 4, 4]"
+   ],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0,1",
+   "cpus": "0-13",
+   "ncpu": 14,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ],
+    [
+     "1",
+     "Tesla V100-SXM2-16GB",
+     "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394"
+    ]
+   ],
+   "nvlink": "NV2",
+   "tp_ranks": [
+    0,
+    1
+   ],
+   "worker_processes": 1,
+   "weights_gib": [
+    1.32,
+    1.32
+   ],
+   "startup_free_gib": [
+    15.46,
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     4,
+     0,
+     1.8
+    ],
+    [
+     4,
+     0,
+     1.9
+    ],
+    [
+     4,
+     0,
+     2.0
+    ],
+    [
+     4,
+     0,
+     2.0
+    ],
+    [
+     4,
+     0,
+     1.7
+    ],
+    [
+     4,
+     0,
+     1.8
+    ],
+    [
+     4,
+     0,
+     1.9
+    ],
+    [
+     4,
+     0,
+     2.0
+    ],
+    [
+     0,
+     0,
+     0.0
+    ],
+    [
+     4,
+     0,
+     1.7
+    ],
+    [
+     4,
+     0,
+     1.8
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.556570433
+  },
+  {
+   "run": "job-6533353-tp1-c1-r1",
+   "job": "6533353",
+   "tp": 1,
+   "concurrency": 1,
+   "count": 256,
+   "repeat": 1,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0",
+   "cpus": "0-5,7",
+   "ncpu": 7,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ]
+   ],
+   "nvlink": "NODE",
+   "tp_ranks": [
+    0
+   ],
+   "worker_processes": 0,
+   "weights_gib": [
+    2.64
+   ],
+   "startup_free_gib": [
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.608007439
+  },
+  {
+   "run": "job-6533354-tp1-c8-r1",
+   "job": "6533354",
+   "tp": 1,
+   "concurrency": 8,
+   "count": 256,
+   "repeat": 1,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0",
+   "cpus": "0-5,7",
+   "ncpu": 7,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ]
+   ],
+   "nvlink": "NODE",
+   "tp_ranks": [
+    0
+   ],
+   "worker_processes": 0,
+   "weights_gib": [
+    2.64
+   ],
+   "startup_free_gib": [
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     8,
+     0,
+     7.6
+    ],
+    [
+     8,
+     0,
+     8.9
+    ],
+    [
+     8,
+     0,
+     8.0
+    ],
+    [
+     8,
+     0,
+     7.4
+    ],
+    [
+     8,
+     0,
+     8.7
+    ],
+    [
+     8,
+     0,
+     7.8
+    ],
+    [
+     8,
+     0,
+     7.1
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.352307609
+  },
+  {
+   "run": "job-6533355-tp2-c1-r1",
+   "job": "6533355",
+   "tp": 2,
+   "concurrency": 1,
+   "count": 256,
+   "repeat": 1,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0,1",
+   "cpus": "0-13",
+   "ncpu": 14,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ],
+    [
+     "1",
+     "Tesla V100-SXM2-16GB",
+     "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394"
+    ]
+   ],
+   "nvlink": "NV2",
+   "tp_ranks": [
+    0,
+    1
+   ],
+   "worker_processes": 1,
+   "weights_gib": [
+    1.32,
+    1.32
+   ],
+   "startup_free_gib": [
+    15.46,
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.444327162
+  },
+  {
+   "run": "job-6533356-tp1-c4-r1",
+   "job": "6533356",
+   "tp": 1,
+   "concurrency": 4,
+   "count": 256,
+   "repeat": 1,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0",
+   "cpus": "0-5,7",
+   "ncpu": 7,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ]
+   ],
+   "nvlink": "NODE",
+   "tp_ranks": [
+    0
+   ],
+   "worker_processes": 0,
+   "weights_gib": [
+    2.64
+   ],
+   "startup_free_gib": [
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     4,
+     0,
+     4.0
+    ],
+    [
+     4,
+     0,
+     3.7
+    ],
+    [
+     4,
+     0,
+     4.1
+    ],
+    [
+     4,
+     0,
+     3.7
+    ],
+    [
+     4,
+     0,
+     4.2
+    ],
+    [
+     4,
+     0,
+     3.8
+    ],
+    [
+     4,
+     0,
+     4.4
+    ],
+    [
+     4,
+     0,
+     3.9
+    ],
+    [
+     4,
+     0,
+     4.5
+    ],
+    [
+     4,
+     0,
+     4.0
+    ],
+    [
+     4,
+     0,
+     3.6
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.07342364
+  },
+  {
+   "run": "job-6533357-tp1-c4-r2",
+   "job": "6533357",
+   "tp": 1,
+   "concurrency": 4,
+   "count": 256,
+   "repeat": 2,
+   "problems": [],
+   "notes": [
+    "running != concurrency in snapshot(s): [4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 4]"
+   ],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0",
+   "cpus": "0-5,7",
+   "ncpu": 7,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ]
+   ],
+   "nvlink": "NODE",
+   "tp_ranks": [
+    0
+   ],
+   "worker_processes": 0,
+   "weights_gib": [
+    2.64
+   ],
+   "startup_free_gib": [
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     4,
+     0,
+     4.4
+    ],
+    [
+     4,
+     0,
+     3.9
+    ],
+    [
+     4,
+     0,
+     4.5
+    ],
+    [
+     4,
+     0,
+     4.0
+    ],
+    [
+     0,
+     0,
+     0.0
+    ],
+    [
+     4,
+     0,
+     4.1
+    ],
+    [
+     4,
+     0,
+     3.7
+    ],
+    [
+     4,
+     0,
+     4.1
+    ],
+    [
+     4,
+     0,
+     3.7
+    ],
+    [
+     4,
+     0,
+     4.2
+    ],
+    [
+     4,
+     0,
+     3.8
+    ],
+    [
+     4,
+     0,
+     4.4
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.467844745
+  },
+  {
+   "run": "job-6533358-tp1-c8-r2",
+   "job": "6533358",
+   "tp": 1,
+   "concurrency": 8,
+   "count": 256,
+   "repeat": 2,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0",
+   "cpus": "0-5,7",
+   "ncpu": 7,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ]
+   ],
+   "nvlink": "NODE",
+   "tp_ranks": [
+    0
+   ],
+   "worker_processes": 0,
+   "weights_gib": [
+    2.64
+   ],
+   "startup_free_gib": [
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     8,
+     0,
+     7.4
+    ],
+    [
+     8,
+     0,
+     8.5
+    ],
+    [
+     8,
+     0,
+     7.6
+    ],
+    [
+     8,
+     0,
+     8.7
+    ],
+    [
+     8,
+     0,
+     7.8
+    ],
+    [
+     8,
+     0,
+     7.1
+    ],
+    [
+     8,
+     0,
+     8.3
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": 0.020803739
+  },
+  {
+   "run": "job-6533359-tp1-c16-r2",
+   "job": "6533359",
+   "tp": 1,
+   "concurrency": 16,
+   "count": 256,
+   "repeat": 2,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0",
+   "cpus": "0-5,7",
+   "ncpu": 7,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ]
+   ],
+   "nvlink": "NODE",
+   "tp_ranks": [
+    0
+   ],
+   "worker_processes": 0,
+   "weights_gib": [
+    2.64
+   ],
+   "startup_free_gib": [
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     16,
+     0,
+     14.7
+    ],
+    [
+     16,
+     0,
+     17.0
+    ],
+    [
+     16,
+     0,
+     14.7
+    ],
+    [
+     16,
+     0,
+     16.5
+    ],
+    [
+     16,
+     0,
+     14.3
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.654573301
+  },
+  {
+   "run": "job-6533360-tp2-c8-r2",
+   "job": "6533360",
+   "tp": 2,
+   "concurrency": 8,
+   "count": 256,
+   "repeat": 2,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0,1",
+   "cpus": "0-13",
+   "ncpu": 14,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ],
+    [
+     "1",
+     "Tesla V100-SXM2-16GB",
+     "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394"
+    ]
+   ],
+   "nvlink": "NV2",
+   "tp_ranks": [
+    0,
+    1
+   ],
+   "worker_processes": 1,
+   "weights_gib": [
+    1.32,
+    1.32
+   ],
+   "startup_free_gib": [
+    15.46,
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     8,
+     0,
+     3.8
+    ],
+    [
+     8,
+     0,
+     3.3
+    ],
+    [
+     8,
+     0,
+     3.7
+    ],
+    [
+     8,
+     0,
+     3.2
+    ],
+    [
+     8,
+     0,
+     3.6
+    ],
+    [
+     8,
+     0,
+     4.0
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.421533323
+  },
+  {
+   "run": "job-6533361-tp2-c16-r2",
+   "job": "6533361",
+   "tp": 2,
+   "concurrency": 16,
+   "count": 256,
+   "repeat": 2,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0,1",
+   "cpus": "0-13",
+   "ncpu": 14,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ],
+    [
+     "1",
+     "Tesla V100-SXM2-16GB",
+     "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394"
+    ]
+   ],
+   "nvlink": "NV2",
+   "tp_ranks": [
+    0,
+    1
+   ],
+   "worker_processes": 1,
+   "weights_gib": [
+    1.32,
+    1.32
+   ],
+   "startup_free_gib": [
+    15.46,
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     16,
+     0,
+     7.9
+    ],
+    [
+     16,
+     0,
+     6.5
+    ],
+    [
+     16,
+     0,
+     7.1
+    ],
+    [
+     16,
+     0,
+     6.9
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.040694326
+  },
+  {
+   "run": "job-6533362-tp2-c8-r2",
+   "job": "6533362",
+   "tp": 2,
+   "concurrency": 8,
+   "count": 512,
+   "repeat": 2,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0,1",
+   "cpus": "0-13",
+   "ncpu": 14,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ],
+    [
+     "1",
+     "Tesla V100-SXM2-16GB",
+     "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394"
+    ]
+   ],
+   "nvlink": "NV2",
+   "tp_ranks": [
+    0,
+    1
+   ],
+   "worker_processes": 1,
+   "weights_gib": [
+    1.32,
+    1.32
+   ],
+   "startup_free_gib": [
+    15.46,
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     8,
+     0,
+     3.8
+    ],
+    [
+     8,
+     0,
+     3.3
+    ],
+    [
+     8,
+     0,
+     3.7
+    ],
+    [
+     8,
+     0,
+     4.0
+    ],
+    [
+     8,
+     0,
+     3.4
+    ],
+    [
+     8,
+     0,
+     3.8
+    ],
+    [
+     8,
+     0,
+     3.3
+    ],
+    [
+     8,
+     0,
+     3.5
+    ],
+    [
+     8,
+     0,
+     3.8
+    ],
+    [
+     8,
+     0,
+     3.3
+    ],
+    [
+     8,
+     0,
+     3.5
+    ],
+    [
+     8,
+     0,
+     3.9
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": 0.099864993
+  },
+  {
+   "run": "job-6533364-tp2-c4-r2",
+   "job": "6533364",
+   "tp": 2,
+   "concurrency": 4,
+   "count": 256,
+   "repeat": 2,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0,1",
+   "cpus": "0-13",
+   "ncpu": 14,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ],
+    [
+     "1",
+     "Tesla V100-SXM2-16GB",
+     "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394"
+    ]
+   ],
+   "nvlink": "NV2",
+   "tp_ranks": [
+    0,
+    1
+   ],
+   "worker_processes": 1,
+   "weights_gib": [
+    1.32,
+    1.32
+   ],
+   "startup_free_gib": [
+    15.46,
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     4,
+     0,
+     1.7
+    ],
+    [
+     4,
+     0,
+     1.9
+    ],
+    [
+     4,
+     0,
+     2.0
+    ],
+    [
+     4,
+     0,
+     2.0
+    ],
+    [
+     4,
+     0,
+     1.6
+    ],
+    [
+     4,
+     0,
+     1.8
+    ],
+    [
+     4,
+     0,
+     1.9
+    ],
+    [
+     4,
+     0,
+     2.0
+    ],
+    [
+     4,
+     0,
+     1.6
+    ],
+    [
+     4,
+     0,
+     1.8
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.05388587
+  },
+  {
+   "run": "job-6533368-tp1-c1-r2",
+   "job": "6533368",
+   "tp": 1,
+   "concurrency": 1,
+   "count": 256,
+   "repeat": 2,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0",
+   "cpus": "0-5,7",
+   "ncpu": 7,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ]
+   ],
+   "nvlink": "NODE",
+   "tp_ranks": [
+    0
+   ],
+   "worker_processes": 0,
+   "weights_gib": [
+    2.64
+   ],
+   "startup_free_gib": [
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.194933136
+  },
+  {
+   "run": "job-6533369-tp2-c1-r2",
+   "job": "6533369",
+   "tp": 2,
+   "concurrency": 1,
+   "count": 256,
+   "repeat": 2,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0,1",
+   "cpus": "0-13",
+   "ncpu": 14,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ],
+    [
+     "1",
+     "Tesla V100-SXM2-16GB",
+     "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394"
+    ]
+   ],
+   "nvlink": "NV2",
+   "tp_ranks": [
+    0,
+    1
+   ],
+   "worker_processes": 1,
+   "weights_gib": [
+    1.32,
+    1.32
+   ],
+   "startup_free_gib": [
+    15.46,
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.224374499
+  },
+  {
+   "run": "job-6533370-tp2-c1-r3",
+   "job": "6533370",
+   "tp": 2,
+   "concurrency": 1,
+   "count": 256,
+   "repeat": 3,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0,1",
+   "cpus": "0-13",
+   "ncpu": 14,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ],
+    [
+     "1",
+     "Tesla V100-SXM2-16GB",
+     "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394"
+    ]
+   ],
+   "nvlink": "NV2",
+   "tp_ranks": [
+    0,
+    1
+   ],
+   "worker_processes": 1,
+   "weights_gib": [
+    1.32,
+    1.32
+   ],
+   "startup_free_gib": [
+    15.46,
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ],
+    [
+     1,
+     0,
+     0.5
+    ],
+    [
+     1,
+     0,
+     0.4
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.771561358
+  },
+  {
+   "run": "job-6533371-tp1-c8-r3",
+   "job": "6533371",
+   "tp": 1,
+   "concurrency": 8,
+   "count": 256,
+   "repeat": 3,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0",
+   "cpus": "0-5,7",
+   "ncpu": 7,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ]
+   ],
+   "nvlink": "NODE",
+   "tp_ranks": [
+    0
+   ],
+   "worker_processes": 0,
+   "weights_gib": [
+    2.64
+   ],
+   "startup_free_gib": [
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     8,
+     0,
+     8.7
+    ],
+    [
+     8,
+     0,
+     7.8
+    ],
+    [
+     8,
+     0,
+     7.1
+    ],
+    [
+     8,
+     0,
+     8.3
+    ],
+    [
+     8,
+     0,
+     7.4
+    ],
+    [
+     8,
+     0,
+     8.7
+    ],
+    [
+     8,
+     0,
+     8.0
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": 0.084236172
+  },
+  {
+   "run": "job-6533372-tp1-c16-r3",
+   "job": "6533372",
+   "tp": 1,
+   "concurrency": 16,
+   "count": 256,
+   "repeat": 3,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0",
+   "cpus": "0-5,7",
+   "ncpu": 7,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ]
+   ],
+   "nvlink": "NODE",
+   "tp_ranks": [
+    0
+   ],
+   "worker_processes": 0,
+   "weights_gib": [
+    2.64
+   ],
+   "startup_free_gib": [
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     16,
+     0,
+     17.4
+    ],
+    [
+     16,
+     0,
+     15.2
+    ],
+    [
+     16,
+     0,
+     17.0
+    ],
+    [
+     16,
+     0,
+     14.7
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.619350373
+  },
+  {
+   "run": "job-6533373-tp2-c4-r3",
+   "job": "6533373",
+   "tp": 2,
+   "concurrency": 4,
+   "count": 256,
+   "repeat": 3,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0,1",
+   "cpus": "0-13",
+   "ncpu": 14,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ],
+    [
+     "1",
+     "Tesla V100-SXM2-16GB",
+     "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394"
+    ]
+   ],
+   "nvlink": "NV2",
+   "tp_ranks": [
+    0,
+    1
+   ],
+   "worker_processes": 1,
+   "weights_gib": [
+    1.32,
+    1.32
+   ],
+   "startup_free_gib": [
+    15.46,
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     4,
+     0,
+     1.9
+    ],
+    [
+     4,
+     0,
+     2.0
+    ],
+    [
+     4,
+     0,
+     1.6
+    ],
+    [
+     4,
+     0,
+     1.8
+    ],
+    [
+     4,
+     0,
+     1.9
+    ],
+    [
+     4,
+     0,
+     2.0
+    ],
+    [
+     4,
+     0,
+     1.7
+    ],
+    [
+     4,
+     0,
+     1.8
+    ],
+    [
+     4,
+     0,
+     1.9
+    ],
+    [
+     4,
+     0,
+     2.0
+    ],
+    [
+     4,
+     0,
+     1.7
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.139244195
+  },
+  {
+   "run": "job-6533374-tp2-c16-r3",
+   "job": "6533374",
+   "tp": 2,
+   "concurrency": 16,
+   "count": 256,
+   "repeat": 3,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0,1",
+   "cpus": "0-13",
+   "ncpu": 14,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ],
+    [
+     "1",
+     "Tesla V100-SXM2-16GB",
+     "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394"
+    ]
+   ],
+   "nvlink": "NV2",
+   "tp_ranks": [
+    0,
+    1
+   ],
+   "worker_processes": 1,
+   "weights_gib": [
+    1.32,
+    1.32
+   ],
+   "startup_free_gib": [
+    15.46,
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     16,
+     0,
+     6.5
+    ],
+    [
+     16,
+     0,
+     7.1
+    ],
+    [
+     16,
+     0,
+     7.7
+    ],
+    [
+     16,
+     0,
+     7.5
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.65130961
+  },
+  {
+   "run": "job-6533375-tp1-c1-r3",
+   "job": "6533375",
+   "tp": 1,
+   "concurrency": 1,
+   "count": 256,
+   "repeat": 3,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0",
+   "cpus": "0-5,7",
+   "ncpu": 7,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ]
+   ],
+   "nvlink": "NODE",
+   "tp_ranks": [
+    0
+   ],
+   "worker_processes": 0,
+   "weights_gib": [
+    2.64
+   ],
+   "startup_free_gib": [
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     0.9
+    ],
+    [
+     1,
+     0,
+     1.1
+    ],
+    [
+     1,
+     0,
+     1.0
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.36406826
+  },
+  {
+   "run": "job-6533376-tp1-c4-r3",
+   "job": "6533376",
+   "tp": 1,
+   "concurrency": 4,
+   "count": 256,
+   "repeat": 3,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0",
+   "cpus": "0-5,7",
+   "ncpu": 7,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ]
+   ],
+   "nvlink": "NODE",
+   "tp_ranks": [
+    0
+   ],
+   "worker_processes": 0,
+   "weights_gib": [
+    2.64
+   ],
+   "startup_free_gib": [
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     4,
+     0,
+     4.1
+    ],
+    [
+     4,
+     0,
+     3.7
+    ],
+    [
+     4,
+     0,
+     4.2
+    ],
+    [
+     4,
+     0,
+     3.8
+    ],
+    [
+     4,
+     0,
+     4.4
+    ],
+    [
+     4,
+     0,
+     3.9
+    ],
+    [
+     4,
+     0,
+     4.5
+    ],
+    [
+     4,
+     0,
+     4.0
+    ],
+    [
+     4,
+     0,
+     4.5
+    ],
+    [
+     4,
+     0,
+     4.0
+    ],
+    [
+     4,
+     0,
+     3.6
+    ],
+    [
+     4,
+     0,
+     4.1
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.625608664
+  },
+  {
+   "run": "job-6533377-tp2-c8-r3",
+   "job": "6533377",
+   "tp": 2,
+   "concurrency": 8,
+   "count": 256,
+   "repeat": 3,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0,1",
+   "cpus": "0-13",
+   "ncpu": 14,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ],
+    [
+     "1",
+     "Tesla V100-SXM2-16GB",
+     "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394"
+    ]
+   ],
+   "nvlink": "NV2",
+   "tp_ranks": [
+    0,
+    1
+   ],
+   "worker_processes": 1,
+   "weights_gib": [
+    1.32,
+    1.32
+   ],
+   "startup_free_gib": [
+    15.46,
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     8,
+     0,
+     3.8
+    ],
+    [
+     8,
+     0,
+     3.2
+    ],
+    [
+     8,
+     0,
+     3.5
+    ],
+    [
+     8,
+     0,
+     3.9
+    ],
+    [
+     8,
+     0,
+     3.4
+    ],
+    [
+     8,
+     0,
+     3.8
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.839183252
+  },
+  {
+   "run": "job-6533378-tp2-c8-r3",
+   "job": "6533378",
+   "tp": 2,
+   "concurrency": 8,
+   "count": 512,
+   "repeat": 3,
+   "problems": [],
+   "notes": [],
+   "config_identical_to_repo": true,
+   "pip_freeze_sha": "495908cc4b86f43a",
+   "host": "iris-183",
+   "cuda_visible": "0,1",
+   "cpus": "0-13",
+   "ncpu": 14,
+   "gpus": [
+    [
+     "0",
+     "Tesla V100-SXM2-16GB",
+     "GPU-6963b60b-4844-dca7-0a22-75bb8fafd566"
+    ],
+    [
+     "1",
+     "Tesla V100-SXM2-16GB",
+     "GPU-22886cda-6a80-e4ae-a837-d4b49b43e394"
+    ]
+   ],
+   "nvlink": "NV2",
+   "tp_ranks": [
+    0,
+    1
+   ],
+   "worker_processes": 1,
+   "weights_gib": [
+    1.32,
+    1.32
+   ],
+   "startup_free_gib": [
+    15.46,
+    15.46
+   ],
+   "kv_snapshots": [
+    [
+     8,
+     0,
+     3.7
+    ],
+    [
+     8,
+     0,
+     3.2
+    ],
+    [
+     8,
+     0,
+     3.6
+    ],
+    [
+     8,
+     0,
+     4.0
+    ],
+    [
+     8,
+     0,
+     3.5
+    ],
+    [
+     8,
+     0,
+     3.8
+    ],
+    [
+     8,
+     0,
+     3.3
+    ],
+    [
+     8,
+     0,
+     3.7
+    ],
+    [
+     8,
+     0,
+     3.2
+    ],
+    [
+     8,
+     0,
+     3.6
+    ],
+    [
+     8,
+     0,
+     4.0
+    ],
+    [
+     8,
+     0,
+     3.4
+    ]
+   ],
+   "tracebacks": 1,
+   "teardown_after_end_s": -0.091397481
+  }
+ ]
+}

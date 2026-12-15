@@ -1,0 +1,110 @@
+[
+  {
+    "base": "extracted/job-6533348-tp1-c16-r1/cell",
+    "other": "extracted/job-6533350-tp2-c16-r1/cell",
+    "tp": 2,
+    "concurrency": 16,
+    "repeat": 1,
+    "speedup": 1.2117273917940417,
+    "efficiency": 0.6058636958970208
+  },
+  {
+    "base": "extracted/job-6533353-tp1-c1-r1/cell",
+    "other": "extracted/job-6533355-tp2-c1-r1/cell",
+    "tp": 2,
+    "concurrency": 1,
+    "repeat": 1,
+    "speedup": 1.1323440666323408,
+    "efficiency": 0.5661720333161704
+  },
+  {
+    "base": "extracted/job-6533354-tp1-c8-r1/cell",
+    "other": "extracted/job-6533349-tp2-c8-r1/cell",
+    "tp": 2,
+    "concurrency": 8,
+    "repeat": 1,
+    "speedup": 1.1492959545743422,
+    "efficiency": 0.5746479772871711
+  },
+  {
+    "base": "extracted/job-6533356-tp1-c4-r1/cell",
+    "other": "extracted/job-6533352-tp2-c4-r1/cell",
+    "tp": 2,
+    "concurrency": 4,
+    "repeat": 1,
+    "speedup": 1.11786278407321,
+    "efficiency": 0.558931392036605
+  },
+  {
+    "base": "extracted/job-6533357-tp1-c4-r2/cell",
+    "other": "extracted/job-6533364-tp2-c4-r2/cell",
+    "tp": 2,
+    "concurrency": 4,
+    "repeat": 2,
+    "speedup": 1.1204114995751553,
+    "efficiency": 0.5602057497875776
+  },
+  {
+    "base": "extracted/job-6533358-tp1-c8-r2/cell",
+    "other": "extracted/job-6533360-tp2-c8-r2/cell",
+    "tp": 2,
+    "concurrency": 8,
+    "repeat": 2,
+    "speedup": 1.1867448101153184,
+    "efficiency": 0.5933724050576592
+  },
+  {
+    "base": "extracted/job-6533359-tp1-c16-r2/cell",
+    "other": "extracted/job-6533361-tp2-c16-r2/cell",
+    "tp": 2,
+    "concurrency": 16,
+    "repeat": 2,
+    "speedup": 1.2119714494267422,
+    "efficiency": 0.6059857247133711
+  },
+  {
+    "base": "extracted/job-6533368-tp1-c1-r2/cell",
+    "other": "extracted/job-6533369-tp2-c1-r2/cell",
+    "tp": 2,
+    "concurrency": 1,
+    "repeat": 2,
+    "speedup": 1.1202407854985288,
+    "efficiency": 0.5601203927492644
+  },
+  {
+    "base": "extracted/job-6533371-tp1-c8-r3/cell",
+    "other": "extracted/job-6533377-tp2-c8-r3/cell",
+    "tp": 2,
+    "concurrency": 8,
+    "repeat": 3,
+    "speedup": 1.1690887063696414,
+    "efficiency": 0.5845443531848207
+  },
+  {
+    "base": "extracted/job-6533372-tp1-c16-r3/cell",
+    "other": "extracted/job-6533374-tp2-c16-r3/cell",
+    "tp": 2,
+    "concurrency": 16,
+    "repeat": 3,
+    "speedup": 1.226683603177752,
+    "efficiency": 0.613341801588876
+  },
+  {
+    "base": "extracted/job-6533375-tp1-c1-r3/cell",
+    "other": "extracted/job-6533370-tp2-c1-r3/cell",
+    "tp": 2,
+    "concurrency": 1,
+    "repeat": 3,
+    "speedup": 1.1339347810670897,
+    "efficiency": 0.5669673905335448
+  },
+  {
+    "base": "extracted/job-6533376-tp1-c4-r3/cell",
+    "other": "extracted/job-6533373-tp2-c4-r3/cell",
+    "tp": 2,
+    "concurrency": 4,
+    "repeat": 3,
+    "speedup": 1.1278808271536909,
+    "efficiency": 0.5639404135768454
+  }
+]
