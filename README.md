@@ -13,6 +13,7 @@ Pythia 1.4B, FP16, 512 input and 128 output tokens, one pinned node (`iris-184`,
 | Strong, C=64, N=2,048 | Output tokens/s | 2,040 | 2,822 | 3,952 |
 | | Speedup / efficiency | 1 | 1.38× / 69.2% | 1.94× / 48.4% |
 | | TTFT p95 (ms) | 1,254 | 878 | 547 |
+| | ITL p50 (ms) | 21.1 | 15.3 | 11.4 |
 | Weak, C=4P, N=256P | Elapsed-time efficiency | 100% | 98.2% | 97.5% |
 | | Output tokens/s | 560 | 1,105 | 2,216 |
 
@@ -37,7 +38,7 @@ Pythia 1.4B, FP16, 512 input and 128 output tokens, one pinned node (`iris-184`,
 | `llm_bench/` | Manifests, client, campaign runner, telemetry, analysis, placement verifier. Includes an experimental two-replica runner (not validated; see Limitations). |
 | `slurm/` | Iris launchers. `serve-cell.sh` is the single-server lifecycle used for all reported runs. |
 | `tests/` | Unit and mock-server integration tests (43), no GPU needed. |
-| `tools/verify_evidence.py` | Independent recomputation of headline numbers from raw run data. |
+| `tools/verify_evidence.py`, `tools/client_itl.py` | Independent recomputation of headline numbers from raw run data; client-side ITL per run. |
 | `evidence/` | Reviewed, hash-listed run data and analyses; [layout and verification](evidence/README.md). |
 | `report/`, `presentation/` | Report, slides and architecture diagram (working drafts). |
 | `campaign-results/` | The original 27-cell TP=1/2 archive and a teammate's review of it (`review/REVIEW.md`: all 27 accepted; the TP=2 rank-to-UUID mapping was not logged, so those cells rest on a documented criterion). The placement-instrumented replacement in `evidence/` records the mapping. |
@@ -99,7 +100,7 @@ Inspect `audit.json` before using `accepted.csv`, `strong-pairs.json`, `weak-pai
 
 - **Throughput** is output tokens divided by the client's window from the first request sent to the last terminal event; startup and warmup are excluded. **Steady-state throughput** covers the window from when the first C streams have all produced a token until the last request is sent, so ramp-up and drain are excluded; chunk timing makes it approximate to one stream chunk.
 - **TTFT** is client-observed, send to first streamed token event. Stream chunks can hold several tokens.
-- **ITL p50/p95** are engine-histogram bucket **upper bounds**, not exact percentiles; the histogram count must equal `N × (output_tokens − 1)`.
+- **ITL** is the client-observed gap between consecutive streamed events of one request, pooled per run (`python tools/client_itl.py RUNS_DIR`). It is a per-token interval only when every event carries one token (true in all accepted final runs); it includes API-server and client-loop delay. The engine histogram gives only bucket **upper bounds** (first bucket 10 ms) and its count must equal `N × (output_tokens − 1)`; it is kept as a cross-check.
 - **KV** is the mean of fully in-window, UTC-aligned engine-log snapshots, nominally every five seconds, rounded to 0.1%; not time-weighted and not total VRAM. Pool capacities differ with TP. The HTTP KV gauge read zero while engine logs were nonzero; this was not explained.
 - **CPU and memory** are task-cgroup samples; **GPU utilization and memory** are per-UUID samples.
 - **Strong speedup** is `T(TP=1) / T(TP=P)` for identical work; efficiency is speedup / P. **Weak serving efficiency** is `T1 / TP` with concurrency and request count both scaled by P; it is a different comparison from strong scaling.
@@ -109,7 +110,7 @@ Inspect `audit.json` before using `accepted.csv`, `strong-pairs.json`, `weak-pai
 - One node type (V100-SXM2-16GB), one 1.4B model, fixed-length synthetic prompts, a closed-loop client on the same node; cells last about one to two minutes with three repeats.
 - The matched cohort used one scheduler setting (`max_num_seqs=64`, 4,096 batched tokens). The peak search was run for TP=4 only.
 - Causes of sub-linear scaling and of the plateau near 5,100–5,200 tokens/s were not isolated; no profiling of communication, kernels or host scheduling was done.
-- KV values are sparse log snapshots; ITL values are bucket bounds.
+- KV values are sparse log snapshots. Client ITL includes API-server and client-loop delay; the engine histogram is too coarse at low load.
 - The launcher derives its port from the Slurm job ID with no fallback. One attempt failed on a port clash before starting the server and was repeated (see evidence).
 - The two-replica implementation (`slurm/serve-replicas.sh`, `llm_bench/replica_*.py`) passed a routing smoke but failed its cleanup gate once; it is experimental and no replica comparison is reported. Batching beyond the peak search and prefix caching were not evaluated.
 

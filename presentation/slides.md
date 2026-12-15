@@ -57,7 +57,7 @@
 
 ## 3. Implementation Details — measurement and review
 
-- Client timing and tokens; engine ITL histogram and UTC engine-log KV snapshots.
+- Client timing, TTFT and per-token ITL gaps; engine ITL histogram and UTC engine-log KV snapshots.
 - GPU samples by UUID; task-cgroup CPU and memory.
 - Per-run acceptance gates, then independent recomputation from raw data: 32 of 32 pass.
 - Staged releases are byte-identical to the committed source.
@@ -78,7 +78,7 @@
 ![TTFT p95](../report/figures/sweep/ttft-p95.svg)
 
 - TTFT p95 rises with concurrency: TP=1 30 → 1,299 ms, TP=2 31 → 905 ms.
-- ITL p95 is at most the 25 ms bucket bound at C=64; bounds, not exact percentiles.
+- Client-observed ITL p50, C=1 → 64: TP=1 5.8 → 21.1 ms; TP=2 5.1 → 15.2 ms (one token per event).
 
 ---
 
@@ -87,7 +87,7 @@
 ![Strong scaling](../report/figures/final/final-throughput.svg)
 
 - C=64, N=2,048, same node: 2,040 / 2,822 / 3,952 tokens/s at TP=1 / 2 / 4.
-- TTFT p95 1,254 / 878 / 547 ms.
+- TTFT p95 1,254 / 878 / 547 ms; ITL p50 21.1 / 15.3 / 11.4 ms.
 
 ---
 
@@ -106,7 +106,7 @@
 
 - Peak 5,170 tokens/s (5,159–5,183) at 384 sequences, 8,192 batched tokens; TTFT p95 2,796 ms.
 - 256 sequences, 16,384 batched tokens: 5,142 tokens/s at TTFT p95 1,759 ms.
-- Plateau above 256 sequences: at most +1%.
+- Plateau above 256 sequences: at most +1%. ITL p50 11 → 32–46 ms; p99 gaps 0.4–0.5 s.
 
 ---
 
@@ -131,6 +131,7 @@
 ## 5. Discussion — limitations and questions
 
 - One node type, one 1.4B model, fixed-length synthetic prompts, closed-loop same-node client.
-- KV values are sparse log snapshots; the HTTP KV gauge read zero, cause unresolved; ITL values are bucket bounds.
+- KV values are sparse log snapshots; the HTTP KV gauge read zero, cause unresolved.
+- Client ITL includes API-server and client-loop delay; engine histogram is too coarse at low load.
 - Not evaluated: TP=1/2 at larger limits, independent replicas, prefix caching.
 - Questions?

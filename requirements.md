@@ -27,7 +27,7 @@ Status snapshot: 2026-12-15. `[x]` means completed with the stated evidence; `[ 
 - [x] Package the reviewed evidence (baseline, Phase 1 sweep, TP=4 N=1,024, final cohorts) with hashes: `python3 evidence/verify-package.py`.
 - [x] 43 local unit and mock-server tests pass. They do not replace GPU or result validation.
 - [x] Fresh-clone check on the development machine: install, 43 tests, evidence hash verification, independent re-derivation and `analyse --same-node` reproduce the 18-cell cohort (6 strong and 6 weak pairs).
-- [ ] Client-side ITL (per-token gaps at the client) for the final cohorts. The engine histogram's 10 ms first bucket makes engine ITL percentiles uninformative at low load (see the campaign review).
+- [x] Client-side ITL (per-token gaps at the client) for the Phase 1 sweep, the matched cohort and the peak search (`evidence/final-benchmark/client-itl/`). The engine histogram's 10 ms first bucket makes engine ITL percentiles uninformative at low load (see the campaign review).
 - [ ] Explain the zero-valued HTTP KV gauge. Unresolved; the engine-log workaround is reported with its limits.
 - [ ] Identify the cause of sub-linear scaling and of the throughput plateau (no profiling done).
 - [ ] Peak search for TP=1/2 at larger scheduler limits (not run).

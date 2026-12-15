@@ -15,7 +15,7 @@ Reviewed measurement data and analysis for every result in the report. A run is 
 | `cross-node-tp1-tp2-tp4-n1024/` | Analysis only: pairs the two rows above. **Cross-node cross-check, not the headline** | – | – |
 | `baseline-replacement-tp1-tp2/` | Earlier placement-instrumented TP=1/2 baseline, C=1–16, N=256/512 | 27 | iris-183 |
 
-`final-benchmark/results-tables.md` holds the tables generated from these analyses. `final-benchmark/release-main.sha256` and `release-extra.sha256` list the files of the two staged releases used on Iris; every listed file is byte-identical to commit `c9c7eed` of this repository. The extra release adds only two peak-search configurations.
+`final-benchmark/results-tables.md` holds the tables generated from these analyses. `final-benchmark/client-itl/` holds client-side inter-token latency per run (JSON) and per cohort (`client-itl-tables.md`), computed from the raw request records by `tools/client_itl.py`; the numbers for the Phase 1 sweep agree with the teammate's review of the original campaign. `final-benchmark/release-main.sha256` and `release-extra.sha256` list the files of the two staged releases used on Iris; every listed file is byte-identical to commit `c9c7eed` of this repository. The extra release adds only two peak-search configurations.
 
 Per cohort: `*-runs.tar.xz` (run directories), `*-manifests.tar.xz` (prompt manifests and warmups; the final cohort's are shared by the peak cohorts), `analysis/` (`audit.json`, `accepted.csv`, pair files and figures), `*-jobs.jsonl` (submission journals, including failed submissions), `evidence-check-*.json` (independent re-derivation) and `*.files.tsv` (original and packaged SHA-256, size and path of every file).
 

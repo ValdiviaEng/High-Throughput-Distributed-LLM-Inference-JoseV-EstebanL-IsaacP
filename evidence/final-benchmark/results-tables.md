@@ -87,3 +87,7 @@ histogram bucket upper bounds. KV values are mean logged engine-log occupancy of
 | 2 | 64 | 1.394 (1.380–1.409) | 69.7 (69.0–70.5) |
 | 4 | 32 | 1.743 (1.740–1.761) | 43.6 (43.5–44.0) |
 | 4 | 64 | 1.960 (1.952–1.985) | 49.0 (48.8–49.6) |
+
+## Client-side ITL
+
+See [client-itl/client-itl-tables.md](client-itl/client-itl-tables.md) for per-cohort tables and per-run JSON.
