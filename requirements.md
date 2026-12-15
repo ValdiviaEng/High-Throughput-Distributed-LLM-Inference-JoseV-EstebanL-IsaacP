@@ -29,7 +29,8 @@ Status snapshot: 2026-12-15. `[x]` means completed with the stated evidence; `[ 
 - [ ] Identify the cause of sub-linear scaling and of the throughput plateau (no profiling done).
 - [ ] Peak search for TP=1/2 at larger scheduler limits (not run).
 - [ ] Two-replica layout comparison: experimental code only; its cleanup gate has not passed. Not reported.
-- [ ] Clean-clone installation check on a second machine.
+- [x] Fresh-clone check on the development machine: install, 43 tests, evidence hash verification, independent re-derivation and `analyse --same-node` reproduce the 18-cell cohort (6 strong and 6 weak pairs).
+- [ ] Repeat the fresh-clone check on another machine.
 
 ## Completion handoff
 
