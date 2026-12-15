@@ -1,0 +1,38 @@
+[
+  {
+    "base": "../agent-files/placement-reviewed-full-20261215/job-6534997-tp1-c4-r1/cell",
+    "other": "../agent-files/placement-reviewed-full-20261215/job-6534992-tp2-c8-r1/cell",
+    "tp": 2,
+    "repeat": 1,
+    "base_seconds": 57.697237138,
+    "other_seconds": 59.205558679,
+    "base_tokens_s": 567.9301405997247,
+    "other_tokens_s": 1106.9230907071128,
+    "efficiency": 0.974523987702273,
+    "throughput_ratio": 1.9490479754045462
+  },
+  {
+    "base": "../agent-files/placement-reviewed-full-20261215/job-6534998-tp1-c4-r2/cell",
+    "other": "../agent-files/placement-reviewed-full-20261215/job-6535004-tp2-c8-r2/cell",
+    "tp": 2,
+    "repeat": 2,
+    "base_seconds": 57.702145262,
+    "other_seconds": 59.219365273,
+    "base_tokens_s": 567.881832663499,
+    "other_tokens_s": 1106.665019084221,
+    "efficiency": 0.9743796644221759,
+    "throughput_ratio": 1.948759328844352
+  },
+  {
+    "base": "../agent-files/placement-reviewed-full-20261215/job-6535042-tp1-c4-r3/cell",
+    "other": "../agent-files/placement-reviewed-full-20261215/job-6535044-tp2-c8-r3/cell",
+    "tp": 2,
+    "repeat": 3,
+    "base_seconds": 57.737977807,
+    "other_seconds": 59.004168796,
+    "base_tokens_s": 567.5294016969762,
+    "other_tokens_s": 1110.7011815823223,
+    "efficiency": 0.9785406520448121,
+    "throughput_ratio": 1.9570813040896242
+  }
+]

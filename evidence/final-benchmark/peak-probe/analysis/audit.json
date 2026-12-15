@@ -1,0 +1,237 @@
+[
+  {
+    "status": "raw_complete",
+    "tp": 4,
+    "scope": "final",
+    "repeat": 1,
+    "concurrency": 384,
+    "count": 2048,
+    "manifest_hash": "2fe53c1ecc422449aff3dc5b79fa745a2994ca24c3d14e21a1840344f692fc10",
+    "selected_workload_hash": "48d9c5935d53b2ea3203b11bd09013ee6f0c647b03a963d334490e450aed0da9",
+    "prefix_workload_hash": "48d9c5935d53b2ea3203b11bd09013ee6f0c647b03a963d334490e450aed0da9",
+    "config_hash": "90775d81d76c02f4964f13dc2f7b6a16f05028c83e1dda4b6247cd0aaedceb28",
+    "model": "EleutherAI/pythia-1.4b",
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "baseline_count": 2048,
+    "telemetry_interval_seconds": 0.5,
+    "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+    "created_utc": 1797332298.5145953,
+    "slurm_job_id": "6537675",
+    "node": "iris-184",
+    "warmup_manifest_hash": "9f4a9f0cedb8f3148bad3be37e7f71f4d9e83bcc28ec5a0427d7026155c7f5ae",
+    "warmup_count": 16,
+    "kv_capacity": {
+      "gpu_blocks": 15576,
+      "block_size_tokens": 16,
+      "capacity_tokens": 249216
+    },
+    "attempted": 2048,
+    "completed": 2048,
+    "duration_s": 50.781179994,
+    "output_tokens_generated": 262144,
+    "output_tokens_s": 5162.227424234202,
+    "requests_s": 40.3299017518297,
+    "ttft_p50_ms": 1594.8428385000002,
+    "ttft_p95_ms": 2779.61529935,
+    "tpot_p50_ms": 61.17204427165355,
+    "steady_window_s": 44.883957895,
+    "steady_output_tokens_s": 5501.832092831304,
+    "steady_fraction": 0.8840277025729223,
+    "start_ns": 3500677145869483,
+    "end_ns": 3500727927049477,
+    "start_utc_ns": 1797332299616509238,
+    "end_utc_ns": 1797332350397687396,
+    "wall_clock_skew_ns": 1836,
+    "engine_itl_bucket_counts": [
+      [
+        0.01,
+        2017.0
+      ],
+      [
+        0.025,
+        16168.0
+      ],
+      [
+        0.05,
+        253087.0
+      ],
+      [
+        0.075,
+        255128.0
+      ],
+      [
+        0.1,
+        255128.0
+      ],
+      [
+        0.15,
+        255160.0
+      ],
+      [
+        0.2,
+        256328.0
+      ],
+      [
+        0.3,
+        256424.0
+      ],
+      [
+        0.4,
+        256488.0
+      ],
+      [
+        0.5,
+        256952.0
+      ],
+      [
+        0.75,
+        258720.0
+      ],
+      [
+        1.0,
+        258880.0
+      ],
+      [
+        2.5,
+        259968.0
+      ],
+      [
+        5.0,
+        260096.0
+      ],
+      [
+        7.5,
+        260096.0
+      ],
+      [
+        10.0,
+        260096.0
+      ],
+      [
+        20.0,
+        260096.0
+      ],
+      [
+        40.0,
+        260096.0
+      ],
+      [
+        80.0,
+        260096.0
+      ],
+      [
+        "+Inf",
+        260096.0
+      ]
+    ],
+    "engine_itl_sample_count": 260096.0,
+    "engine_itl_expected_samples": 260096,
+    "engine_itl_validated": true,
+    "path": "../agent-files/final-peak-extra-reviewed/job-6537675-tp4-c384-r1/cell",
+    "kv_gauge_diagnostic": {
+      "samples": 14,
+      "coverage": 0.28488194568754194,
+      "mean_percent": 29.390462740210328,
+      "sampled_peak_percent": 94.50436569080637
+    },
+    "kv": {
+      "source": "vLLM V0 engine log; 5 s nominal interval, rounded to 0.1%",
+      "samples": 10,
+      "snapshots": [
+        {
+          "utc": "2026-12-15T10:58:22+00:00",
+          "running": 384,
+          "cache_percent": 79.0
+        },
+        {
+          "utc": "2026-12-15T10:58:27+00:00",
+          "running": 384,
+          "cache_percent": 96.1
+        },
+        {
+          "utc": "2026-12-15T10:58:32+00:00",
+          "running": 384,
+          "cache_percent": 81.8
+        },
+        {
+          "utc": "2026-12-15T10:58:37+00:00",
+          "running": 384,
+          "cache_percent": 95.7
+        },
+        {
+          "utc": "2026-12-15T10:58:42+00:00",
+          "running": 384,
+          "cache_percent": 83.7
+        },
+        {
+          "utc": "2026-12-15T10:58:47+00:00",
+          "running": 384,
+          "cache_percent": 98.5
+        },
+        {
+          "utc": "2026-12-15T10:58:53+00:00",
+          "running": 384,
+          "cache_percent": 86.3
+        },
+        {
+          "utc": "2026-12-15T10:58:58+00:00",
+          "running": 51,
+          "cache_percent": 10.5
+        },
+        {
+          "utc": "2026-12-15T10:59:03+00:00",
+          "running": 384,
+          "cache_percent": 86.3
+        },
+        {
+          "utc": "2026-12-15T10:59:08+00:00",
+          "running": 112,
+          "cache_percent": 23.7
+        }
+      ],
+      "mean_percent": 74.16,
+      "sampled_peak_percent": 98.5
+    },
+    "cpu": {
+      "cpu_percent_of_allocated": 15.928122188963844,
+      "cpu_samples": 51,
+      "memory_mean_mib": 31326.361443014706,
+      "memory_sampled_peak_mib": 31425.578125
+    },
+    "gpu": {
+      "GPU-8ab3b34a-c17c-1e35-b1ca-b5db995de4b8": {
+        "samples": 48,
+        "memory_mean_mib": 14596.416666666666,
+        "memory_sampled_peak_mib": 14622.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 58.958333333333336
+      },
+      "GPU-595be8fa-eb69-9a34-e199-67650a9e5590": {
+        "samples": 48,
+        "memory_mean_mib": 14169.333333333334,
+        "memory_sampled_peak_mib": 14174.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 57.291666666666664
+      },
+      "GPU-dab55080-d1ff-d955-d1ea-8697daed3b1f": {
+        "samples": 48,
+        "memory_mean_mib": 14169.333333333334,
+        "memory_sampled_peak_mib": 14174.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 55.895833333333336
+      },
+      "GPU-adb5ed81-ecd3-c0cf-5b3d-655c6a3704c7": {
+        "samples": 48,
+        "memory_mean_mib": 14169.333333333334,
+        "memory_sampled_peak_mib": 14174.0,
+        "memory_total_mib": 16384.0,
+        "utilization_mean_percent": 56.958333333333336
+      }
+    },
+    "itl_p50_upper_ms": 50.0,
+    "itl_p95_upper_ms": 50.0,
+    "hardware_fingerprint": "iris-v100-sxm2-16gb-single-node",
+    "reasons": []
+  }
+]

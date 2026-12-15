@@ -1,0 +1,110 @@
+[
+  {
+    "base": "../agent-files/cross-node-cohort-20261215/job-6536087-tp1-c32-r1/cell",
+    "other": "../agent-files/cross-node-cohort-20261215/job-6536083-tp2-c32-r1/cell",
+    "tp": 2,
+    "concurrency": 32,
+    "repeat": 1,
+    "speedup": 1.2771663371489226,
+    "efficiency": 0.6385831685744613
+  },
+  {
+    "base": "../agent-files/cross-node-cohort-20261215/job-6536087-tp1-c32-r1/cell",
+    "other": "../agent-files/cross-node-cohort-20261215/job-6537351-tp4-c32-r1/cell",
+    "tp": 4,
+    "concurrency": 32,
+    "repeat": 1,
+    "speedup": 1.7398485034424414,
+    "efficiency": 0.43496212586061034
+  },
+  {
+    "base": "../agent-files/cross-node-cohort-20261215/job-6536090-tp1-c64-r1/cell",
+    "other": "../agent-files/cross-node-cohort-20261215/job-6536086-tp2-c64-r1/cell",
+    "tp": 2,
+    "concurrency": 64,
+    "repeat": 1,
+    "speedup": 1.3944344607548878,
+    "efficiency": 0.6972172303774439
+  },
+  {
+    "base": "../agent-files/cross-node-cohort-20261215/job-6536090-tp1-c64-r1/cell",
+    "other": "../agent-files/cross-node-cohort-20261215/job-6537352-tp4-c64-r1/cell",
+    "tp": 4,
+    "concurrency": 64,
+    "repeat": 1,
+    "speedup": 1.9602093726333747,
+    "efficiency": 0.4900523431583437
+  },
+  {
+    "base": "../agent-files/cross-node-cohort-20261215/job-6536248-tp1-c64-r2/cell",
+    "other": "../agent-files/cross-node-cohort-20261215/job-6536093-tp2-c64-r2/cell",
+    "tp": 2,
+    "concurrency": 64,
+    "repeat": 2,
+    "speedup": 1.379885305047027,
+    "efficiency": 0.6899426525235135
+  },
+  {
+    "base": "../agent-files/cross-node-cohort-20261215/job-6536248-tp1-c64-r2/cell",
+    "other": "../agent-files/cross-node-cohort-20261215/job-6537353-tp4-c64-r2/cell",
+    "tp": 4,
+    "concurrency": 64,
+    "repeat": 2,
+    "speedup": 1.9518164802210023,
+    "efficiency": 0.4879541200552506
+  },
+  {
+    "base": "../agent-files/cross-node-cohort-20261215/job-6536251-tp1-c32-r2/cell",
+    "other": "../agent-files/cross-node-cohort-20261215/job-6536095-tp2-c32-r2/cell",
+    "tp": 2,
+    "concurrency": 32,
+    "repeat": 2,
+    "speedup": 1.2812679118235617,
+    "efficiency": 0.6406339559117809
+  },
+  {
+    "base": "../agent-files/cross-node-cohort-20261215/job-6536251-tp1-c32-r2/cell",
+    "other": "../agent-files/cross-node-cohort-20261215/job-6537354-tp4-c32-r2/cell",
+    "tp": 4,
+    "concurrency": 32,
+    "repeat": 2,
+    "speedup": 1.7428639496004374,
+    "efficiency": 0.43571598740010936
+  },
+  {
+    "base": "../agent-files/cross-node-cohort-20261215/job-6536264-tp1-c32-r3/cell",
+    "other": "../agent-files/cross-node-cohort-20261215/job-6536260-tp2-c32-r3/cell",
+    "tp": 2,
+    "concurrency": 32,
+    "repeat": 3,
+    "speedup": 1.284451123373575,
+    "efficiency": 0.6422255616867875
+  },
+  {
+    "base": "../agent-files/cross-node-cohort-20261215/job-6536264-tp1-c32-r3/cell",
+    "other": "../agent-files/cross-node-cohort-20261215/job-6537355-tp4-c32-r3/cell",
+    "tp": 4,
+    "concurrency": 32,
+    "repeat": 3,
+    "speedup": 1.7609193617551961,
+    "efficiency": 0.44022984043879904
+  },
+  {
+    "base": "../agent-files/cross-node-cohort-20261215/job-6536265-tp1-c64-r3/cell",
+    "other": "../agent-files/cross-node-cohort-20261215/job-6536254-tp2-c64-r3/cell",
+    "tp": 2,
+    "concurrency": 64,
+    "repeat": 3,
+    "speedup": 1.40947062306817,
+    "efficiency": 0.704735311534085
+  },
+  {
+    "base": "../agent-files/cross-node-cohort-20261215/job-6536265-tp1-c64-r3/cell",
+    "other": "../agent-files/cross-node-cohort-20261215/job-6537356-tp4-c64-r3/cell",
+    "tp": 4,
+    "concurrency": 64,
+    "repeat": 3,
+    "speedup": 1.985253458065708,
+    "efficiency": 0.496313364516427
+  }
+]

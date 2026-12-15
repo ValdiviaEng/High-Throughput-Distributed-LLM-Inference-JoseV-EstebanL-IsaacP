@@ -1,0 +1,74 @@
+[
+  {
+    "base": "../agent-files/final-cohort-reviewed/job-6537657-tp1-c4-r1/cell",
+    "other": "../agent-files/final-cohort-reviewed/job-6537656-tp4-c16-r1/cell",
+    "tp": 4,
+    "repeat": 1,
+    "base_seconds": 58.585522768,
+    "other_seconds": 60.100020314,
+    "base_tokens_s": 559.3190681213518,
+    "other_tokens_s": 2180.897765345138,
+    "efficiency": 0.9748003821282036,
+    "throughput_ratio": 3.899201528512814
+  },
+  {
+    "base": "../agent-files/final-cohort-reviewed/job-6537657-tp1-c4-r1/cell",
+    "other": "../agent-files/final-cohort-reviewed/job-6537658-tp2-c8-r1/cell",
+    "tp": 2,
+    "repeat": 1,
+    "base_seconds": 58.585522768,
+    "other_seconds": 59.67418918,
+    "base_tokens_s": 559.3190681213518,
+    "other_tokens_s": 1098.230254998833,
+    "efficiency": 0.9817564942739956,
+    "throughput_ratio": 1.9635129885479912
+  },
+  {
+    "base": "../agent-files/final-cohort-reviewed/job-6537665-tp1-c4-r2/cell",
+    "other": "../agent-files/final-cohort-reviewed/job-6537662-tp2-c8-r2/cell",
+    "tp": 2,
+    "repeat": 2,
+    "base_seconds": 58.54064307,
+    "other_seconds": 59.328108244,
+    "base_tokens_s": 559.7478654414105,
+    "other_tokens_s": 1104.6366037910507,
+    "efficiency": 0.9867269461759783,
+    "throughput_ratio": 1.9734538923519565
+  },
+  {
+    "base": "../agent-files/final-cohort-reviewed/job-6537665-tp1-c4-r2/cell",
+    "other": "../agent-files/final-cohort-reviewed/job-6537664-tp4-c16-r2/cell",
+    "tp": 4,
+    "repeat": 2,
+    "base_seconds": 58.54064307,
+    "other_seconds": 59.036397431,
+    "base_tokens_s": 559.7478654414105,
+    "other_tokens_s": 2220.189674568017,
+    "efficiency": 0.9916025641371593,
+    "throughput_ratio": 3.966410256548637
+  },
+  {
+    "base": "../agent-files/final-cohort-reviewed/job-6537667-tp1-c4-r3/cell",
+    "other": "../agent-files/final-cohort-reviewed/job-6537668-tp2-c8-r3/cell",
+    "tp": 2,
+    "repeat": 3,
+    "base_seconds": 57.460328543,
+    "other_seconds": 58.922671017,
+    "base_tokens_s": 570.2717132130268,
+    "other_tokens_s": 1112.2374269335476,
+    "efficiency": 0.9751820063693635,
+    "throughput_ratio": 1.9503640127387272
+  },
+  {
+    "base": "../agent-files/final-cohort-reviewed/job-6537667-tp1-c4-r3/cell",
+    "other": "../agent-files/final-cohort-reviewed/job-6537669-tp4-c16-r3/cell",
+    "tp": 4,
+    "repeat": 3,
+    "base_seconds": 57.460328543,
+    "other_seconds": 59.151655014,
+    "base_tokens_s": 570.2717132130268,
+    "other_tokens_s": 2215.863613097181,
+    "efficiency": 0.9714069459155505,
+    "throughput_ratio": 3.885627783662203
+  }
+]

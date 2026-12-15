@@ -1,0 +1,164 @@
+[
+  {
+    "base": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536079-tp1-c8-r1/cell",
+    "other": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536085-tp2-c8-r1/cell",
+    "tp": 2,
+    "concurrency": 8,
+    "repeat": 1,
+    "speedup": 1.1560591242780978,
+    "efficiency": 0.5780295621390489
+  },
+  {
+    "base": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536080-tp1-c16-r1/cell",
+    "other": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536084-tp2-c16-r1/cell",
+    "tp": 2,
+    "concurrency": 16,
+    "repeat": 1,
+    "speedup": 1.224525509526142,
+    "efficiency": 0.612262754763071
+  },
+  {
+    "base": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536081-tp1-c1-r1/cell",
+    "other": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536082-tp2-c1-r1/cell",
+    "tp": 2,
+    "concurrency": 1,
+    "repeat": 1,
+    "speedup": 1.1450357070673136,
+    "efficiency": 0.5725178535336568
+  },
+  {
+    "base": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536087-tp1-c32-r1/cell",
+    "other": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536083-tp2-c32-r1/cell",
+    "tp": 2,
+    "concurrency": 32,
+    "repeat": 1,
+    "speedup": 1.2771663371489226,
+    "efficiency": 0.6385831685744613
+  },
+  {
+    "base": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536089-tp1-c4-r1/cell",
+    "other": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536088-tp2-c4-r1/cell",
+    "tp": 2,
+    "concurrency": 4,
+    "repeat": 1,
+    "speedup": 1.1095322729368151,
+    "efficiency": 0.5547661364684076
+  },
+  {
+    "base": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536090-tp1-c64-r1/cell",
+    "other": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536086-tp2-c64-r1/cell",
+    "tp": 2,
+    "concurrency": 64,
+    "repeat": 1,
+    "speedup": 1.3944344607548878,
+    "efficiency": 0.6972172303774439
+  },
+  {
+    "base": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536091-tp1-c8-r2/cell",
+    "other": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536252-tp2-c8-r2/cell",
+    "tp": 2,
+    "concurrency": 8,
+    "repeat": 2,
+    "speedup": 1.1679549691402307,
+    "efficiency": 0.5839774845701153
+  },
+  {
+    "base": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536248-tp1-c64-r2/cell",
+    "other": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536093-tp2-c64-r2/cell",
+    "tp": 2,
+    "concurrency": 64,
+    "repeat": 2,
+    "speedup": 1.379885305047027,
+    "efficiency": 0.6899426525235135
+  },
+  {
+    "base": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536249-tp1-c16-r2/cell",
+    "other": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536096-tp2-c16-r2/cell",
+    "tp": 2,
+    "concurrency": 16,
+    "repeat": 2,
+    "speedup": 1.2376810785727068,
+    "efficiency": 0.6188405392863534
+  },
+  {
+    "base": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536250-tp1-c1-r2/cell",
+    "other": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536092-tp2-c1-r2/cell",
+    "tp": 2,
+    "concurrency": 1,
+    "repeat": 2,
+    "speedup": 1.1292214379868208,
+    "efficiency": 0.5646107189934104
+  },
+  {
+    "base": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536251-tp1-c32-r2/cell",
+    "other": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536095-tp2-c32-r2/cell",
+    "tp": 2,
+    "concurrency": 32,
+    "repeat": 2,
+    "speedup": 1.2812679118235617,
+    "efficiency": 0.6406339559117809
+  },
+  {
+    "base": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536253-tp1-c4-r2/cell",
+    "other": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536094-tp2-c4-r2/cell",
+    "tp": 2,
+    "concurrency": 4,
+    "repeat": 2,
+    "speedup": 1.1173152332087064,
+    "efficiency": 0.5586576166043532
+  },
+  {
+    "base": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536256-tp1-c16-r3/cell",
+    "other": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536259-tp2-c16-r3/cell",
+    "tp": 2,
+    "concurrency": 16,
+    "repeat": 3,
+    "speedup": 1.220367770594166,
+    "efficiency": 0.610183885297083
+  },
+  {
+    "base": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536257-tp1-c8-r3/cell",
+    "other": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536258-tp2-c8-r3/cell",
+    "tp": 2,
+    "concurrency": 8,
+    "repeat": 3,
+    "speedup": 1.1727357017681341,
+    "efficiency": 0.5863678508840671
+  },
+  {
+    "base": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536262-tp1-c1-r3/cell",
+    "other": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536255-tp2-c1-r3/cell",
+    "tp": 2,
+    "concurrency": 1,
+    "repeat": 3,
+    "speedup": 1.149908638452546,
+    "efficiency": 0.574954319226273
+  },
+  {
+    "base": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536263-tp1-c4-r3/cell",
+    "other": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536266-tp2-c4-r3/cell",
+    "tp": 2,
+    "concurrency": 4,
+    "repeat": 3,
+    "speedup": 1.117344754303247,
+    "efficiency": 0.5586723771516235
+  },
+  {
+    "base": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536264-tp1-c32-r3/cell",
+    "other": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536260-tp2-c32-r3/cell",
+    "tp": 2,
+    "concurrency": 32,
+    "repeat": 3,
+    "speedup": 1.284451123373575,
+    "efficiency": 0.6422255616867875
+  },
+  {
+    "base": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536265-tp1-c64-r3/cell",
+    "other": "../agent-files/concurrency-reviewed-20261215-retry1/job-6536254-tp2-c64-r3/cell",
+    "tp": 2,
+    "concurrency": 64,
+    "repeat": 3,
+    "speedup": 1.40947062306817,
+    "efficiency": 0.704735311534085
+  }
+]

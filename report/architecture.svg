@@ -1,36 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510">
-  <rect width="1000" height="510" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#315979"/></marker>
+  </defs>
+  <rect width="1000" height="560" fill="#ffffff"/>
   <g font-family="Arial, sans-serif" fill="#14243a">
-    <text x="35" y="38" font-size="25" font-weight="bold">Single-node tensor-parallel serving</text>
-    <text x="35" y="64" font-size="15">Iris smoke-tested design; topology and workload measurements are run-specific</text>
-    <rect x="30" y="92" width="940" height="380" rx="14" fill="#f3f7fb" stroke="#8ba1b7" stroke-width="2"/>
-    <text x="52" y="119" font-size="18" font-weight="bold">Slurm allocation: one GPU compute node, one launcher task</text>
-    <rect x="57" y="155" width="230" height="106" rx="8" fill="#e1effc" stroke="#2f74b5"/>
-    <text x="74" y="182" font-size="16" font-weight="bold">CPU load generator</text>
-    <text x="74" y="207" font-size="14">C concurrent HTTP streams</text>
-    <text x="74" y="229" font-size="14">TTFT and token events</text>
-    <rect x="390" y="148" width="267" height="118" rx="8" fill="#e7f4e8" stroke="#4a9661"/>
-    <text x="410" y="175" font-size="16" font-weight="bold">vLLM server + scheduler</text>
-    <text x="410" y="201" font-size="14">Continuous batching; KV block pool</text>
-    <text x="410" y="224" font-size="14">/metrics, waiting and ITL histogram</text>
-    <path d="M288 195 H381" stroke="#315979" stroke-width="2.5" marker-end="url(#arrow)"/>
-    <path d="M390 235 H298" stroke="#315979" stroke-width="2.5" marker-end="url(#arrow)"/>
-    <text x="296" y="185" font-size="13">HTTP</text>
-    <text x="300" y="253" font-size="13">SSE</text>
-    <rect x="306" y="333" width="202" height="88" rx="8" fill="#fff1df" stroke="#ba7a2c"/>
-    <rect x="610" y="333" width="202" height="88" rx="8" fill="#fff1df" stroke="#ba7a2c"/>
-    <text x="325" y="360" font-size="16" font-weight="bold">TP rank 0 → GPU 0</text>
-    <text x="325" y="387" font-size="14">Weight / KV shard</text>
-    <text x="629" y="360" font-size="16" font-weight="bold">TP rank 1 → GPU 1</text>
-    <text x="629" y="387" font-size="14">Weight / KV shard</text>
-    <path d="M472 268 L411 325" stroke="#315979" stroke-width="2.5" marker-end="url(#arrow)"/>
-    <path d="M575 268 L702 325" stroke="#315979" stroke-width="2.5" marker-end="url(#arrow)"/>
-    <path d="M514 378 H603" stroke="#315979" stroke-width="2.5" marker-start="url(#arrowReverse)" marker-end="url(#arrow)"/>
-    <text x="510" y="362" font-size="13">TP collectives</text>
-    <text x="60" y="450" font-size="14">CPU threads: allocated by Slurm; telemetry samples engine, device UUIDs and the step cgroup.</text>
-    <defs>
-      <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#315979"/></marker>
-      <marker id="arrowReverse" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M8,0 L0,4 L8,8 Z" fill="#315979"/></marker>
-    </defs>
+    <text x="35" y="36" font-size="24" font-weight="bold">One model, tensor-parallel across the GPUs of one Iris node</text>
+    <text x="35" y="60" font-size="14">Verified in every TP=2/4 run from NCCL rank, process ID, PCI bus and GPU UUID evidence</text>
+    <rect x="25" y="76" width="950" height="462" rx="14" fill="#f3f7fb" stroke="#8ba1b7" stroke-width="2"/>
+    <text x="45" y="102" font-size="16" font-weight="bold">Slurm job: 1 node, 1 launcher task, 7 CPUs and 1 GPU per TP rank (iris-184: 4 × V100-SXM2-16GB, all pairs NV2)</text>
+
+    <rect x="48" y="122" width="230" height="100" rx="8" fill="#e1effc" stroke="#2f74b5"/>
+    <text x="64" y="148" font-size="16" font-weight="bold">Async load client</text>
+    <text x="64" y="172" font-size="13">closed loop, C streams in flight</text>
+    <text x="64" y="192" font-size="13">TTFT, token events, tokens/s</text>
+    <text x="64" y="212" font-size="13">loopback only</text>
+
+    <rect x="378" y="116" width="300" height="112" rx="8" fill="#e7f4e8" stroke="#4a9661"/>
+    <text x="394" y="142" font-size="16" font-weight="bold">vLLM 0.10.2 (V0) API server</text>
+    <text x="394" y="165" font-size="13">continuous batching, max_num_seqs = N</text>
+    <text x="394" y="185" font-size="13">PagedAttention KV block pool (sharded)</text>
+    <text x="394" y="205" font-size="13">/metrics: ITL histogram; engine log: KV use</text>
+
+    <path d="M280 150 H370" stroke="#315979" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <path d="M370 198 H280" stroke="#315979" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <text x="298" y="142" font-size="12">HTTP POST</text>
+    <text x="300" y="216" font-size="12">SSE tokens</text>
+
+    <rect x="720" y="122" width="228" height="100" rx="8" fill="#fdf0e3" stroke="#ba7a2c"/>
+    <text x="736" y="148" font-size="16" font-weight="bold">Samplers</text>
+    <text x="736" y="172" font-size="13">GPU memory and utilization by UUID</text>
+    <text x="736" y="192" font-size="13">task cgroup CPU and memory</text>
+    <text x="736" y="212" font-size="13">/metrics before and after</text>
+
+    <path d="M528 230 L120 306" stroke="#315979" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M528 230 L368 306" stroke="#315979" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M528 230 L632 306" stroke="#315979" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M528 230 L880 306" stroke="#315979" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="745" y="252" font-size="12">dispatch to worker processes</text>
+
+    <g font-size="13">
+      <rect x="40" y="310" width="200" height="104" rx="8" fill="#fff1df" stroke="#ba7a2c"/>
+      <text x="54" y="336" font-size="15" font-weight="bold">TP rank 0 → GPU 0</text>
+      <text x="54" y="358">PCI 1A:00.0</text>
+      <text x="54" y="378">weight + KV shard</text>
+      <text x="54" y="398">used at TP = 1, 2, 4</text>
+      <rect x="276" y="310" width="200" height="104" rx="8" fill="#fff1df" stroke="#ba7a2c"/>
+      <text x="290" y="336" font-size="15" font-weight="bold">TP rank 1 → GPU 1</text>
+      <text x="290" y="358">PCI 1C:00.0</text>
+      <text x="290" y="378">weight + KV shard</text>
+      <text x="290" y="398">used at TP = 2, 4</text>
+      <rect x="524" y="310" width="200" height="104" rx="8" fill="#fff1df" stroke="#ba7a2c"/>
+      <text x="538" y="336" font-size="15" font-weight="bold">TP rank 2 → GPU 2</text>
+      <text x="538" y="358">PCI 1D:00.0</text>
+      <text x="538" y="378">weight + KV shard</text>
+      <text x="538" y="398">used at TP = 4</text>
+      <rect x="760" y="310" width="200" height="104" rx="8" fill="#fff1df" stroke="#ba7a2c"/>
+      <text x="774" y="336" font-size="15" font-weight="bold">TP rank 3 → GPU 3</text>
+      <text x="774" y="358">PCI 1E:00.0</text>
+      <text x="774" y="378">weight + KV shard</text>
+      <text x="774" y="398">used at TP = 4</text>
+    </g>
+    <path d="M140 414 V448 M376 414 V448 M624 414 V448 M860 414 V448 M140 448 H860" fill="none" stroke="#315979" stroke-width="2.5"/>
+    <text x="500" y="470" font-size="13" text-anchor="middle">All GPU pairs connected by NV2 NVLink; NCCL all-reduce after each attention and MLP block</text>
+    <text x="45" y="520" font-size="13">TP = 1 uses one GPU and no collectives. TP = 2 or 4 shards one replica (not independent replicas). Runs are serialized on one pinned node.</text>
   </g>
 </svg>

@@ -1,39 +1,38 @@
 # Project requirements and progress
 
-Status snapshot: 2026-12-14. `[x]` means completed with the stated evidence; `[ ]` means incomplete or awaiting verification. A successful Slurm job is not by itself a validated measurement. The assignment requirements below are distinguished from the team's chosen methodology.
+Status snapshot: 2026-12-15. `[x]` means completed with the stated evidence; `[ ]` means incomplete or awaiting verification. A successful Slurm job is not by itself a validated measurement. Assignment requirements are listed separately from the team's methodology. Evidence is under [evidence/](evidence/README.md).
 
 ## Assignment requirements
 
-- [ ] **Deploy distributed inference with vLLM or SGLang across tensor-parallel GPUs.** vLLM TP=1/2 smokes succeeded; final TP=2 ranks and allocated GPU UUIDs were observed separately, but exact mapping and final placement review remain unresolved.
-- [ ] **Measure TTFT, ITL and KV-cache utilization under varying concurrency.** Instrumentation and campaign data exist; validate each run and document histogram and log-snapshot limitations.
-- [ ] **Evaluate strong and weak scaling, speedup and efficiency.** The planned paired 27-cell matrix completed; matched data, exclusions and computed comparisons remain to be reviewed.
-- [ ] **Report elapsed time, throughput and CPU/GPU compute and memory utilization.** Raw evidence was recorded; validate scope, sample coverage and final plots.
-- [ ] **Describe hardware, process/thread configuration, software and inputs.** Evidence exists in run artifacts; verify it and include it in final deliverables.
-- [ ] **Provide an architecture diagram.** `report/architecture.svg` is a draft; annotate verified placement, processes and communication before submission.
-- [ ] **Report: Project Overview (one page).** Draft exists; finalize problem, inputs and HPC relevance.
-- [ ] **Report: System Design (maximum one page).** Draft exists; finalize architecture and measured execution model.
-- [ ] **Report: Implementation Details (maximum one page).** Draft exists; document the actual validated implementation.
-- [ ] **Report: Performance Evaluation.** Add reviewed results, methodology, plots and uncertainty.
-- [ ] **Report: Discussion (maximum one page).** Add evidence-supported bottlenecks, limitations and conclusions.
-- [ ] **Presentation with the same five sections.** Draft exists; finalize figures, architecture and approximately 20-minute team presentation plus questions.
-- [ ] **Submit report before December 16 and present December 16, 13:00–17:15.** Confirm exact cutoff, channel, slot and time zone with the instructor/team. Registration acceptance remains unconfirmed.
+- [x] **Deploy distributed inference with vLLM across tensor-parallel GPUs, one model on all four GPUs of a node.** TP=1/2/4 on `iris-184`; rank/PID/PCI/UUID placement verified for every TP>1 run (`evidence/final-benchmark/`).
+- [x] **Measure TTFT, ITL and KV-cache utilization under varying concurrency.** Concurrency sweep C=1–64 (TP=1/2, 36 cells) and the TP=4 scheduler search C=64–384; limitations (ITL bucket bounds, five-second KV log snapshots) are stated in the report.
+- [x] **Evaluate strong and weak scaling, speedup and efficiency.** Same-node matched cohort: 6 strong and 6 weak pairs, recomputed independently. Strong C=64: 1.38× (TP=2), 1.94× (TP=4). Weak: 98.2% and 97.5%.
+- [x] **Report elapsed time, throughput, CPU and GPU compute and memory utilization.** Tables and figures in the report and `evidence/final-benchmark/results-tables.md`.
+- [x] **Describe hardware, process/thread configuration, software and inputs.** Report sections 2 and 3; per-run `environment.txt` and `config.toml` in the archives.
+- [x] **Provide an architecture diagram.** `report/architecture.svg`, drawn for the four-GPU node.
+- [ ] **Report with the five sections** (Project Overview, System Design, Implementation Details, Performance Evaluation, Discussion). Working draft in `report/report.md`; page limits, team review and final PDF inspection remain.
+- [ ] **Presentation with the same five sections.** Working draft in `presentation/slides.md`; rehearsal of the roughly 20-minute talk and team review remain.
+- [ ] **Submit the report before December 16 and present December 16, 13:00–17:15.** Exact cutoff, channel, slot and time zone, and registration acceptance, are unconfirmed.
 
 ## Team methodology and execution
 
-- [x] Pin Pythia 1.4B revision `fedc38a16eea3bd36a96b906d78d11d2ce18ed79`, vLLM 0.10.2 V0 and FP16 for the campaign.
-- [x] Validate Iris runtime and TP=1/2 streaming smokes after the Transformers 4.55.4 compatibility fix.
-- [x] Generate three 512-request measured manifests and three disjoint 16-request warmup manifests, with 512/128 input/output token lengths.
-- [x] Submit the 27-cell matrix, randomized within repeat blocks and serialized with dependencies.
-- [x] Observe `COMPLETED 0:0` for all 27 Slurm jobs and their recorded steps on 2026-12-14.
-- [x] Pass 19 local unit and mock-server integration tests. These do not replace GPU or result validation.
-- [ ] Validate file transfer hashes, all request counts and identities, token counts, timing windows, ITL intervals, KV capacity and log samples for every run.
-- [ ] Validate GPU UUID and cgroup scope, rank placement, hardware matching and startup/shutdown; record exclusions. One TP=1 cell was provisionally reviewed; prior TP=2 approvals were downgraded because rank-to-UUID mapping was not proven.
-- [ ] Review the zero-valued HTTP KV gauge discrepancy and report the engine-log workaround's five-second nominal cadence and 0.1% rounding.
-- [ ] Generate and independently check accepted results and matched plots; publish their provenance alongside raw evidence.
-- [ ] Finish standalone reproduction instructions, final deliverables and a clean-clone verification.
+- [x] Pin Pythia 1.4B revision `fedc38a16eea3bd36a96b906d78d11d2ce18ed79`, vLLM 0.10.2 V0 and FP16.
+- [x] Validate Iris runtime and TP=1/2/4 streaming smokes.
+- [x] Frozen releases: both staged releases are byte-identical to commit `c9c7eed`.
+- [x] Matched cohort: 18 cells, three repeats, randomized within repeat blocks, serialized with dependencies, one pinned node. All accepted.
+- [x] TP=4 peak search: 4 single-run cells, one follow-up probe, three-repeat confirmations of the three best settings (9 cells). All accepted. One attempt (job 6537676) failed on a port clash before starting a server and was repeated.
+- [x] Per-run acceptance gates and independent recomputation from raw data; all 32 final-benchmark runs pass from the packaged repository copy (`tools/verify_evidence.py`).
+- [x] Bounded launcher startup and teardown with recorded evidence; none of the 32 accepted final-benchmark runs needed a forced shutdown. Earlier TP=1/2 runs used the older launcher without this record.
+- [x] Package the reviewed evidence (baseline, Phase 1 sweep, TP=4 N=1,024, final cohorts) with hashes: `python3 evidence/verify-package.py`.
+- [x] 43 local unit and mock-server tests pass. They do not replace GPU or result validation.
+- [ ] Explain the zero-valued HTTP KV gauge. Unresolved; the engine-log workaround is reported with its limits.
+- [ ] Identify the cause of sub-linear scaling and of the throughput plateau (no profiling done).
+- [ ] Peak search for TP=1/2 at larger scheduler limits (not run).
+- [ ] Two-replica layout comparison: experimental code only; its cleanup gate has not passed. Not reported.
+- [ ] Clean-clone installation check on a second machine.
 
 ## Completion handoff
 
-- [ ] Replace the temporary handoff sections of [README.md](README.md) using its completion instructions, while retaining validated usage and measurement limitations.
-- [ ] Link final report, slides, figures and reviewed results; verify links and visually inspect PDFs.
-- [ ] Confirm submission requirements and obtain the team's approval before submission.
+- [x] README replaced with the final overview, commands, results and limitations.
+- [ ] Visually inspect the exported report and slide PDFs and obtain team approval.
+- [ ] Confirm submission requirements with the instructor.

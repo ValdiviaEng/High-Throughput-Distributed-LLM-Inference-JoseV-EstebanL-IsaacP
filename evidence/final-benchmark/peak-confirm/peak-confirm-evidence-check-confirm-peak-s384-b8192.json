@@ -1,0 +1,79 @@
+{
+  "runs": 3,
+  "clean": 3,
+  "problems": [],
+  "details": [
+    {
+      "run": "job-6537960-tp4-c384-r1",
+      "errors": [],
+      "tp": 4,
+      "concurrency": 384,
+      "count": 2048,
+      "repeat": 1,
+      "peak_active": 384,
+      "tokens_s": 5170.041668901083,
+      "duration_s": 50.704426925,
+      "ttft_p95_ms": 2767.41925475,
+      "kv_samples": 10,
+      "node": "iris-184",
+      "preempt_lines": 0,
+      "fatal_log_lines": 0,
+      "max_swapped": 0,
+      "steady_tokens_s": 5580.945013865774,
+      "uuids": [
+        "GPU-595be8fa-eb69-9a34-e199-67650a9e5590",
+        "GPU-8ab3b34a-c17c-1e35-b1ca-b5db995de4b8",
+        "GPU-adb5ed81-ecd3-c0cf-5b3d-655c6a3704c7",
+        "GPU-dab55080-d1ff-d955-d1ea-8697daed3b1f"
+      ]
+    },
+    {
+      "run": "job-6537961-tp4-c384-r2",
+      "errors": [],
+      "tp": 4,
+      "concurrency": 384,
+      "count": 2048,
+      "repeat": 2,
+      "peak_active": 384,
+      "tokens_s": 5159.110763852603,
+      "duration_s": 50.811857314,
+      "ttft_p95_ms": 2796.18054825,
+      "kv_samples": 10,
+      "node": "iris-184",
+      "preempt_lines": 0,
+      "fatal_log_lines": 0,
+      "max_swapped": 0,
+      "steady_tokens_s": 5506.869821161084,
+      "uuids": [
+        "GPU-595be8fa-eb69-9a34-e199-67650a9e5590",
+        "GPU-8ab3b34a-c17c-1e35-b1ca-b5db995de4b8",
+        "GPU-adb5ed81-ecd3-c0cf-5b3d-655c6a3704c7",
+        "GPU-dab55080-d1ff-d955-d1ea-8697daed3b1f"
+      ]
+    },
+    {
+      "run": "job-6537962-tp4-c384-r3",
+      "errors": [],
+      "tp": 4,
+      "concurrency": 384,
+      "count": 2048,
+      "repeat": 3,
+      "peak_active": 384,
+      "tokens_s": 5183.477639019652,
+      "duration_s": 50.572997176,
+      "ttft_p95_ms": 2819.3805438,
+      "kv_samples": 10,
+      "node": "iris-184",
+      "preempt_lines": 0,
+      "fatal_log_lines": 0,
+      "max_swapped": 0,
+      "steady_tokens_s": 5543.726938350793,
+      "uuids": [
+        "GPU-595be8fa-eb69-9a34-e199-67650a9e5590",
+        "GPU-8ab3b34a-c17c-1e35-b1ca-b5db995de4b8",
+        "GPU-adb5ed81-ecd3-c0cf-5b3d-655c6a3704c7",
+        "GPU-dab55080-d1ff-d955-d1ea-8697daed3b1f"
+      ]
+    }
+  ]
+}

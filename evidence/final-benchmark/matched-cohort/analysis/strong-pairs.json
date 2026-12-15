@@ -1,0 +1,56 @@
+[
+  {
+    "base": "../agent-files/final-cohort-reviewed/job-6537659-tp1-c64-r1/cell",
+    "other": "../agent-files/final-cohort-reviewed/job-6537655-tp4-c64-r1/cell",
+    "tp": 4,
+    "concurrency": 64,
+    "repeat": 1,
+    "speedup": 1.939834838820862,
+    "efficiency": 0.4849587097052155
+  },
+  {
+    "base": "../agent-files/final-cohort-reviewed/job-6537659-tp1-c64-r1/cell",
+    "other": "../agent-files/final-cohort-reviewed/job-6537660-tp2-c64-r1/cell",
+    "tp": 2,
+    "concurrency": 64,
+    "repeat": 1,
+    "speedup": 1.3876031862669027,
+    "efficiency": 0.6938015931334514
+  },
+  {
+    "base": "../agent-files/final-cohort-reviewed/job-6537663-tp1-c64-r2/cell",
+    "other": "../agent-files/final-cohort-reviewed/job-6537661-tp2-c64-r2/cell",
+    "tp": 2,
+    "concurrency": 64,
+    "repeat": 2,
+    "speedup": 1.3750077327110592,
+    "efficiency": 0.6875038663555296
+  },
+  {
+    "base": "../agent-files/final-cohort-reviewed/job-6537663-tp1-c64-r2/cell",
+    "other": "../agent-files/final-cohort-reviewed/job-6537666-tp4-c64-r2/cell",
+    "tp": 4,
+    "concurrency": 64,
+    "repeat": 2,
+    "speedup": 1.9305175614918473,
+    "efficiency": 0.4826293903729618
+  },
+  {
+    "base": "../agent-files/final-cohort-reviewed/job-6537672-tp1-c64-r3/cell",
+    "other": "../agent-files/final-cohort-reviewed/job-6537670-tp2-c64-r3/cell",
+    "tp": 2,
+    "concurrency": 64,
+    "repeat": 3,
+    "speedup": 1.3830653482438704,
+    "efficiency": 0.6915326741219352
+  },
+  {
+    "base": "../agent-files/final-cohort-reviewed/job-6537672-tp1-c64-r3/cell",
+    "other": "../agent-files/final-cohort-reviewed/job-6537671-tp4-c64-r3/cell",
+    "tp": 4,
+    "concurrency": 64,
+    "repeat": 3,
+    "speedup": 1.937031745006972,
+    "efficiency": 0.484257936251743
+  }
+]

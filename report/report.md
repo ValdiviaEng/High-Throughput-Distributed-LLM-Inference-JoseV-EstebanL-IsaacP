@@ -1,37 +1,115 @@
 # High-throughput distributed LLM inference
 
-**Draft — incomplete, not for submission.** No inference benchmark has been accepted. All performance figures and conclusions remain pending.
+**Working report — team review and final PDF inspection pending.** All results are from reviewed runs (see `evidence/`). Values are medians of three repeats; ranges are minimum–maximum.
 
 ## 1. Project Overview
 
-This project studies the throughput–latency trade-off of serving a decoder-only language model over multiple GPUs. The candidate input is a seeded synthetic set of fixed-length token-ID prompts; the candidate model is Pythia 1.4B, revision `fedc38a16eea3bd36a96b906d78d11d2ce18ed79`. We plan to vary client concurrency and compare one model replica using one and two tensor-parallel GPUs.
+An online LLM service keeps many streaming requests in flight. A model that fits on one GPU can still be sharded across several. We ask how much output-token throughput one vLLM model replica reaches when it is tensor-parallel (TP) across all four GPUs of an Iris node, how that scales with the GPU count, and what it costs in latency and resources.
 
-Autoregressive generation computes the next token from the prompt and previous tokens while keeping weights fixed (`LLM_B.pdf`, physical pp. 41–43). The GPUs partition parts of the model computation and communicate partial results. The extra memory capacity may allow larger serving workloads, but communication and synchronization can offset speedups.
+The model is EleutherAI Pythia 1.4B, revision `fedc38a16eea3bd36a96b906d78d11d2ce18ed79`, in FP16. Prompts are synthetic: 512 token IDs in, 128 tokens generated. A closed-loop client keeps at most C requests streaming. Tensor parallelism splits each layer across GPU ranks and combines partial results with all-reduce. Extra GPUs can reduce per-step compute and enlarge the KV-cache pool, but add communication and synchronization [1, 2]. We measure the outcome.
+
+Three experiments: (1) a concurrency sweep at TP=1/2; (2) matched strong and weak scaling at TP=1/2/4 on one node; (3) a TP=4 search over scheduler limits for peak throughput.
 
 ## 2. System Design
 
-The [architecture diagram](architecture.svg) shows the tested one-node arrangement: a loopback streaming client sends requests to a single vLLM scheduler; two tensor-parallel workers share the model over two GPUs. Job 6533031 used a single Slurm launcher task with 14 CPUs and two GPUs; its server log identified TP ranks 0 and 1. Exact GPU UUIDs, CPU affinity and interconnect must be taken from each measured run. TP is not independent replicated serving.
+![One model, tensor-parallel across the GPUs of one Iris node](architecture.svg)
+
+Each measurement is one Slurm job: one node, one launcher task, seven CPUs and one GPU per TP rank. The node is `iris-184` with four Tesla V100-SXM2-16GB GPUs; every GPU pair is `NV2`. The final cohorts ran serially on this node, so TP=1/2/4 share hardware. A loopback client sends HTTP requests to one vLLM server, which dispatches to the TP rank processes. NCCL logs, process IDs, PCI buses and GPU UUIDs verified rank placement for every TP>1 run. TP=2 and TP=4 are one sharded replica, not independent replicas. Client, server and samplers share one Slurm task cgroup.
 
 ## 3. Implementation Details
 
-The prototype has an asynchronous streaming client, deterministic token-ID manifests and sampled engine/device telemetry. A candidate Slurm launcher starts one server in a one-node allocation. Final runtime flags and the launcher are not yet validated on a working service.
+**Software.** vLLM 0.10.2 (V0, multiprocessing executor), PyTorch 2.8.0+cu128, Transformers 4.55.4, Python 3.11.5. Server flags: FP16, `max_model_len=2048`, `gpu_memory_utilization=0.85`, prefix caching off; `max_num_seqs=64` and `max_num_batched_tokens=4096` unless stated.
+
+**Workload.** For each repeat a pinned tokenizer produced 2,048 deterministic measured prompts and 16 disjoint warmup prompts. Strong scaling: TP=1/2/4 at C=64, N=2,048, identical prompts. Weak serving scaling: concurrency and request count scale with P (TP=1: C=4, N=256; TP=2: C=8, N=512; TP=4: C=16, N=1,024, prefixes of the same manifest). Cells run serially, in an order randomized within repeat blocks. The peak search sets C equal to `max_num_seqs` so the server batch stays full.
+
+**Metrics.** Throughput is output tokens over the window from the first request sent to the last terminal event; startup and warmup are excluded. Steady-state throughput covers the window in which the closed loop is full. TTFT is client-observed. ITL percentiles are engine-histogram bucket upper bounds. KV occupancy is the mean of UTC-aligned engine-log snapshots, nominally every five seconds, rounded to 0.1%. GPU samples are per UUID; CPU and memory samples are per task cgroup. Strong speedup is `T(1)/T(P)` and efficiency is speedup/P. Weak efficiency is `T(1)/T(P)` with proportional load.
+
+**Review.** The launcher enforces startup and drain timeouts and records teardown and post-shutdown GPU-process evidence. Each cell was accepted only after checks of job and step accounting, checksummed transfer, request identities and token counts, timing, the concurrency bound, ITL counts, KV samples, GPU and cgroup scope, placement, absence of preemption, teardown and frozen-release configuration. An independent script recomputed every headline number from raw records; all 32 final-benchmark runs pass. The two staged releases are byte-identical to the committed source.
 
 ## 4. Performance Evaluation
 
-**[RESULT PENDING: complete the TP=1 and TP=2 streaming smoke, matched repeated campaign and validated analysis.]** Report input/output lengths, concurrency, model and software revisions, GPU model, topology, CPU allocation, number of attempts/completions, and timing boundaries.
+### 4.1 Concurrency sweep, TP=1/2
 
-Required plots: p50/p95 TTFT and ITL by concurrency, KV occupancy and per-GPU memory/utilization, throughput and elapsed time, strong-scaling speedup/efficiency, and weak-scaling time/efficiency. Add CPU memory and compute utilization with the verified collection scope.
+36 cells (C=1–64, N=1,024, `iris-183`). Throughput rises with C, but flattens at TP=1 (+11% from C=32 to C=64) while TTFT p95 doubles. The TP=2 speedup grows with C.
 
-For identical completed work, strong speedup is `T1 / TP`; efficiency is speedup divided by the number of GPUs. For weak serving scaling, scale the request count and concurrency with the number of GPUs and report normalized elapsed time, throughput per GPU and latency.
+| C | TP=1 tokens/s | TP=2 tokens/s | Speedup (efficiency) | TTFT p95 TP=1 / TP=2 (ms) |
+|---:|---:|---:|---:|---:|
+| 1 | 167 | 189 | 1.145 (57.3%) | 30 / 31 |
+| 4 | 567 | 629 | 1.117 (55.9%) | 88 / 72 |
+| 8 | 945 | 1,093 | 1.168 (58.4%) | 167 / 124 |
+| 16 | 1,393 | 1,708 | 1.225 (61.2%) | 327 / 236 |
+| 32 | 1,831 | 2,338 | 1.281 (64.1%) | 651 / 454 |
+| 64 | 2,025 | 2,822 | 1.394 (69.7%) | 1,299 / 905 |
 
-**Observed preflight and smoke only:** Iris job 6501330 reported a Tesla V100-SXM2-32GB, vLLM 0.10.2, Torch 2.8.0+cu128 and an FP16 tensor sum of 8.0. The first serving smoke, job 6501344, failed with Transformers 5.27.0; after pinning Transformers 4.55.4 and resolving its dependencies, one-GPU smoke 6501405 served four tokens. These are not performance evidence.
+![Throughput versus concurrency](figures/sweep/throughput.svg)
+![TTFT p95 versus concurrency](figures/sweep/ttft-p95.svg)
+
+### 4.2 Strong scaling on four GPUs
+
+Matched same-node cohort, C=64, N=2,048, three repeats. Four GPUs give 1.94× the TP=1 throughput, 48.4% efficiency. ITL p95 is at most the 25 ms bucket in all three cases.
+
+| TP | Output tokens/s | Steady tokens/s | Tokens/s per GPU | Elapsed (s) | TTFT p95 (ms) | Speedup | Efficiency (%) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 2,040 (2,039–2,042) | 2,060 | 2,040 | 128.5 | 1,254 (1,252–1,263) | 1 | 100 |
+| 2 | 2,822 (2,808–2,829) | 2,855 | 1,411 | 92.9 | 878 (876–879) | 1.383 (1.375–1.388) | 69.2 |
+| 4 | 3,952 (3,942–3,955) | 3,985 | 988 | 66.3 | 547 (543–555) | 1.937 (1.931–1.940) | 48.4 |
+
+![Strong scaling throughput and TTFT](figures/final/final-throughput.svg)
+![Speedup and weak efficiency](figures/final/final-scaling.svg)
+
+An earlier TP=4 cohort (C=64, N=1,024) ran on `iris-184` while its TP=1/2 controls ran on `iris-183`; it gave 1.96× (1.95–1.99×), consistent with the same-node result.
+
+### 4.3 Weak serving scaling
+
+Concurrency and request count scale with P, so each GPU sees four concurrent requests. Elapsed time stays near constant.
+
+| TP | C / N | Output tokens/s | Elapsed (s) | TTFT p95 (ms) | Efficiency (%) | Throughput ratio |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 4 / 256 | 560 | 58.5 | 88 | 100 | 1 |
+| 2 | 8 / 512 | 1,105 | 59.3 | 123 | 98.2 (97.5–98.7) | 1.964 |
+| 4 | 16 / 1,024 | 2,216 | 59.2 | 150 | 97.5 (97.1–99.2) | 3.899 |
+
+### 4.4 Peak throughput at TP=4
+
+The search varied `max_num_seqs` (= C) and `max_num_batched_tokens` on four GPUs. Rows with one run come from the search stage; the three best settings were then repeated three times each.
+
+| max_num_seqs = C | Batched tokens | Runs | Output tokens/s | Steady tokens/s | TTFT p95 (ms) | ITL p95 bound (ms) | GPU util (%) | KV logged (%) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 64 | 4,096 | 1 | 3,915 | 3,946 | 559 | 25 | 63.6 | 12.1 |
+| 128 | 4,096 | 1 | 4,538 | 4,619 | 1,065 | 25 | 63.1 | 22.4 |
+| 256 | 4,096 | 1 | 4,936 | 5,188 | 2,070 | 50 | 54.8 | 50.0 |
+| 256 | 8,192 | 3 | 5,122 (5,082–5,153) | 5,332 | 1,831 | 50 | 57.7 | 47.9 |
+| 256 | 16,384 | 3 | 5,142 (5,130–5,177) | 5,394 | 1,759 | 50 | 54.6 | 50.2 |
+| 384 | 8,192 | 3 | **5,170 (5,159–5,183)** | 5,544 | 2,796 | 50 | 57.9 | 65.3 |
+
+![TP=4 peak-throughput search](figures/final/peak-search.svg)
+
+The highest measured throughput is 5,170 output tokens/s (steady-state 5,544) at 384 sequences. That is 1.31× the TP=4 C=64 value and costs 5.1× the TTFT p95. Beyond 256 sequences, throughput changes by at most 1%: all three 384-sequence runs exceed all three 256/8,192 runs, while the ranges of 256/16,384 and 384 overlap. The 256/16,384 setting gives 99.5% of the peak at 63% of its TTFT p95. No preemption occurred in any accepted run.
+
+### 4.5 Resource use
+
+Strong cells (C=64). The KV pool is the engine-reported capacity in tokens, sharded across ranks; it grows with TP, so occupancy fractions are not comparable across TP.
+
+| TP | GPU util, mean (%) | GPU memory per device (MiB) | CPU (% of allocated) | Task memory peak (MiB) | KV pool (tokens) | KV logged (%) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 84.4 | 14,254 | 16.8 | 8,236 | 57,344 | 58.0 |
+| 2 | 73.3 | 14,177 | 15.9 | 15,755 | 126,864 | 25.3 |
+| 4 | 62.1 | 14,231 | 15.3 | 30,612 | 261,248 | 12.8 |
+
+![Resource use at C=64](figures/final/final-resources.svg)
+
+GPU memory reflects the pre-allocated pool (`gpu_memory_utilization=0.85`) and is nearly equal at all TP. Strong cells have 13–25 in-window KV snapshots per run.
 
 ## 5. Discussion
 
-**[RESULT PENDING: link any bottleneck claims to accepted measurements.]** Candidate factors to investigate include request queueing, KV capacity, GPU communication, host-side load generation and memory bandwidth. Explain the scope of each metric and avoid inferring live KV occupancy from device-wide memory.
+**Scaling.** Four GPUs reduce elapsed time for fixed work by 1.94× at C=64, but efficiency falls from 69% (TP=2) to 48% (TP=4), and mean GPU utilization falls from 84% to 62%. Weak serving scaling is near-ideal (97.5% at TP=4): when each GPU carries four requests, elapsed time does not grow. At that load a GPU delivers 554 tokens/s versus 2,040 for TP=1 at C=64, so weak efficiency does not mean the GPUs are efficiently used. A TP=1 server at C=64 is already well batched, which limits what extra GPUs can add at that load.
+
+**Peak throughput.** Raising the batch limit from 64 to 256–384 gave the largest gain (+31%) and the latency cost grew faster than throughput: TTFT p95 rose from 547 ms to 1.8–2.8 s. Above 256 sequences throughput is flat to within 1% while mean GPU utilization stays at 55–58% and logged KV use is 48–65% of the pool, so neither KV capacity nor GPU saturation explains the plateau. The data do not identify the limit (communication, kernel launch, host scheduling or the client); we make no claim. The peak is a TP=4 result with larger scheduler limits than the matched cohort. It is not a speedup over TP=1 or TP=2, which were not searched at larger limits (the TP=1 pool holds about 89 sequences of 640 tokens).
+
+**Limitations.** One node type, one 1.4B model, fixed-length synthetic prompts, a closed-loop client on the same node and one- to two-minute cells with three repeats. The HTTP KV gauge stayed at zero while engine logs showed nonzero values; the cause is unresolved, so KV values are sparse engine-log snapshots (five-second cadence, 0.1% rounding). ITL values are bucket bounds, and streamed events can group tokens. One attempt failed on a launcher port clash before starting the server and was repeated; its cause was not established. Four independent TP=1 replicas, which might exceed one TP=4 server for a model this small, were not evaluated; the replica code is experimental and failed a cleanup check once.
 
 ## References
 
 1. Kwon et al., “Efficient Memory Management for Large Language Model Serving with PagedAttention,” https://arxiv.org/abs/2309.06180.
 2. EleutherAI, Pythia model card, https://huggingface.co/EleutherAI/pythia-1.4b.
-3. Course material `LLM_B.pdf`, physical pp. 34–39 and 41–43; `7__Scaling_Deep_Learning.pdf`, physical pp. 3–5 and 7–10.
+3. vLLM 0.10.2 metrics implementation, https://github.com/vllm-project/vllm/blob/v0.10.2/vllm/engine/metrics.py.

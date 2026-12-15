@@ -1,136 +1,117 @@
 # High-throughput distributed LLM inference
 
-This project benchmarks a single vLLM model replica served across tensor-parallel (TP) GPU ranks. A closed-loop streaming client varies request concurrency and records throughput, time to first token (TTFT), inter-token latency (ITL), KV-cache occupancy, and CPU/GPU resource use.
+One vLLM model replica is served across 1, 2 or 4 tensor-parallel (TP) GPUs of a single Iris node. A closed-loop streaming client drives it and records throughput, time to first token (TTFT), inter-token latency (ITL), KV-cache occupancy and CPU/GPU resource use. The objective is the highest verified output-token throughput from one model using all four GPUs, plus strong and weak scaling.
 
-> **Handoff status, 2026-12-14:** the implementation and a 27-cell Iris campaign have run, but the project is **not ready for submission**. All jobs and recorded Slurm steps completed `0:0`; that does not validate their measurements. TP=2 rank-to-GPU placement and per-run review remain unresolved. The report and slides are incomplete drafts, and no final scaling conclusions have been approved. See [requirements.md](requirements.md) and [Next steps](#next-steps).
+> **Status, 2026-12-15:** benchmark executed and reviewed. The [report](report/report.md) and [slides](presentation/slides.md) are working drafts awaiting team review and final PDF inspection. Submission details (registration, exact cutoff and channel, presentation slot and time zone) are unconfirmed. See [requirements.md](requirements.md).
 
-## What was done and why
+## Results
 
-1. **Selected a controlled baseline.** One Iris GPU node runs one vLLM 0.10.2 V0 server with `EleutherAI/pythia-1.4b`, revision `fedc38a16eea3bd36a96b906d78d11d2ce18ed79`, in FP16. TP=1 and TP=2 share the same model and synthetic workloads so elapsed time and resource costs can be compared.
-2. **Built the benchmark.** The client issues asynchronous, closed-loop streaming requests; each completed request releases a slot. Seeded manifests hold fixed token IDs and hashes, with a disjoint warmup workload. A single Slurm task starts the server, waits for readiness, runs the client, captures evidence and requests shutdown.
-3. **Added measurements.** The client records request timing and token events. The engine provides ITL histogram deltas and cache capacity; GPU and Slurm-cgroup samplers record device and CPU/memory usage. Raw artifacts are retained for independent review.
-4. **Verified the environment and smokes.** Iris tests established V100 FP16 serving with PyTorch 2.8.0+cu128 and Transformers 4.55.4. The first server attempt failed with Transformers 5.27.0; the isolated environment was corrected and `pip check` passed. TP=1 and TP=2 streaming smokes succeeded. The local suite last passed 19 tests; it does not replace GPU validation.
-5. **Investigated KV telemetry.** In pilots, the HTTP KV and running-request gauges remained zero while the engine log reported nonzero values. The root cause is unknown. A UTC-aligned engine-log workaround was tested in pilots and used for the campaign; its coarse samples and limitations must be reported.
-6. **Ran the frozen campaign.** Three repeat-specific measured manifests of 512 prompts and three disjoint 16-request warmup manifests were generated. Twenty-seven jobs were serialized with `afterok` dependencies. All jobs and their recorded steps completed `0:0` on `iris-183`. A completed job is not an accepted measurement.
+Pythia 1.4B, FP16, 512 input and 128 output tokens, one pinned node (`iris-184`, 4 × V100-SXM2-16GB, every GPU pair `NV2`), runs serialized, three repeats. Medians; minimum–maximum in [evidence/final-benchmark/results-tables.md](evidence/final-benchmark/results-tables.md).
 
-### Campaign design
+| Study | Metric | TP=1 | TP=2 | TP=4 |
+|---|---|---:|---:|---:|
+| Strong, C=64, N=2,048 | Output tokens/s | 2,040 | 2,822 | 3,952 |
+| | Speedup / efficiency | 1 | 1.38× / 69.2% | 1.94× / 48.4% |
+| | TTFT p95 (ms) | 1,254 | 878 | 547 |
+| Weak, C=4P, N=256P | Elapsed-time efficiency | 100% | 98.2% | 97.5% |
+| | Output tokens/s | 560 | 1,105 | 2,216 |
 
-| Comparison | TP | Concurrency | Measured requests | Repeats |
-|---|---:|---:|---:|---:|
-| Strong scaling | 1 and 2 | 1, 4, 8, 16 | 256 per cell | 3 |
-| Weak serving scaling | 1 | 4 | 256 | 3; reuses strong baseline |
-| Weak serving scaling | 2 | 8 | 512 | 3 |
+**Peak throughput, TP=4:** 5,170 output tokens/s (5,159–5,183 over three repeats) with `max_num_seqs=384`, `max_num_batched_tokens=8192`, C=384, N=2,048; steady-state 5,544 tokens/s; TTFT p95 2,796 ms. `max_num_seqs=256` with 16,384 batched tokens reached 5,142 tokens/s at TTFT p95 1,759 ms. This peak uses larger scheduler limits than the matched cohort and is not a speedup over TP=1; TP=1 and TP=2 were not searched at larger limits (the TP=1 KV pool holds about 89 sequences of 640 tokens).
 
-Every request has 512 input and 128 output tokens. Strong pairs use the same first 256 prompts in a repeat; weak pairs use that prefix and the full 512-prompt manifest. The request counts were increased after a high-concurrency pilot produced only two KV-log snapshots. Runs were randomized within repeat blocks and serialized to reduce interference; TP=4 was not run.
+## What was built
+
+- **Workload.** Seeded manifests of fixed token IDs with a disjoint 16-request warmup per repeat. Strong scaling reuses identical prompts across TP; weak scaling uses prefixes of the same manifest.
+- **Client.** Asynchronous, closed-loop, streaming; at most C requests in flight; per-request token events and terminal state.
+- **Server launch.** One Slurm task per cell starts `vllm serve` (V0, multiprocessing executor), waits for readiness within the configured timeout, runs the client, then shuts down within the configured drain timeout and records `teardown.txt` plus post-cleanup process and GPU-process snapshots. A surviving GPU worker fails the job.
+- **Telemetry.** Engine ITL histogram deltas, engine-log KV snapshots (UTC-aligned), GPU samples by UUID, task-cgroup CPU/memory samples, NCCL rank/PID/PCI/UUID placement for TP>1.
+- **Analysis.** Audit of each cell, matched strong/weak pairs (`analyse --same-node` refuses cross-node or mismatched-warmup pairs), steady-state throughput (window with the closed loop full), per-GPU throughput, SVG figures.
+- **Review.** Per-cell acceptance gates plus an independent recomputation from raw records ([evidence/README.md](evidence/README.md)).
 
 ## Repository map
 
 | Path | Purpose |
 |---|---|
-| `configs/experiment.toml` | Model, workload, concurrency and telemetry settings. |
-| `llm_bench/` | Manifest generator, streaming client, campaign runner, samplers and analysis. |
-| `slurm/` | Iris preflight, batch launcher and one-cell server lifecycle. |
-| `tests/` | Unit and local mock-server integration tests. |
-| `requirements-serving.lock` | Observed Iris package freeze, **not** a portable installation guarantee. |
-| `campaign-results/` | Campaign evidence and accounting; raw measurements require review. |
-| `report/`, `presentation/` | Incomplete report, architecture and presentation drafts; not submission-ready. |
-| [requirements.md](requirements.md) | Requirement checklist, status and remaining evidence. |
-
-Agent-specific working notes and submission helpers are deliberately kept outside this repository. Do not rely on those notes for a fresh clone.
+| `configs/experiment.toml` | Original TP=1/2 baseline settings. |
+| `configs/final-benchmark.toml` | Matched TP=1/2/4 cohort: strong C=64, weak C=4P, three repeats. |
+| `configs/peak-*.toml` | TP=4 peak search; each differs only in `max_num_seqs` (= C) and `max_num_batched_tokens`. |
+| `llm_bench/` | Manifests, client, campaign runner, telemetry, analysis, placement verifier. Includes an experimental two-replica runner (not validated; see Limitations). |
+| `slurm/` | Iris launchers. `serve-cell.sh` is the single-server lifecycle used for all reported runs. |
+| `tests/` | Unit and mock-server integration tests (43), no GPU needed. |
+| `tools/verify_evidence.py` | Independent recomputation of headline numbers from raw run data. |
+| `evidence/` | Reviewed, hash-listed run data and analyses; [layout and verification](evidence/README.md). |
+| `report/`, `presentation/` | Report, slides and architecture diagram (working drafts). |
+| `campaign-results/` | The original unreviewed 27-cell archive; its TP=2 cells are excluded (no rank-to-UUID record). |
+| `requirements-serving.lock` | Observed Iris package freeze: evidence, not a portable install guarantee. |
+| [requirements.md](requirements.md) | Requirement checklist and status. |
 
 ## Local setup and tests
 
-Use Python 3.11 or newer. From the repository root:
+Python 3.11 or newer, from the repository root:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 python -m pip install -e '.[workload,analysis]'
-python -m unittest discover -s tests -v
-python -m llm_bench plan --config configs/experiment.toml
+python -m unittest discover -s tests -q
+python -m llm_bench plan --config configs/final-benchmark.toml   # 18 cells; experiment.toml plans 27
 ```
 
-`plan` prints the 27 planned cells; it does not submit jobs. Use `python -m llm_bench --help` and `python -m llm_bench COMMAND --help` for the available arguments. These local tests do not require a GPU and do not prove a cluster deployment.
+These tests need no GPU and do not validate a cluster deployment. The serving environment must be created and checked on the target node: vLLM 0.10.2, PyTorch 2.8.0+cu128, Transformers 4.55.4, Python 3.11.5 (`lang/Python/3.11.5-GCCcore-13.2.0`). Transformers 5.27.0 failed with this vLLM on Iris.
 
-The serving environment must be separately created and tested on the target compute node. The observed `requirements-serving.lock` is a `pip freeze`, including machine-dependent packages: use it as evidence, not as a promise that `pip install -r` works on a different system. Verify drivers, CUDA, packages, `pip check`, model access and real TP=1/2 streaming smokes before measuring. Package discovery in `pyproject.toml` was corrected after the frozen campaign so this installation works; the campaign used the earlier staged file.
+## Run the final benchmark on Iris
 
-## Reproduce a cell on Iris
-
-The scripts are Iris-specific and load `lang/Python/3.11.5-GCCcore-13.2.0`. Confirm the current account, partition, reservation, policy, GPU model and software compatibility before submitting; the previous reservation must not be assumed active. Run serving and tokenizer generation on an allocated compute node, not on the login node. `MODEL_DIR` must resolve to the pinned 40-character snapshot in a `snapshots/` directory, available locally on the node.
-
-Prepare a fresh output directory and set paths in a compute allocation:
+Use an allocated compute node for tokenization and serving, a verified virtual environment and `MODEL_DIR` pointing at the pinned snapshot `EleutherAI/pythia-1.4b` revision `fedc38a16eea3bd36a96b906d78d11d2ce18ed79`. Check the current account, partition and reservation first. Stage the repository as an immutable release and do not change it during a campaign.
 
 ```bash
-export BENCH_VENV=/path/to/verified/venv
-export MODEL_DIR=/path/to/models--EleutherAI--pythia-1.4b/snapshots/fedc38a16eea3bd36a96b906d78d11d2ce18ed79
-export RUN_PARENT=/path/to/new/campaign
-mkdir -p "$RUN_PARENT"
-export MANIFEST="$RUN_PARENT/manifest-1.json"
-export WARMUP_MANIFEST="$RUN_PARENT/warmup-1.json"
-source "$BENCH_VENV/bin/activate"
+export BENCH_VENV=/path/to/venv MODEL_DIR=/path/to/snapshots/fedc38a16eea3bd36a96b906d78d11d2ce18ed79
+export RUN_PARENT=/path/to/new/campaign && mkdir "$RUN_PARENT"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
-python -m llm_bench manifest --config configs/experiment.toml \
-  --output "$MANIFEST" --count 512 --seed 43
-python -m llm_bench manifest --config configs/experiment.toml \
-  --output "$WARMUP_MANIFEST" --count 16 --seed 10043
+for r in 1 2 3; do
+  python -m llm_bench manifest --config configs/final-benchmark.toml \
+    --output "$RUN_PARENT/manifest-$r.json" --count 2048 --seed $((42 + r))
+  python -m llm_bench manifest --config configs/final-benchmark.toml \
+    --output "$RUN_PARENT/warmup-$r.json" --count 16 --seed $((10042 + r))
+done
 ```
 
-Manifests are created without overwriting existing files. The runner checks that warmup and measured prompt hashes are disjoint and uses **all rows of the supplied warmup manifest**. Although the configuration currently contains `warmup_requests = 4`, the completed campaign used a 16-row warmup manifest; that setting does not select four rows in the current runner. Preserve the manifest hashes and use the same manifest and repeat for matched comparisons.
-
-From the submission shell, export the same absolute paths and select a pilot cell. Adjust resources and remove the reservation option if the site requires another authorized allocation:
+One cell (TP=4, C=64, repeat 1) from the submission shell, 7 CPUs per GPU:
 
 ```bash
-export TP=2 CONCURRENCY=4 REQUESTS=256 REPEAT=1 SCOPE=pilot
-sbatch --reservation=YOUR_RESERVATION --partition=gpu --account=YOUR_ACCOUNT \
-  --qos=normal --nodes=1 --ntasks=1 --cpus-per-task=14 --gpus-per-node=2 \
-  --time=00:20:00 --chdir=/path/to/immutable/release \
-  --output="$RUN_PARENT/slurm-%j.log" slurm/iris.sbatch
+export BENCH_CONFIG=configs/final-benchmark.toml TP=4 CONCURRENCY=64 REQUESTS=2048 REPEAT=1 SCOPE=final
+export MANIFEST="$RUN_PARENT/manifest-1.json" WARMUP_MANIFEST="$RUN_PARENT/warmup-1.json"
+export NCCL_DEBUG=INFO NCCL_DEBUG_SUBSYS=INIT        # required for rank-placement evidence
+sbatch --reservation=YOUR_RESERVATION --partition=gpu --account=YOUR_ACCOUNT --qos=normal \
+  --nodes=1 --ntasks=1 --cpus-per-task=28 --gpus-per-node=4 --time=00:12:00 \
+  --chdir=/path/to/immutable/release --output="$RUN_PARENT/slurm-%j.log" slurm/iris.sbatch
 ```
 
-The release is a staged copy of this project; inspect the scripts and keep the code immutable during a campaign. TP=1 used seven CPUs and one GPU; TP=2 used 14 CPUs and two GPUs. The launcher writes `job-<id>-tp<TP>-c<C>-r<R>/` and refuses to reuse that job directory. `SCOPE=pilot` is excluded from final analysis. `SCOPE=final` is appropriate only for a predeclared, verified campaign. The lower-level `run` command expects an already-running loopback server and a new output directory.
+`python -m llm_bench plan --config configs/final-benchmark.toml` lists every cell (weak cells: TP=1 C=4 N=256, TP=2 C=8 N=512, TP=4 C=16 N=1024). For a peak-search cell set `BENCH_CONFIG=configs/peak-s384-b8192.toml`, `CONCURRENCY=384`, `REQUESTS=2048`. The campaign ran each cell as a separate job, serialized with `afterok` dependencies on one pinned node, in an order randomized within repeat blocks (seed 20261215). `SCOPE=final` is for predeclared campaigns; smoke and pilot runs are excluded from analysis.
 
-## Inspect and validate the campaign
-
-The archived evidence in `campaign-results/` includes the six manifests, job directories and scheduler logs. See its `README.md` for extraction and checksums. The original run directory was `$HOME/ml-hpc-llm-final.p0mu8mll` **on Iris**; it is not automatically accessible to another account. The frozen serving release was `$HOME/ml-hpc-llm-release.mJL7K0L8`. The local analysis code was modified after staging to add plots, so record the actual analysis revision separately.
-
-For each cell:
-
-1. Check job **and step** accounting and the source, model and manifest hashes. Verify the copied evidence against the recorded checksums.
-2. Check request identities, prompt/output token counts and timing boundaries, ITL histogram count, KV capacity, and at least two unambiguous in-window engine-log KV snapshots.
-3. Compare allocated GPU UUIDs to sampled UUIDs, verify cgroup scope, CPU affinity, rank placement and hardware/topology. Logs list TP ranks and devices, but **do not yet establish their exact rank-to-UUID mapping**. Resolve this from recorded evidence or explicitly document the limitation and a defensible acceptance criterion; do not invent placement.
-4. Review startup, teardown, resource sampling and any failure. Preserve exclusions and their reasons. NCCL/Ray shutdown warnings occurred in prior runs; persistent leakage has not been demonstrated.
-5. Only after an explicit review, place an `accepted.json` in an extracted run's `cell/` directory. It must contain matching `manifest_hash` and `config_hash`, a reviewer and hardware fingerprint, and `true` for the verified checks `rank_placement_verified`, `kv_capacity_verified`, `itl_semantics_verified`, `gpu_scope_verified`, and `cpu_scope_verified`. Include evidence and limitations. Do not assert a check that has not been established.
-
-The analysis command requires a **new** output directory and selects reviewed records:
+Analyze reviewed runs (new output directory; `--same-node` for a matched cohort):
 
 ```bash
-python -m llm_bench analyse --results /path/to/extracted/campaign \
-  --output /path/to/new/analysis-output
+python -m llm_bench verify-placement /path/to/run          # TP>1 rank/PID/PCI/UUID evidence
+python -m llm_bench analyse --same-node --results /path/to/reviewed --output /path/to/new-analysis
 ```
 
-Inspect `audit.json` before using `accepted.csv`, `strong-pairs.json`, `weak-pairs.json` or SVG figures. The raw archive does not itself establish acceptance. Recalculate a matched pair by hand, check hardware and workload matching, and report missing or excluded runs.
+Inspect `audit.json` before using `accepted.csv`, `strong-pairs.json`, `weak-pairs.json` or the figures. Runs enter the analysis only through the acceptance review in [evidence/README.md](evidence/README.md).
 
-### Metric interpretation
+## Metric interpretation
 
-- TTFT is a client-observed duration from send to the first streamed token event. TCP/stream chunks can contain multiple tokens; event gaps are not necessarily individual token intervals.
-- ITL p50/p95 are conservative **engine histogram bucket upper bounds**, not exact percentiles. Histogram interval counts must match completed output-token intervals.
-- KV is the mean or sampled peak of fully in-window, UTC engine-log snapshots at a nominal five-second cadence and 0.1% rounding. It is not a time-weighted average or total VRAM. Report the sample count and pool capacity alongside it; the zero HTTP gauge is diagnostic only.
-- CPU utilization and memory are cgroup-scoped samples; GPU utilization and memory are device-scoped samples. Report scope, sample coverage, allocated CPUs and GPU UUIDs.
-- Strong speedup is `T(TP=1) / T(TP=P)` for matched work; efficiency is speedup divided by `P`. Weak serving scaling also increases concurrency and request count; report elapsed time, throughput per GPU and latency without claiming it is the same workload as strong scaling.
+- **Throughput** is output tokens divided by the client's window from the first request sent to the last terminal event; startup and warmup are excluded. **Steady-state throughput** covers the window from when the first C streams have all produced a token until the last request is sent, so ramp-up and drain are excluded; chunk timing makes it approximate to one stream chunk.
+- **TTFT** is client-observed, send to first streamed token event. Stream chunks can hold several tokens.
+- **ITL p50/p95** are engine-histogram bucket **upper bounds**, not exact percentiles; the histogram count must equal `N × (output_tokens − 1)`.
+- **KV** is the mean of fully in-window, UTC-aligned engine-log snapshots, nominally every five seconds, rounded to 0.1%; not time-weighted and not total VRAM. Pool capacities differ with TP. The HTTP KV gauge read zero while engine logs were nonzero; this was not explained.
+- **CPU and memory** are task-cgroup samples; **GPU utilization and memory** are per-UUID samples.
+- **Strong speedup** is `T(TP=1) / T(TP=P)` for identical work; efficiency is speedup / P. **Weak serving efficiency** is `T1 / TP` with concurrency and request count both scaled by P; it is a different comparison from strong scaling.
 
-## Next steps
+## Limitations
 
-1. Review all 27 runs and their transfer integrity, step accounting, workload identities, metrics, cgroups, devices, topology and teardown. Resolve the TP=2 placement-review issue or document an evidence-supported limitation. Keep every failure or exclusion.
-2. Produce matched strong/weak results for each repeat, verify numbers against raw data, and generate throughput, elapsed, TTFT, ITL, KV, CPU/GPU utilization and memory plots. Report variability and do not mix the 512-request weak cells with 256-request strong cells.
-3. Complete the report and presentation with the five required sections, measured architecture and supported conclusions. Render and visually inspect final PDFs. Current drafts and any preliminary single-repeat comparison are not final results.
-4. Update this README and [requirements.md](requirements.md), confirm the report submission channel and exact cutoff, registration status, presentation slot and time zone with the team/instructor, and rehearse. The brief says report before December 16 and presentation December 16, 13:00–17:15; exact details remain unconfirmed.
-
-## Replace this handoff README when the project is complete
-
-1. Complete every applicable requirement in [requirements.md](requirements.md), attach evidence or a justified exception, and review it with the team.
-2. Replace the opening handoff warning and **What was done**, **Inspect**, and **Next steps** status text with a concise final overview, actual validated setup, reproducible commands, final result links and current known limitations. Remove obsolete pending wording only after the work is actually done.
-3. Keep the installation, workload, execution and analysis instructions accurate for a fresh clone; distinguish the frozen campaign release from later code. Link the final report, slides, architecture, raw evidence and analysis. Preserve relevant measurement caveats and failed-run exclusions.
-4. Update the requirements checklist with verified evidence and replace draft deliverables with reviewed final artifacts. Test links and commands on a clean checkout before publishing the replacement.
+- One node type (V100-SXM2-16GB), one 1.4B model, fixed-length synthetic prompts, a closed-loop client on the same node; cells last about one to two minutes with three repeats.
+- The matched cohort used one scheduler setting (`max_num_seqs=64`, 4,096 batched tokens). The peak search was run for TP=4 only.
+- Causes of sub-linear scaling and of the plateau near 5,100–5,200 tokens/s were not isolated; no profiling of communication, kernels or host scheduling was done.
+- KV values are sparse log snapshots; ITL values are bucket bounds.
+- The launcher derives its port from the Slurm job ID with no fallback. One attempt failed on a port clash before starting the server and was repeated (see evidence).
+- The two-replica implementation (`slurm/serve-replicas.sh`, `llm_bench/replica_*.py`) passed a routing smoke but failed its cleanup gate once; it is experimental and no replica comparison is reported. Batching beyond the peak search and prefix caching were not evaluated.
 
 ## References
 
