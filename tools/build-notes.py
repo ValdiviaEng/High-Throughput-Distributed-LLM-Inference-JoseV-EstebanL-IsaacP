@@ -19,6 +19,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 PRES = Path(__file__).resolve().parent.parent / "presentation"
@@ -78,6 +79,8 @@ def write_pptx(notes):
     props.author = props.last_modified_by = AUTHORS
     props.subject = "One vLLM replica, tensor-parallel across the four GPUs of an Iris node"
     props.keywords = props.comments = ""
+    props.created = props.modified = datetime.now(timezone.utc).replace(microsecond=0, tzinfo=None)
+    props.revision = 1
     blank = pres.slide_layouts[6]
     with tempfile.TemporaryDirectory() as tmp:
         run("pdftoppm", "-r", "300", "-png", str(PDF), f"{tmp}/page")
