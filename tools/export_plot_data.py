@@ -8,6 +8,7 @@ the minimum and maximum as error-bar bounds. Standard library only.
     python3 tools/export_plot_data.py            # writes report/data/*.csv
 """
 
+import argparse
 import csv
 import json
 import statistics
@@ -48,7 +49,7 @@ def gpu_mean(row, key):
 def write(name, header, rows):
     OUT.mkdir(parents=True, exist_ok=True)
     with (OUT / name).open("w", newline="", encoding="utf-8") as handle:
-        out = csv.writer(handle)
+        out = csv.writer(handle, lineterminator="\n")
         out.writerow(header)
         for row in rows:
             out.writerow([f"{x:.6g}" if isinstance(x, float) else x for x in row])
@@ -63,6 +64,7 @@ def med_cols(rows, *getters):
 
 
 def main():
+    argparse.ArgumentParser(description=__doc__).parse_args()
     # 1. Concurrency sweep, TP=1/2, N=1,024 (iris-183).
     sweep = accepted(EV / "phase1-concurrency-tp1-tp2/analysis")
     itl = client_itl("client-itl-phase1-sweep.json")

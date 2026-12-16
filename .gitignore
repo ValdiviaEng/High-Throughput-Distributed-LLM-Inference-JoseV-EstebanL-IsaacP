@@ -20,3 +20,6 @@ models/
 *.toc
 *.vrb
 *.synctex.gz
+
+# Job logs inside evidence/ are evidence: keep them
+!evidence/**/*.log

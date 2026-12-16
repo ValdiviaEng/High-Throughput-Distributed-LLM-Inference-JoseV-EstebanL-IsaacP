@@ -15,7 +15,9 @@ class ReplicaLauncherTests(unittest.TestCase):
             root = Path(temp)
             fake = root / "bin"
             fake.mkdir()
-            (fake / "python").symlink_to(sys.executable)
+            wrapper = fake / "python"
+            wrapper.write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n')
+            wrapper.chmod(0o755)
             venv = root / "venv/bin"
             venv.mkdir(parents=True)
             (venv / "activate").write_text("# mock environment\n")
