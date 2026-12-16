@@ -76,11 +76,7 @@ async def run_cell(cfg, args):
     stop = asyncio.Event()
     tasks = []
     try:
-        # A saturated streaming pool would delay scrapes until requests finish.
-        async with (
-            aiohttp.ClientSession(timeout=timeout, connector=connector) as session,
-            aiohttp.ClientSession(timeout=timeout, connector=aiohttp.TCPConnector(limit=1)) as metrics,
-        ):
+        async with aiohttp.ClientSession(timeout=timeout, connector=connector) as session:
             async with session.get(base + "/v1/models") as response:
                 response.raise_for_status()
                 models = await response.json()
@@ -91,14 +87,14 @@ async def run_cell(cfg, args):
                                                                     len(warmup["rows"])))
             if any(row["status"] != "ok" for row in warm):
                 raise ValueError("warmup failed: " + repr([r.get("error") for r in warm if r["status"] != "ok"]))
-            before = await scrape(metrics, base)
+            before = await scrape(session, base)
             (output / "metrics-before.prom").write_text(before, encoding="utf-8")
             try:
                 result["kv_capacity"] = cache_capacity(before)
             except ValueError as exc:
                 result["kv_capacity_error"] = str(exc)
             tasks = [
-                asyncio.create_task(sample_loop(metrics, base, output / "telemetry.jsonl", stop,
+                asyncio.create_task(sample_loop(session, base, output / "telemetry.jsonl", stop,
                                                 cfg["telemetry"]["interval_seconds"])),
                 asyncio.create_task(gpu_loop(output / "gpu.jsonl", stop,
                                              cfg["telemetry"]["gpu_interval_seconds"])),
@@ -117,7 +113,7 @@ async def run_cell(cfg, args):
             with (output / "requests.jsonl").open("w", encoding="utf-8") as out:
                 for row in rows:
                     out.write(json.dumps(row) + "\n")
-            after = await scrape(metrics, base)
+            after = await scrape(session, base)
             (output / "metrics-after.prom").write_text(after, encoding="utf-8")
             summary = summarize(rows, start, end)
             summary.update(steady_state(rows, args.concurrency))

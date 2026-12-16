@@ -54,10 +54,7 @@ async def run_replica_cell(cfg, args):
     try:
         timeout = aiohttp.ClientTimeout(total=w["request_timeout_seconds"], connect=10)
         connector = aiohttp.TCPConnector(limit=max(args.concurrency, 2))
-        async with (
-            aiohttp.ClientSession(timeout=timeout, connector=connector) as session,
-            aiohttp.ClientSession(timeout=timeout, connector=aiohttp.TCPConnector(limit=len(bases))) as metrics_session,
-        ):
+        async with aiohttp.ClientSession(timeout=timeout, connector=connector) as session:
             for index, base in enumerate(bases):
                 async with session.get(base + "/v1/models") as response:
                     response.raise_for_status()
@@ -68,7 +65,7 @@ async def run_replica_cell(cfg, args):
                                                  w["output_tokens"], min(args.concurrency, len(warmup["rows"])))
                 if any(row["status"] != "ok" for row in warm):
                     raise ValueError(f"warmup failed on replica {index}")
-            before = [await scrape(metrics_session, base) for base in bases]
+            before = [await scrape(session, base) for base in bases]
             result["replica_kv_capacity"] = []
             for index, metrics in enumerate(before):
                 (output / f"replica-{index}-metrics-before.prom").write_text(metrics, encoding="utf-8")
@@ -77,7 +74,7 @@ async def run_replica_cell(cfg, args):
                 except ValueError as exc:
                     result["replica_kv_capacity"].append({"error": str(exc)})
                 tasks.append(asyncio.create_task(sample_loop(
-                    metrics_session, bases[index], output / f"replica-{index}-telemetry.jsonl",
+                    session, bases[index], output / f"replica-{index}-telemetry.jsonl",
                     stop, cfg["telemetry"]["interval_seconds"])))
             tasks.extend([
                 asyncio.create_task(gpu_loop(output / "gpu.jsonl", stop, cfg["telemetry"]["gpu_interval_seconds"])),
@@ -94,7 +91,7 @@ async def run_replica_cell(cfg, args):
             with (output / "requests.jsonl").open("x", encoding="utf-8") as handle:
                 for row in rows:
                     handle.write(json.dumps(row) + "\n")
-            after = [await scrape(metrics_session, base) for base in bases]
+            after = [await scrape(session, base) for base in bases]
             for index, metrics in enumerate(after):
                 (output / f"replica-{index}-metrics-after.prom").write_text(metrics, encoding="utf-8")
             summary = summarize(rows, start, end)

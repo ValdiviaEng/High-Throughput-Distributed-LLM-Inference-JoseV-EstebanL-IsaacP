@@ -301,26 +301,33 @@ async def worker():           # C workers: at most C requests in flight
 % ============================================================================
 \section{5. Discussion}
 
-\begin{frame}{Where latency grows at the throughput plateau}
-  \begin{columns}[c]
-    \begin{column}{0.58\textwidth}
-      \centering
-      \def\phaseswidth{0.95\linewidth}
-      \input{../report/figures/plot-phases.tex}
-      {\scriptsize TP\,=\,4 on Iris. Each segment is the median of three per-run means.\par}
+\begin{frame}{Bottlenecks}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      \begin{tikzpicture}\node[box, draw=iris, line width=0.8pt, font=\small, inner sep=6pt] {\parbox[t][40mm][t]{0.86\linewidth}{\raggedright%
+        \textbf{\color{iris}Communication}\\[2mm]
+        48 layer all-reduces in each step, at TP\,=\,2 and 4 alike.\\[1mm]
+        Four GPUs cut the median ITL by only 1.85$\times$.\\[1mm]
+        We did not profile the steps.}};\end{tikzpicture}
     \end{column}
-    \begin{column}{0.37\textwidth}
-      \begin{itemize}\small
-        \item At 8,192 batched tokens, $C=256 \to 384$ gives \textbf{+0.9\% throughput}.
-        \item Queue time grows from 0.74 to 1.15\,s; decode grows from 5.24 to 7.38\,s.
-        \item Prefill stays near 0.13\,s. The engine reports no KV preemptions.
-      \end{itemize}
+    \begin{column}{0.31\textwidth}
+      \begin{tikzpicture}\node[box, draw=aion, line width=0.8pt, font=\small, inner sep=6pt] {\parbox[t][40mm][t]{0.86\linewidth}{\raggedright%
+        \textbf{\color{aion!80!black}Memory}\\[2mm]
+        At $C=64$, TP\,=\,1 uses only 58\% of its KV pool.\\[1mm]
+        TP\,=\,1 holds approximately 89 sequences: too few for the peak batches.\\[1mm]
+        Memory helps only at large batches.}};\end{tikzpicture}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{tikzpicture}\node[box, draw=accent, line width=0.8pt, font=\small, inner sep=6pt] {\parbox[t][40mm][t]{0.86\linewidth}{\raggedright%
+        \textbf{\color{accent}Host and I/O}\\[2mm]
+        Client, server and engine share one cgroup.\\[1mm]
+        At 256 sequences and more, the p99 token gap is 0.4--0.5\,s.\\[1mm]
+        Our data do not show the cause of the plateau.}};\end{tikzpicture}
     \end{column}
   \end{columns}
-  \takeaway{The plateau adds queue and decode time. These request timings do not separate GPU kernels, communication and host scheduling.}
 \end{frame}
 
-\begin{frame}{Replicas or one TP server? An estimate}
+\begin{frame}{Replicas or one TP server?}
   \centering\small
   \begin{tabular}{@{}lrrrr@{}}
     \toprule
@@ -335,38 +342,37 @@ async def worker():           # C workers: at most C requests in flight
   \takeaway{Estimate: under heavy load, replicas give more throughput and lower latency. At light load, TP only shortens the gap between tokens.}
 \end{frame}
 
-\begin{frame}{The shared HTTP pool hid KV activity}
-  \begin{columns}[c]
-    \begin{column}{0.58\textwidth}
-      \centering
-      \def\scrapewidth{0.95\linewidth}
-      \input{../report/figures/plot-kv-scrapes.tex}
-      {\scriptsize One matched-load run on the RTX 5070 Ti; timestamps use the client monotonic clock.\par}
-    \end{column}
-    \begin{column}{0.37\textwidth}
+\begin{frame}{Lessons learned}
+  \begin{itemize}\setlength{\itemsep}{4mm}
+    \item \textbf{Weak efficiency can hide idle GPUs.}\\ 97.5\% weak efficiency, but 554 tokens/s per GPU against 2,040 for one GPU.
+    \item \textbf{Scheduler limits are a second lever.}\\ Same 4 GPUs: batch limit 64 $\to$ 384 gives +31\%. TP\,=\,2 $\to$ 4 gives +40\%.
+    \item \textbf{Cross-check metric sources.}\\ The HTTP KV gauge read zero in all matched runs. We used the engine log to measure KV use.
+    \item \textbf{Compare on one node.}\\ Matched cells in random order remove node-to-node variance.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Limitations and extensions}
+  \begin{columns}[T]
+    \begin{column}{0.4\textwidth}
+      \textbf{Limitations}
       \begin{itemize}\small
-        \item Both samplers read the same vLLM gauge during the same 64-client run.
-        \item The shared pool returned \textbf{0/16} nonzero values (2.54\,s median scrape).
-        \item A separate connection returned \textbf{90/97} (3.5\,ms median scrape).
+        \item One node type, one 1.4B model.
+        \item Fixed-length synthetic prompts.
+        \item The client runs on the same node as the server.
+        \item TP\,=\,1 and 2 were not searched at larger limits.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \textbf{Extensions}
+      \begin{itemize}\small
+        \item Measure four TP\,=\,1 replicas behind a router.
+        \item One all-reduce per layer (parallel residual): 24, not 48.
+        \item A model too large for one GPU: Pythia 6.9B or 12B.
+        \item Nsight traces: compute, all-reduce and host time.
+        \item Open-loop arrivals and real prompt lengths.
       \end{itemize}
     \end{column}
   \end{columns}
-  \takeaway{Use a separate connection pool for telemetry. The Iris KV results use the engine logs.}
-\end{frame}
-
-\begin{frame}{Short throughput check on one RTX 5070 Ti}
-  \centering\small
-  Same Pythia model and 1,024 requests; one run per setting.\\[4mm]
-  \begin{tabular}{@{}rrrrr@{}}
-    \toprule
-    Clients & Batched-token limit & Output tokens/s & TTFT p95 & ITL p50 \\
-    \midrule
-    64 & 4,096 & 2,703 & 989\,ms & 15.8\,ms \\
-    80 & 8,192 & 2,735 & 1,251\,ms & 19.2\,ms \\
-    \bottomrule
-  \end{tabular}\\[4mm]
-  \bignum{+1.2\%}{throughput, with +26\% TTFT p95}\\[4mm]
-  \takeaway{A local check on different hardware. Tuned TP\,=\,1/2 and matched replicas on Iris still need measured runs.}
 \end{frame}
 
 \begin{frame}{Summary}
@@ -378,8 +384,8 @@ async def worker():           # C workers: at most C requests in flight
   \end{columns}
   \vspace{8mm}
   \begin{center}
-    \small At 256 sequences and 16,384 batched tokens: 99.4\% of peak throughput\\
-    at 63\% of the peak setting's TTFT p95.\\[8mm]
+    \small For a model that fits on one GPU, TP shortens the gap between tokens.\\
+    Under heavy load, replicas are the better use of the GPUs (estimate).\\[8mm]
     {\large\bfseries Questions?}
   \end{center}
 \end{frame}

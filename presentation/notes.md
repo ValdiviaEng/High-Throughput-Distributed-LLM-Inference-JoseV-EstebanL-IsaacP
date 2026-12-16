@@ -109,32 +109,33 @@ Evaluation 8:30, Discussion 3:00.
 - Host CPU use stays at 15 to 17% of the allocation. Host memory is about 7.5 to 8 GiB for each TP rank.
 - GPU memory is 13.7 to 14.2 GiB on each GPU, because vLLM reserves 85% at start-up.
 
-## 15 Where latency grows at the throughput plateau
+## 15 Bottlenecks
 [Speaker 3 · 17:00-17:45]
-- Each bar separates engine time per request: arrival to first schedule, first schedule to first token, and first token to completion. The segments show medians of three run means.
-- Follow the two 8k-token bars. At 384 instead of 256 clients, throughput improves only 0.9%, yet mean queue time rises from 0.74 to 1.15 seconds and mean decode time from 5.24 to 7.38 seconds. Prefill stays near 0.13 seconds.
-- No KV preemptions were logged. Decode is wall-clock time, which includes interleaved work for other requests; this does not apportion communication, kernels or host overhead.
+- Communication: each step has 48 layer all-reduces, at TP = 2 and 4 alike. Four GPUs cut the median ITL by only 1.85 times. We did not profile, so we do not separate the causes.
+- Memory: at C = 64, TP = 1 uses only 58% of its KV pool. Memory matters only for large batches: one GPU holds about 89 sequences.
+- Host and I/O: above 256 sequences, the p99 token gap is 0.4 to 0.5 seconds. Our data do not show the cause of the plateau.
 
-## 16 Replicas or one TP server? An estimate
+## 16 Replicas or one TP server?
 [Speaker 3 · 17:45-18:45]
 - The model fits one GPU, so the obvious alternative is four independent copies. We did not measure them: this is an estimate from the sweep, with perfect load balancing and no router cost.
 - Four TP = 1 replicas at C = 16 each: about 5,570 tokens per second, TTFT p95 327 ms. One TP = 4 server at C = 64: 3,952 tokens per second and 547 ms.
 - At light load, TP only shortens the gap between tokens, 6.0 against 6.5 ms, and the first token comes later, 150 against 88 ms. Under heavy load, replicas would give more throughput and lower latency.
 
-## 17 The shared HTTP pool hid KV activity
+## 17 Lessons learned
 [Speaker 3 · 18:45-19:15]
-- Both samplers read the same server in one RTX run. The old sampler competed for the client's 64 HTTP connections and returned sixteen zeros. A separate connection saw nonzero KV use in 90 of 97 scrapes.
-- The client now gives metrics their own pool. This explains the bias reproduced on the RTX; the historical Iris measurements still come from engine logs.
+- Weak efficiency can hide idle GPUs: 97.5% weak efficiency, but only 554 tokens per second for each GPU, against 2,040 for one GPU.
+- Scheduler limits are a second lever: on the same four GPUs, a larger batch limit gave 31% more.
+- Use more than one metric source, and compare on one node.
 
-## 18 Short throughput check on one RTX 5070 Ti
+## 18 Limitations and extensions
 [Speaker 3 · 19:15-19:40]
-- Two short runs on a different single GPU, with the same model and request manifest. Going from 64 to 80 clients while doubling the token limit gave about 1% more throughput and 26% higher TTFT p95.
-- This is a local check, outside the V100 curves. No new Iris GPU slot was available for tuned TP = 1 or 2 or a matched replica comparison.
+- Limitations: one node type, one small model, synthetic fixed-length prompts, and no peak search at TP = 1 and 2.
+- Next steps: measure the replicas; one all-reduce per layer, 24 instead of 48; a model that needs TP; Nsight traces.
 
 ## 19 Summary
 [Speaker 3 · 19:40-20:00]
 - Four GPUs give 1.94 times the throughput and 2.3 times lower TTFT at 64 requests. Tuned limits reach 5,170 tokens per second.
-- At 256 sequences and 16,384 batched tokens, we get 99.4% of peak throughput with 63% of the peak configuration's p95 time to first token.
+- For a model that fits one GPU, TP shortens the gap between tokens. Under heavy load, replicas are the better use of the GPUs, by our estimate.
 - Thank you. We are happy to take questions.
 
 ## 20 Backup: launch and client code
@@ -151,7 +152,7 @@ Evaluation 8:30, Discussion 3:00.
 - Q: How many requests per second? A: Each request has 128 output tokens. At 64 requests in flight: 15.9, 22.0 and 30.9 requests/s at TP = 1, 2 and 4. At the peak: 40.4 requests/s.
 - Q: Did any run fail? A: All 32 final cells passed and completed 52,480 requests. No request failed. One more job stopped after 2 seconds, before its server started, because its network port was in use. We ran that setting again. The evidence folder keeps every attempt.
 - Q: How much host memory and CPU? A: The whole task peaks at 8.0, 15.4 and 29.9 GiB at TP = 1, 2 and 4, page cache included: about 7.5 to 8 GiB for each TP rank. CPU use is 15 to 17% of the allocated cores.
-- Q: Why did the HTTP KV gauge sometimes show zero? A: The old sampler shared the bounded load connection pool. In the paired RTX run it returned 16 zeros, while a separate connection saw nonzero values in 90 of 97 scrapes. This demonstrates sampling bias on the RTX; all Iris KV values in the report still come from engine logs.
+- Q: Why did the HTTP KV gauge sometimes show zero? A: It read zero in all 18 matched runs despite nonzero engine-log occupancy. Some peak and sweep runs had nonzero HTTP readings. The cause was not isolated; the reported KV values all use the engine logs.
 - Q: Which communication library? A: NCCL 2.27.3. Its logs show ring channels between the four GPUs over NVLink peer-to-peer. vLLM's custom all-reduce kernel is active at TP = 2 and 4.
 - Q: Why did TP = 1 not run the peak settings? A: Its KV pool holds about 89 sequences of 640 tokens. 256 to 384 sequences do not fit. So the 5,170 tokens/s peak is not a speedup over TP = 1.
 - Q: Why a 1.4B model with fixed-length synthetic prompts? A: It fits one V100, so we can compare TP against one GPU, and each TP size gets the same work with no length variance. A model that needs TP and real prompt lengths are the next steps.

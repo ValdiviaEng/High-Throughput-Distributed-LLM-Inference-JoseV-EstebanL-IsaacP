@@ -3,14 +3,7 @@
 **Submitted version:** commit `25c42d8` (report and slides of 15 December 2026).
 **This version:** 16 December 2026.
 
-The original Iris benchmark results are unchanged. The follow-up adds a request-phase breakdown of those results and four short measurements on a separate RTX 5070 Ti. See [the verified follow-up](evidence/rtx-followup/README.md).
-
-## Throughput and telemetry follow-up
-
-- **Iris TP=4:** at a fixed 8,192-token limit, raising concurrency from 256 to 384 added 0.9% throughput. Mean queue time rose from 0.74 to 1.15 s and mean decode time from 5.24 to 7.38 s (medians of three run means). A new stacked chart shows where the extra request time appears.
-- **Local RTX TP=1:** raising concurrency from 64 to 80 and the batched-token limit from 4,096 to 8,192 gave 2,703 → 2,735 output tokens/s and 989 → 1,251 ms TTFT p95. These are two short local runs, separate from the V100 results.
-- **KV telemetry:** in one paired run the old shared pool produced 16 zero readings; a separate connection saw nonzero KV use in 90 of 97 scrapes. The client now gives metrics their own pool, verified in a separate 512-request run and an HTTP regression check. The new presentation graph shows both samplers on the same timeline.
-- **Open Iris measurements:** no new allocation was available for tuned TP=1/2, a matched replica comparison or a GPU trace. The replica numbers remain estimates.
+No experiment was run again, and no measured value changed. Every new number comes from the committed evidence (`evidence/`) and can be recomputed with the tools in `tools/`.
 
 ## Report (`report/report.pdf`, 5 pages, same structure)
 
