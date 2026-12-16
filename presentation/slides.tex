@@ -1,7 +1,9 @@
 \documentclass[aspectratio=169,11pt]{beamer}
 \usetheme{default}
 \setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{footline}{%
+  \usebeamerfont{page number in head/foot}\usebeamercolor[fg]{page number in head/foot}%
+  \hspace*{1em}\insertsectionhead\hfill\insertframenumber\hspace*{1em}\vskip2pt}
 \setbeamerfont{title}{series=\bfseries}
 \setbeamerfont{subtitle}{series=\mdseries}
 
@@ -29,7 +31,8 @@
 
 \title{High-Throughput Distributed LLM Inference}
 \subtitle{One vLLM replica, tensor-parallel across the four GPUs of an Iris node}
-\author{Esteban Gerardo Leiva Montenegro\\Isaac Fabián Palma Medina\\José Ignacio Valdivia Agüero}
+\author{José Valdivia Agüero\\Esteban Leiva Montenegro\\Isaac Palma Medina}
+\hypersetup{pdfauthor={José Valdivia Agüero, Esteban Leiva Montenegro, Isaac Palma Medina}}
 \institute{Programming Machine Learning Algorithms for HPC\\Master in High Performance Computing, University of Luxembourg}
 \date{16 December 2026}
 
@@ -40,7 +43,7 @@
 \end{frame}
 
 % ============================================================================
-\section{Project Overview}
+\section{1. Project Overview}
 
 \begin{frame}{The question}
   \begin{center}
@@ -97,8 +100,8 @@
     \begin{column}{0.38\textwidth}
       \vspace{0pt}
       \begin{itemize}\small
-        \item Each layer has two all-reduces. One forward pass has 48.
-        \item The count stays at 48 for each TP size. The arithmetic per GPU decreases.
+        \item Each layer has two all-reduces: 48 in each step, plus one in the embedding.
+        \item TP\,=\,2 and 4 have the same count. The arithmetic per GPU decreases.
         \item The split also frees memory on each GPU.
       \end{itemize}
       \vspace{2mm}
@@ -116,7 +119,7 @@
 \end{frame}
 
 % ============================================================================
-\section{System Design}
+\section{2. System Design}
 
 \begin{frame}{Architecture}
   \centering
@@ -146,7 +149,7 @@
 \end{frame}
 
 % ============================================================================
-\section{Implementation Details}
+\section{3. Implementation Details}
 
 \begin{frame}[fragile]{Launch: one cell is one Slurm job}
 \begin{lstlisting}[language=bash, basicstyle=\ttfamily\footnotesize]
@@ -218,7 +221,7 @@ async def worker():           # C workers: at most C requests in flight
 \end{frame}
 
 % ============================================================================
-\section{Performance Evaluation}
+\section{4. Performance Evaluation}
 
 \begin{frame}{Experimental setup}
   \centering\small
@@ -229,7 +232,7 @@ async def worker():           # C workers: at most C requests in flight
     Concurrency sweep & iris-183 & 1, 2 & $C=1\dots64$, $N=$\,1,024 & 36 \\
     Strong scaling & iris-184 & 1, 2, 4 & $C=64$, $N=$\,2,048 & 9 \\
     Weak scaling & iris-184 & 1, 2, 4 & $C=4P$, $N=256P$ & 9 \\
-    Peak search & iris-184 & 4 & $C=$\,sequence limit\,$=64\dots384$ & 12 \\
+    Peak search & iris-184 & 4 & $C=$\,sequence limit\,$=64\dots384$ & 14 \\
     \bottomrule
   \end{tabular}
   \vspace{6mm}
@@ -237,6 +240,7 @@ async def worker():           # C workers: at most C requests in flight
     \item Node: 4 $\times$ V100-SXM2-16GB, all GPU pairs on two NVLinks (NV2), 7 CPU cores for each GPU.
     \item Strong and weak cells ran on the same node, in random order inside each repeat.
     \item Each value is a median of three repeats. Bars show minimum to maximum.
+    \item Peak search: the plot shows 12 of 14 runs. Three repeats replace the single runs of two settings.
   \end{itemize}
 \end{frame}
 
@@ -268,6 +272,7 @@ async def worker():           # C workers: at most C requests in flight
       \vspace{4mm}
       \begin{itemize}\small
         \item 1.31$\times$ the $C=64$ value, but 5.1$\times$ its TTFT p95.
+        \item 40.4 requests/s (128 output tokens each).
         \item Above 256 sequences, throughput changes by 1\% or less.
         \item 256 sequences with 16,384 tokens: 99.4\% of the peak, 63\% of the TTFT p95.
       \end{itemize}
@@ -286,22 +291,22 @@ async def worker():           # C workers: at most C requests in flight
         \item Mean GPU utilization decreases from 84\% to 62\%.
         \item KV use decreases because the pool grows with the TP size.
         \item KV use grows with load: 1\% at $C=1$ to 57\% at $C=64$ (TP\,=\,1).
-        \item Host CPU use stays at 15--17\% of the allocation.
-        \item GPU memory: 13.7--13.9\,GiB on each GPU in every cell. vLLM reserves 85\%.
+        \item Host: 15--17\% of the allocated cores, 7.5--8\,GiB of memory per TP rank.
+        \item GPU memory: 13.7--14.2\,GiB on each GPU in every cell. vLLM reserves 85\%.
       \end{itemize}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ============================================================================
-\section{Discussion}
+\section{5. Discussion}
 
 \begin{frame}{Bottlenecks}
   \begin{columns}[T]
     \begin{column}{0.31\textwidth}
       \begin{tikzpicture}\node[box, draw=iris, line width=0.8pt, font=\small, inner sep=6pt] {\parbox[t][40mm][t]{0.86\linewidth}{\raggedright%
         \textbf{\color{iris}Communication}\\[2mm]
-        48 all-reduces in each step, for each TP size.\\[1mm]
+        48 layer all-reduces in each step, at TP\,=\,2 and 4 alike.\\[1mm]
         Four GPUs cut the median ITL by only 1.85$\times$.\\[1mm]
         We did not profile the steps.}};\end{tikzpicture}
     \end{column}
@@ -334,7 +339,7 @@ async def worker():           # C workers: at most C requests in flight
     \bottomrule
   \end{tabular}\\[2mm]
   {\footnotesize\raggedright $^\dagger$ Estimate from the concurrency sweep: ideal load balancing, no router cost. Not measured.\par}
-  \takeaway{The model fits one GPU. Under heavy load, replicas give more throughput and lower latency. TP helps a lightly loaded service.}
+  \takeaway{Estimate: under heavy load, replicas give more throughput and lower latency. At light load, TP only shortens the gap between tokens.}
 \end{frame}
 
 \begin{frame}{Lessons learned}
@@ -379,13 +384,14 @@ async def worker():           # C workers: at most C requests in flight
   \end{columns}
   \vspace{8mm}
   \begin{center}
-    \small For a model that fits on one GPU, TP lowers latency at light load.\\
-    Under heavy load, replicas are the better use of the GPUs.\\[8mm]
+    \small For a model that fits on one GPU, TP shortens the gap between tokens.\\
+    Under heavy load, replicas are the better use of the GPUs (estimate).\\[8mm]
     {\large\bfseries Questions?}
   \end{center}
 \end{frame}
 
 \appendix
+\section{Backup}
 \begin{frame}[fragile]{Backup: launch and client code}
 \begin{lstlisting}[language=bash]
 sbatch --nodes=1 --ntasks=1 --cpus-per-task=28 --gpus-per-node=4 \

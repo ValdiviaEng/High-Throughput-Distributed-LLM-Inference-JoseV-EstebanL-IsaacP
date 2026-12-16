@@ -24,6 +24,7 @@ from pathlib import Path
 PRES = Path(__file__).resolve().parent.parent / "presentation"
 PDF, NOTES = PRES / "slides.pdf", PRES / "notes.md"
 DURATION_MIN, LAST_MIN = 20, 3
+AUTHORS = "José Valdivia Agüero, Esteban Leiva Montenegro, Isaac Palma Medina"
 
 
 def run(*cmd):
@@ -71,7 +72,12 @@ def write_pptx(notes):
 
     pres = Presentation()
     pres.slide_width, pres.slide_height = Inches(13.333), Inches(7.5)  # 16:9, as the PDF
-    pres.core_properties.title = "High-Throughput Distributed LLM Inference"
+    props = pres.core_properties
+    props.title = "High-Throughput Distributed LLM Inference"
+    # Replace python-pptx's template metadata (its own author name) with the team.
+    props.author = props.last_modified_by = AUTHORS
+    props.subject = "One vLLM replica, tensor-parallel across the four GPUs of an Iris node"
+    props.keywords = props.comments = ""
     blank = pres.slide_layouts[6]
     with tempfile.TemporaryDirectory() as tmp:
         run("pdftoppm", "-r", "300", "-png", str(PDF), f"{tmp}/page")
