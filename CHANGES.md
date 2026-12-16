@@ -25,6 +25,7 @@ No experiment was run again, and no measured value changed. Every new number com
 - **TTFT p50** next to TTFT p95: 759 → 355 ms from TP = 1 to TP = 4.
 - **Host (CPU) memory:** the task peaks at 8.0, 15.4 and 29.9 GiB at TP = 1, 2 and 4, about 7.5–8 GiB per TP rank.
 - **KV sampling:** in-window engine-log snapshots every 5 s, at least 9 per run.
+- **HTTP KV gauge:** clarified that it read zero throughout the matched cohort, while some other cells had nonzero HTTP readings. Reported occupancy still comes from engine logs ([audit](evidence/closeout-20261216.md)).
 - **Acceptance counts and failures:** all 32 final cells (52,480 requests) and all 36 sweep cells passed, with no failed request. One further job stopped before its server started, because its network port was in use, and that setting was run again.
 - **Replica estimate:** states that the single-GPU numbers come from iris-183, which differs from iris-184 by 0.7% at TP = 1, C = 64.
 
@@ -55,6 +56,8 @@ No experiment was run again, and no measured value changed. Every new number com
 - `report/architecture.svg` and `report/figures/{baseline-n256,sweep,final}/` are removed (26 unused figure copies). The same figures remain in `evidence/*/analysis/`.
 - `tools/export_plot_data.py` writes Unix line endings and accepts `--help`.
 - `tests/test_replica_launcher.py` no longer depends on `pip` being present in the system Python.
+- The experimental two-replica launcher now waits for the server process groups to drain within a bound. The mock startup-failure test covers a worker that exits after its server.
+- Launcher tests use their mock `module` command even when Slurm exports an Lmod function. The recorded GPU runs still refer to the frozen release.
 - The README, `requirements.md`, `evidence/README.md`, `evidence/recheck-20261215.md` and `campaign-results/review/` describe all reviews as team work. The use of AI assistance (Claude) stays disclosed.
 - `evidence/recheck-20261215.md` records that the brief sets no total page limit.
 

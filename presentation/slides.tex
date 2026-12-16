@@ -346,7 +346,7 @@ async def worker():           # C workers: at most C requests in flight
   \begin{itemize}\setlength{\itemsep}{4mm}
     \item \textbf{Weak efficiency can hide idle GPUs.}\\ 97.5\% weak efficiency, but 554 tokens/s per GPU against 2,040 for one GPU.
     \item \textbf{Scheduler limits are a second lever.}\\ Same 4 GPUs: batch limit 64 $\to$ 384 gives +31\%. TP\,=\,2 $\to$ 4 gives +40\%.
-    \item \textbf{Use more than one metric source.}\\ The HTTP KV gauge showed zero. The engine log showed the true values.
+    \item \textbf{Cross-check metric sources.}\\ The HTTP KV gauge read zero in all matched runs. We used the engine log to measure KV use.
     \item \textbf{Compare on one node.}\\ Matched cells in random order remove node-to-node variance.
   \end{itemize}
 \end{frame}

@@ -11,7 +11,7 @@
 \begin{itemize}
   \item \emph{Weak efficiency can mislead.} 97.5\% weak efficiency coexists with 554 tokens/s per GPU, against 2,040 for one GPU at $C=64$. The weak test shows that elapsed time is stable, not that the GPUs are busy.
   \item \emph{Scheduler limits are a second lever.} On the same four GPUs, raising the batch limit from 64 to 384 gave +31\%. Doubling the GPUs from two to four at fixed limits gave +40\%.
-  \item \emph{Do not trust a single metric source.} The HTTP KV gauge read zero while engine logs showed real use, and the engine ITL histogram starts at 10\,ms; we used client timings and log snapshots.
+  \item \emph{Cross-check metric sources.} The HTTP KV gauge read zero throughout the matched runs despite nonzero engine logs. We used log snapshots for KV and client timings for ITL (the engine histogram starts at 10\,ms).
 \end{itemize}
 
 \head{Limitations.} One node type, one 1.4B model, fixed-length synthetic prompts, a closed-loop client on the serving node, and one- to two-minute cells with three repeats. TP\,=\,1 and 2 were not searched at larger scheduler limits, so the 5,170 tokens/s peak is not a speedup over them.

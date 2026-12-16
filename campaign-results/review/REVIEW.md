@@ -1,6 +1,6 @@
 # Campaign review — Iris, 2026-12-14 (reviewed 2026-12-15)
 
-**Status:** all 27 runs pass every automated and cross-run check and have `accepted.json` records. This is a team audit, done with AI assistance (Claude); **team sign-off is still pending**. No slides or report text have been written from it yet.
+**Status:** all 27 runs pass the documented automated and cross-run checks and have `accepted.json` records. This review used AI assistance (Claude); formal team sign-off is unrecorded. The archive is historical. The final report uses the placement-instrumented campaigns under [`evidence/`](../../evidence/README.md).
 
 ## What was checked and how
 

@@ -105,7 +105,7 @@ Inspect `audit.json` before using `accepted.csv`, `strong-pairs.json`, `weak-pai
 - **Throughput** is output tokens divided by the client's window from the first request sent to the last terminal event; startup and warmup are excluded. **Steady-state throughput** covers the window from when the first C streams have all produced a token until the last request is sent, so ramp-up and drain are excluded; chunk timing makes it approximate to one stream chunk.
 - **TTFT** is client-observed, send to first streamed token event. Stream chunks can hold several tokens.
 - **ITL** is the client-observed gap between consecutive streamed events of one request, pooled per run (`python tools/client_itl.py RUNS_DIR`). It is a per-token interval only when every event carries one token (true in all accepted final runs); it includes API-server and client-loop delay. The engine histogram gives only bucket **upper bounds** (first bucket 10 ms) and its count must equal `N × (output_tokens − 1)`; it is kept as a cross-check.
-- **KV** is the mean of fully in-window, UTC-aligned engine-log snapshots, nominally every five seconds, rounded to 0.1%; not time-weighted and not total VRAM. Pool capacities differ with TP. The HTTP KV gauge read zero while engine logs were nonzero; this was not explained.
+- **KV** is the mean of fully in-window, UTC-aligned engine-log snapshots, nominally every five seconds, rounded to 0.1%; not time-weighted and not total VRAM. Pool capacities differ with TP. The HTTP gauge was zero in all 18 matched runs despite nonzero engine logs; some other runs had nonzero HTTP readings ([audit](evidence/closeout-20261216.md)).
 - **CPU and memory** are task-cgroup samples; **GPU utilization and memory** are per-UUID samples.
 - **Strong speedup** is `T(TP=1) / T(TP=P)` for identical work; efficiency is speedup / P. **Weak serving efficiency** is `T1 / TP` with concurrency and request count both scaled by P; it is a different comparison from strong scaling.
 
@@ -116,7 +116,7 @@ Inspect `audit.json` before using `accepted.csv`, `strong-pairs.json`, `weak-pai
 - Causes of sub-linear scaling and of the plateau near 5,100–5,200 tokens/s were not isolated; no profiling of communication, kernels or host scheduling was done.
 - KV values are sparse log snapshots. Client ITL includes API-server and client-loop delay; the engine histogram is too coarse at low load.
 - The launcher derives its port from the Slurm job ID with no fallback. One attempt failed on a port clash before starting the server and was repeated (see evidence).
-- The two-replica implementation (`slurm/serve-replicas.sh`, `llm_bench/replica_*.py`) passed a routing smoke but failed its cleanup gate once; it is experimental and no replica comparison is reported. Batching beyond the peak search and prefix caching were not evaluated.
+- The two-replica implementation (`slurm/serve-replicas.sh`, `llm_bench/replica_*.py`) passed a routing smoke but failed a later cleanup gate. The updated launcher waits for process-group shutdown and passes a local regression check. It still needs an Iris smoke before a measured replica comparison. Batching beyond the peak search and prefix caching were not evaluated.
 
 ## References
 

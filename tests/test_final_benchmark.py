@@ -78,7 +78,8 @@ class FinalBenchmarkTests(unittest.TestCase):
                    MANIFEST="unused", WARMUP_MANIFEST="unused", TP="4", CONCURRENCY="64", REQUESTS="1024",
                    REPEAT="1", SCOPE="smoke", SLURM_JOB_ID="9876544", TEST_MARKER=str(marker),
                    TEST_STUBBORN="yes" if stubborn else "no", TEST_UNREADY="yes" if unready else "no")
-        # An exported Lmod function would take precedence over the mock on PATH.
+        # Lmod can supply its function via either Bash's startup file or the environment.
+        env.pop("BASH_ENV", None)
         env.pop("BASH_FUNC_module%%", None)
         result = subprocess.run(["bash", "slurm/serve-cell.sh"], cwd=ROOT, env=env,
                                 capture_output=True, text=True, timeout=12)

@@ -54,6 +54,7 @@ class ReplicaLauncherTests(unittest.TestCase):
                        CONCURRENCY="2", REQUESTS="2", REPEAT="1", SCOPE="pilot",
                        SLURM_JOB_ID="9876543", REPLICA_TEST_PID_FILE=str(pid_file),
                        CUDA_VISIBLE_DEVICES="0,1")
+            env.pop("BASH_ENV", None)
             env.pop("BASH_FUNC_module%%", None)
             result = subprocess.run(["bash", "slurm/serve-replicas.sh"], cwd=ROOT, env=env,
                                     capture_output=True, text=True, timeout=15)

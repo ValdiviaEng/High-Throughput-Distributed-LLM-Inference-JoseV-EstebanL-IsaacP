@@ -1,6 +1,6 @@
 # Project requirements and progress
 
-Status snapshot: 2026-12-16. `[x]` means completed with the stated evidence; `[ ]` means incomplete or awaiting verification. A successful Slurm job is not by itself a validated measurement. Assignment requirements are listed separately from the team's methodology. Evidence is under [evidence/](evidence/README.md).
+Status snapshot: 2026-12-16. `[x]` means completed with the stated evidence; `[ ]` means awaiting verification or execution. Evidence is under [evidence/](evidence/README.md).
 
 ## Assignment requirements
 
@@ -13,14 +13,13 @@ Status snapshot: 2026-12-16. `[x]` means completed with the stated evidence; `[ 
 - [x] **Report with the five sections** (Project Overview, System Design, Implementation Details, Performance Evaluation, Discussion). `report/report.tex` → `report/report.pdf` (LaTeX, 5 A4 pages, built by `tools/build-docs.sh`). Includes the Slurm launch and client excerpts and an experimental-setup table. Overview fits page 1; System Design, Implementation Details and Discussion are each under one page. Corrected version of 2026-12-16 ([CHANGES.md](CHANGES.md)); every changed number checked against the evidence and every page inspected.
 - [x] **Presentation with the same five sections.** `presentation/slides.tex` → `presentation/slides.pdf` (default beamer theme, 19 slides plus a backup code slide, 16:9, TikZ diagrams). The footer of every slide shows its section title. Speaker notes (`presentation/notes.md`, also in `slides.pdfpc` and `slides.pptx`) give a 20-minute timing (Overview 2:30, System Design 3:00, Implementation Details 3:00, Performance Evaluation 8:30, Discussion 3:00) and prepared answers to likely questions. Slide text follows the structural rules of ASD-STE100; the vocabulary was not checked against the official dictionary. Corrected and inspected 2026-12-16.
 - [x] **Submit the report before December 16.** The previous version (commit `25c42d8`) was submitted.
-- [ ] **Send the corrected version** (this version, [CHANGES.md](CHANGES.md)), planned for 17 December.
-- [ ] **Present on 16 December, 13:00–17:15.** Record the outcome here.
+- [ ] **Present on 16 December, 13:00–17:15.** Materials are ready; the outcome is unrecorded.
 
 ## Team methodology and execution
 
 - [x] Pin Pythia 1.4B revision `fedc38a16eea3bd36a96b906d78d11d2ce18ed79`, vLLM 0.10.2 V0 and FP16.
 - [x] Validate Iris runtime and TP=1/2/4 streaming smokes.
-- [x] Original 27-cell TP=1/2 campaign reviewed by the team ([campaign-results/review/REVIEW.md](campaign-results/review/REVIEW.md), 2026-12-15): all 27 accepted; the TP=2 cells under a documented criterion because the rank-to-UUID mapping was not logged. Team sign-off of that review is pending. The placement-instrumented replacement (`evidence/baseline-replacement-tp1-tp2/`) records the mapping directly.
+- [x] Placement-instrumented TP=1/2 baseline: all 27 cells passed, with TP=2 rank-to-UUID mapping recorded directly (`evidence/baseline-replacement-tp1-tp2/`). The [original campaign review](campaign-results/review/REVIEW.md) is archived; formal team sign-off is unrecorded and the final report does not rely on that archive.
 - [x] Frozen releases: both staged releases are byte-identical to commit `c9c7eed`.
 - [x] Matched cohort: 18 cells, three repeats, randomized within repeat blocks, serialized with dependencies, one pinned node. All accepted.
 - [x] TP=4 peak search: 4 single-run cells, one follow-up probe, three-repeat confirmations of the three best settings (9 cells). All accepted. One attempt (job 6537676) failed on a port clash before starting a server and was repeated.
@@ -30,14 +29,19 @@ Status snapshot: 2026-12-16. `[x]` means completed with the stated evidence; `[ 
 - [x] 43 local unit and mock-server tests pass. They do not replace GPU or result validation.
 - [x] Fresh-clone check on the development machine: install, 43 tests, evidence hash verification, independent re-derivation and `analyse --same-node` reproduce the 18-cell cohort (6 strong and 6 weak pairs).
 - [x] Client-side ITL (per-token gaps at the client) for the Phase 1 sweep, the matched cohort and the peak search (`evidence/final-benchmark/client-itl/`). The engine histogram's 10 ms first bucket makes engine ITL percentiles uninformative at low load (see the campaign review).
-- [ ] Explain the zero-valued HTTP KV gauge. Unresolved; the engine-log workaround is reported with its limits.
-- [ ] Identify the cause of sub-linear scaling and of the throughput plateau (no profiling done).
-- [ ] Peak search for TP=1/2 at larger scheduler limits (not run).
-- [ ] Two-replica layout comparison: experimental code only; its cleanup gate has not passed. Not reported.
+- [x] Recheck all 101 packaged runs from raw records and quantify the HTTP KV discrepancy across cohorts. All 859 in-window HTTP KV readings in the matched cohort were zero despite nonzero engine logs; some other runs had nonzero HTTP values. The reported KV measurements use the engine logs. See [closeout verification](evidence/closeout-20261216.md).
+- [x] Bound teardown in the experimental replica launcher and verify the delayed worker case with a local mock.
 - [ ] Repeat the fresh-clone check on another machine.
 
-## Completion handoff
+## Research follow-ups
+
+- Explain the HTTP KV gauge discrepancy and isolate the scaling and plateau bottlenecks with runtime instrumentation.
+- Search larger scheduler limits for TP=1/2. The reported peak covers TP=4.
+- Validate the updated replica launcher on Iris before measuring a replica comparison.
+
+## Corrected-version handoff
 
 - [x] README replaced with the final overview, commands, results and limitations.
 - [x] Visually inspect the exported report and slide PDFs. Inspected page by page on 2026-12-16, after the corrections.
-- [ ] Confirm submission requirements with the instructor.
+- [x] Check the deliverables against the supplied brief: the report was due before 16 December; the five-section presentation is scheduled for 16 December. Changes are listed in [CHANGES.md](CHANGES.md).
+- [ ] Send the corrected package on 17 December. The delivery ZIP is ready; the corrected submission and its receipt are unrecorded.
