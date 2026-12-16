@@ -10,7 +10,7 @@
   \item Make every reported number recomputable from raw, checksummed records.
 \end{enumerate}
 
-\head{Input.} The model is EleutherAI Pythia~1.4B~\cite{pythia} (24 layers, hidden size 2,048, 16 heads), pinned revision \texttt{fedc38a1}, in FP16. The workload is synthetic: a pinned tokenizer generates deterministic prompts of 512 token IDs, and each request asks for exactly 128 output tokens (greedy, end-of-sequence ignored). No dataset is read. Fixed lengths remove length variance, and every TP size receives the same requests.
+\head{Input.} The model is EleutherAI Pythia~1.4B~\cite{pythia} (24 layers, hidden size 2,048, 16 heads), pinned revision \texttt{fedc38a1}, in FP16. The workload is synthetic: a pinned tokenizer generates deterministic prompts of 512 token IDs, and each request asks for exactly 128 output tokens (greedy, end-of-sequence ignored). Fixed lengths remove length variance, and every TP size receives the same requests.
 
 \head{Key design ideas.}
 \begin{itemize}
@@ -20,4 +20,4 @@
   \item \emph{Matched, reviewed runs.} The final cells share one node, run in randomized order, and are accepted only after automated checks.
 \end{itemize}
 
-\head{Why HPC matters.} TP turns every transformer layer into a collective operation: two all-reduces per layer, 48 per engine step, and each step gives one token to every running sequence. Whether this pays depends on the ratio of computation to communication, which is lowest for a small model and a small batch. The same split also moves memory: weights per GPU fall from 2.64 to 0.66\,GiB, and the KV pool grows from 57,344 to 261,248 tokens. Using it requires Slurm placement of GPUs and cores, NVLink and NCCL, and repeatable measurement on shared nodes.
+\head{Why HPC matters.} TP turns every transformer layer into a collective operation: two all-reduces per layer, so 48 per engine step, plus one all-reduce in the input embedding and one gather of the output logits. Each step gives one token to every running sequence. Whether this pays depends on the ratio of computation to communication, which is lowest for a small model and a small batch. The same split also moves memory: weights per GPU fall from 2.64 to 0.66\,GiB, and the KV pool grows from 57,344 to 261,248 tokens. Using it requires Slurm placement of GPUs and cores, NVLink and NCCL, and repeatable measurement on shared nodes.

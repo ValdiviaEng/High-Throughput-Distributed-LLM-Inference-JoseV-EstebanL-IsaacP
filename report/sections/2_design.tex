@@ -2,7 +2,7 @@
 
 \begin{figure}[H]
   \centering
-  \resizebox{0.94\linewidth}{!}{\input{figures/architecture.tex}}
+  \resizebox{0.9\linewidth}{!}{\input{figures/architecture.tex}}
   \caption{System architecture, drawn for TP\,=\,4. Parallelism occurs at three levels: concurrent HTTP streams on the host, continuous batching on each GPU, and tensor parallelism across GPUs, joined by all-reduce over NVLink.}
   \label{fig:arch}
 \end{figure}

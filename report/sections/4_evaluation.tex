@@ -1,6 +1,6 @@
 \section{Performance Evaluation}
 
-\head{Setup.} Table~\ref{tab:setup} lists the three experiments. Throughput is output tokens divided by the window from the first request sent to the last token received. TTFT and ITL are measured by the client. ITL is the gap between consecutive streamed tokens of one request, pooled over the run. Strong speedup is $T(1)/T(P)$ at fixed load, efficiency is speedup$/P$, and weak efficiency is $T(1)/T(P)$ with load proportional to $P$, where $T$ is elapsed time. Values are medians of three repeats, and bars show minimum to maximum. Speedups and efficiencies are medians of per-repeat ratios (repeat $r$ of TP\,=\,1 against repeat $r$ of TP\,=\,$P$). Ratios of medians differ by at most 1.5 points.
+\head{Setup.} Table~\ref{tab:setup} lists the four experiments. Throughput is output tokens divided by the window from the first request sent to the last token received. Requests per second are output tokens/s divided by 128. TTFT and ITL are measured by the client. ITL is the gap between consecutive streamed tokens of one request, pooled over the run; each streamed event carried exactly one token. KV use is the mean of in-window engine-log snapshots (every 5\,s, at least 9 per run). Strong speedup is $T(1)/T(P)$ at fixed load, efficiency is speedup$/P$, and weak efficiency is $T(1)/T(P)$ with load proportional to $P$, where $T$ is elapsed time. Values are medians of three repeats, and bars show minimum to maximum. Speedups and efficiencies are medians of per-repeat ratios (repeat $r$ of TP\,=\,1 against repeat $r$ of TP\,=\,$P$).
 
 \begin{table}[H]
   \centering\small
@@ -13,20 +13,20 @@
     Concurrency sweep & iris-183 & 1, 2 & $C=1,4,8,16,32,64$; $N=$\,1,024 & 36 \\
     Strong scaling & iris-184 & 1, 2, 4 & $C=64$, $N=$\,2,048 & 9 \\
     Weak scaling & iris-184 & 1, 2, 4 & $C=4P$, $N=256P$ & 9 \\
-    Peak search & iris-184 & 4 & $C=$\,\texttt{max\_num\_seqs}\,$=64\dots384$, 4k--16k batched tokens & 12 \\
+    Peak search & iris-184 & 4 & $C=$\,\texttt{max\_num\_seqs}\,$=64\dots384$, 4k--16k batched tokens & 14 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{figure}[!tb]
   \centering
-  \def\sweepwidth{0.355\linewidth}
+  \def\sweepwidth{0.33\linewidth}
   \input{figures/plot-sweep.tex}
   \caption{Concurrency sweep, TP\,=\,1 and 2. Throughput flattens at TP\,=\,1 (+11\% from $C=32$ to 64) while TTFT p95 doubles and the median ITL grows from 5.8 to 21.1\,ms. The TP\,=\,2 speedup grows with load, from 1.15$\times$ at $C=1$ to 1.39$\times$ at $C=64$.}
   \label{fig:sweep}
 \end{figure}
 
-\head{Strong and weak scaling.} Table~\ref{tab:scaling} and Figure~\ref{fig:scaling} give the matched cohort. Four GPUs finish the same 2,048 requests 1.94$\times$ faster than one, at 48\% efficiency. Latency improves with throughput: TTFT p95 falls from 1,254 to 547\,ms and the median ITL from 21.1 to 11.4\,ms. With four concurrent requests per GPU, elapsed time stays at approximately 59\,s for every TP size, a weak efficiency of 97.5\%. An earlier TP\,=\,4 cohort with controls on another node gave 1.96$\times$, consistent with this result.
+\head{Strong and weak scaling.} Table~\ref{tab:scaling} and Figure~\ref{fig:scaling} give the matched cohort. Four GPUs finish the same 2,048 requests 1.94$\times$ faster than one, at 48\% efficiency. In requests, throughput rises from 15.9 to 30.9 per second. Latency improves with throughput: TTFT p50/p95 fall from 759/1,254 to 355/547\,ms and the median ITL from 21.1 to 11.4\,ms. With four concurrent requests per GPU, elapsed time stays at approximately 59\,s for every TP size, a weak efficiency of 97.5\%.
 
 \begin{table}[!tb]
   \centering\small
@@ -48,18 +48,18 @@
 
 \begin{figure}[!tb]
   \centering
-  \def\scalingwidth{0.355\linewidth}
+  \def\scalingwidth{0.33\linewidth}
   \input{figures/plot-scaling.tex}
   \caption{Strong speedup against ideal, TTFT p95 at $C=64$, and weak efficiency. Error bars are minimum to maximum of three repeats.}
   \label{fig:scaling}
 \end{figure}
 
-\head{Peak throughput and resources.} At TP\,=\,4 the search raised \texttt{max\_num\_seqs} (and $C$ with it) and \texttt{max\_num\_batched\_tokens}. The best setting, 384 sequences and 8,192 tokens, gives 5,170 tokens/s (Figure~\ref{fig:peak}, left), 1.31$\times$ the $C=64$ value, at 5.1$\times$ its TTFT p95. Above 256 sequences throughput changes by at most 1\%. The 256/16,384 setting gives 99.4\% of the peak at 63\% of its TTFT p95. In the strong cells (Figure~\ref{fig:peak}, right) GPU utilization falls as TP grows, host CPU use stays at 15--17\%, and KV use (engine-log snapshots~\cite{vllmmetrics}) falls because the pool grows with $P$. In the sweep, KV use grows with load, from 1\% at $C=1$ to 57\% at $C=64$ for TP\,=\,1, and from 0.5\% to 27\% for TP\,=\,2. GPU memory stays at 13.7--13.9\,GiB per device in every cell, because vLLM reserves 85\% at start-up.
-
 \begin{figure}[H]
   \centering
-  \def\peakwidth{0.5\linewidth}\def\resourceswidth{0.48\linewidth}
+  \def\peakwidth{0.45\linewidth}\def\resourceswidth{0.47\linewidth}
   \input{figures/plot-peak.tex}\hfill\input{figures/plot-resources.tex}
-  \caption{Left: throughput against TTFT p95. TP\,=\,4 settings are labelled by sequences and batched tokens (open: one run, filled: median of three). Right: mean GPU utilization, KV pool use and CPU use at $C=64$.}
+  \caption{Left: throughput against TTFT p95. TP\,=\,4 settings are labelled by sequences and batched tokens (open: one run, filled: median of three repeats, which replace the single runs of two settings; 12 of the 14 runs are shown). Right: mean GPU utilization, KV pool use and CPU use at $C=64$.}
   \label{fig:peak}
 \end{figure}
+
+\head{Peak throughput and resources.} At TP\,=\,4 the search raised \texttt{max\_num\_seqs} (and $C$ with it) and \texttt{max\_num\_batched\_tokens}. The best setting, 384 sequences and 8,192 tokens, gives 5,170 tokens/s, or 40.4 requests/s (Figure~\ref{fig:peak}, left), 1.31$\times$ the $C=64$ value, at 5.1$\times$ its TTFT p95. Above 256 sequences throughput changes by at most 1\%. The 256/16,384 setting gives 99.4\% of the peak at 63\% of its TTFT p95. In the strong cells (Figure~\ref{fig:peak}, right) GPU utilization falls as TP grows, host CPU use stays at 15--17\%, and KV use (engine-log snapshots~\cite{vllmmetrics}) falls because the pool grows with $P$. In the sweep, KV use grows with load, from 1\% at $C=1$ to 57\% at $C=64$ for TP\,=\,1, and from 0.5\% to 27\% for TP\,=\,2. GPU memory stays at 13.7--14.2\,GiB per device in every cell, because vLLM reserves 85\% at start-up. Host memory of the task (page cache included) peaks at 8.0, 15.4 and 29.9\,GiB at TP\,=\,1, 2 and 4, about 7.5--8\,GiB per rank.
