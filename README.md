@@ -2,7 +2,7 @@
 
 One vLLM model replica is served across 1, 2 or 4 tensor-parallel (TP) GPUs of a single Iris node. A closed-loop streaming client drives it and records throughput, time to first token (TTFT), inter-token latency (ITL), KV-cache occupancy and CPU/GPU resource use. The objective is the highest verified output-token throughput from one model using all four GPUs, plus strong and weak scaling.
 
-> **Status, 2026-12-15:** benchmark executed and reviewed. The [report](report/report.pdf) ([LaTeX source](report/report.tex), 5 pages) and [slides](presentation/slides.pdf) ([beamer source](presentation/slides.tex), 19 slides plus 1 backup) are complete and await team approval. Speaker notes live in [presentation/notes.md](presentation/notes.md); the build turns them into `slides.pdfpc` (pdfpc and Podium) and [slides.pptx](presentation/slides.pptx) (PowerPoint, one picture per slide, with notes). Rebuild both with `tools/build-docs.sh`. Submission details (registration, exact cutoff and channel, presentation slot and time zone) are unconfirmed. See [requirements.md](requirements.md).
+> **Status, 2026-12-16:** benchmark executed and reviewed. The team submitted the previous version (commit `25c42d8`). This version corrects and completes the report, slides and speaker notes; no measured value changed. [CHANGES.md](CHANGES.md) lists every change. The [report](report/report.pdf) ([LaTeX source](report/report.tex), 5 pages) and [slides](presentation/slides.pdf) ([beamer source](presentation/slides.tex), 19 slides plus 1 backup) are built by `tools/build-docs.sh`, which also turns [presentation/notes.md](presentation/notes.md) into `slides.pdfpc` (pdfpc and Podium) and [slides.pptx](presentation/slides.pptx) (PowerPoint, one picture per slide, with notes). See [requirements.md](requirements.md).
 
 ## Results
 
@@ -11,13 +11,14 @@ Pythia 1.4B, FP16, 512 input and 128 output tokens, one pinned node (`iris-184`,
 | Study | Metric | TP=1 | TP=2 | TP=4 |
 |---|---|---:|---:|---:|
 | Strong, C=64, N=2,048 | Output tokens/s | 2,040 | 2,822 | 3,952 |
+| | Requests/s | 15.9 | 22.0 | 30.9 |
 | | Speedup / efficiency | 1 | 1.38× / 69.2% | 1.94× / 48.4% |
 | | TTFT p95 (ms) | 1,254 | 878 | 547 |
 | | ITL p50 (ms) | 21.1 | 15.3 | 11.4 |
 | Weak, C=4P, N=256P | Elapsed-time efficiency | 100% | 98.2% | 97.5% |
 | | Output tokens/s | 560 | 1,105 | 2,216 |
 
-**Peak throughput, TP=4:** 5,170 output tokens/s (5,159–5,183 over three repeats) with `max_num_seqs=384`, `max_num_batched_tokens=8192`, C=384, N=2,048; steady-state 5,544 tokens/s; TTFT p95 2,796 ms. `max_num_seqs=256` with 16,384 batched tokens reached 5,142 tokens/s at TTFT p95 1,759 ms. This peak uses larger scheduler limits than the matched cohort and is not a speedup over TP=1; TP=1 and TP=2 were not searched at larger limits (the TP=1 KV pool holds about 89 sequences of 640 tokens).
+**Peak throughput, TP=4:** 5,170 output tokens/s, 40.4 requests/s (5,159–5,183 tokens/s over three repeats) with `max_num_seqs=384`, `max_num_batched_tokens=8192`, C=384, N=2,048; steady-state 5,544 tokens/s; TTFT p95 2,796 ms. `max_num_seqs=256` with 16,384 batched tokens reached 5,142 tokens/s at TTFT p95 1,759 ms. This peak uses larger scheduler limits than the matched cohort and is not a speedup over TP=1; TP=1 and TP=2 were not searched at larger limits (the TP=1 KV pool holds about 89 sequences of 640 tokens).
 
 ## What was built
 
@@ -42,7 +43,7 @@ Pythia 1.4B, FP16, 512 input and 128 output tokens, one pinned node (`iris-184`,
 | `evidence/` | Reviewed, hash-listed run data and analyses; [layout and verification](evidence/README.md). |
 | `report/`, `presentation/` | Report (`report.tex`, `sections/`) and beamer slides (`slides.tex`) with built PDFs. Standard article style and the default beamer theme. Figure colours and styles are in `report/common/style.tex`. TikZ diagrams and pgfplots figures in `report/figures/*.tex` read `report/data/*.csv`. |
 | `tools/build-docs.sh`, `tools/export_plot_data.py` | Builds both PDFs with latexmk. `--data` first exports the plot data from the committed evidence (standard library only). |
-| `campaign-results/` | The original 27-cell TP=1/2 archive and a teammate's review of it (`review/REVIEW.md`: all 27 accepted; the TP=2 rank-to-UUID mapping was not logged, so those cells rest on a documented criterion). The placement-instrumented replacement in `evidence/` records the mapping. |
+| `campaign-results/` | The original 27-cell TP=1/2 archive and the team's review of it (`review/REVIEW.md`: all 27 accepted; the TP=2 rank-to-UUID mapping was not logged, so those cells rest on a documented criterion). The placement-instrumented replacement in `evidence/` records the mapping. |
 | `requirements-serving.lock` | Observed Iris package freeze: evidence, not a portable install guarantee. |
 | [requirements.md](requirements.md) | Requirement checklist and status. |
 
@@ -56,6 +57,8 @@ python -m pip install -e '.[workload,analysis]'
 python -m unittest discover -s tests -q
 python -m llm_bench plan --config configs/final-benchmark.toml   # 18 cells; experiment.toml plans 27
 ```
+
+To rebuild the report and slides: `tools/build-docs.sh`. It needs a TeX Live or TinyTeX installation with `latexmk`, `beamer`, `pgfplots`, `wrapfig`, `makecell`, `enumitem` and `babel-english`, plus `poppler-utils`; `slides.pptx` also needs `python-pptx`.
 
 These tests need no GPU and do not validate a cluster deployment. The serving environment must be created and checked on the target node: vLLM 0.10.2, PyTorch 2.8.0+cu128, Transformers 4.55.4, Python 3.11.5 (`lang/Python/3.11.5-GCCcore-13.2.0`). Transformers 5.27.0 failed with this vLLM on Iris.
 
