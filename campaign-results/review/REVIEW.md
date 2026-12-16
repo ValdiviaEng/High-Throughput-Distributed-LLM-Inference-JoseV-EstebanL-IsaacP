@@ -107,7 +107,7 @@ The logs never record which TP rank ran on which GPU UUID. Instead, each TP=2 ru
 ## Limitations to state
 
 - **Engine ITL is uninformative here.** The engine histogram's first bucket is 10 ms, and it holds at least 99% of intervals, so engine p50 and p95 are both "≤ 10 ms". The analysis plots `itl-p50-upper.svg` and `itl-p95-upper.svg` are flat at 10 and should not be shown as results; use the client ITL instead (plots still to be generated).
-- **KV comes from engine log snapshots:** nominally every 5 s, rounded to 0.1%, with only 4–5 samples at C=16. The HTTP KV gauge stayed at zero, cause unknown. In jobs 6533352 and 6533357 (both C=4), one in-window snapshot shows `Running: 0`, KV 0.0%, even though the client held 4 requests in flight the whole time. This is lockstep completion of equal-length requests; it slightly lowers those two KV means.
+- **KV comes from engine log snapshots:** nominally every 5 s, rounded to 0.1%, with only 4–5 samples at C=16. A closeout recheck found nonzero HTTP KV readings in 6 of these 27 runs (2,101 of 3,042 observations); the other runs' HTTP readings were all zero. In jobs 6533352 and 6533357 (both C=4), one in-window log snapshot shows `Running: 0`, KV 0.0%, even though four requests were in flight at the client. The zero log sample lowers each run's sampled mean.
 - **GPU memory in the plots is the vLLM pre-allocation,** not the live working set.
 - **Exact TP rank → UUID mapping is not logged** (see the placement section above).
 - **Scope:** one node, one model, TP ∈ {1, 2}, one fixed 512/128 shape, synthetic token IDs, closed loop. TP=4, multi-node runs, mixed lengths and an open-loop (Poisson) load were not run.

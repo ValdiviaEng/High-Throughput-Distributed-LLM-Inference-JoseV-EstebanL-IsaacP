@@ -31,7 +31,7 @@ Status snapshot: 2026-12-16. `[x]` means completed with the stated evidence; `[ 
 - [x] Client-side ITL (per-token gaps at the client) for the Phase 1 sweep, the matched cohort and the peak search (`evidence/final-benchmark/client-itl/`). The engine histogram's 10 ms first bucket makes engine ITL percentiles uninformative at low load (see the campaign review).
 - [x] Recheck all 101 packaged runs from raw records and quantify the HTTP KV discrepancy across cohorts. All 859 in-window HTTP KV readings in the matched cohort were zero despite nonzero engine logs; some other runs had nonzero HTTP values. The reported KV measurements use the engine logs. See [closeout verification](evidence/closeout-20261216.md).
 - [x] Bound teardown in the experimental replica launcher and verify the delayed worker case with a local mock.
-- [ ] Repeat the fresh-clone check on another machine.
+- [x] Repeat the fresh-clone check on another machine: Aion CPU job `16836271` (Python 3.13.1) passed all 43 tests, 1,885 file checks, plot-data regeneration and the 18-run same-node recheck. See [closeout verification](evidence/closeout-20261216.md).
 
 ## Research follow-ups
 
