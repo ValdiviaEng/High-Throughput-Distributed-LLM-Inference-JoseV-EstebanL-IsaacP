@@ -1,0 +1,16 @@
+\providecommand{\phaseswidth}{0.55\linewidth}
+\begin{tikzpicture}
+\begin{axis}[
+  minimal, width=\phaseswidth, height=0.62*\phaseswidth,
+  ybar stacked, bar width=16pt, ymin=0, ymax=10,
+  ylabel={Time per request (s)}, xlabel={Concurrent requests / batched-token limit},
+  xtick={0,1,2,3}, xticklabels={64 / 4k,256 / 8k,256 / 16k,384 / 8k},
+  enlarge x limits=0.17, legend columns=3,
+  legend style={at={(0.5,1.02)}, anchor=south},
+]
+  \addplot[fill=accent,draw=none] table[x=idx,y=queue,col sep=comma] {\datadir/tp4-phases.csv};
+  \addplot[fill=aion,draw=none] table[x=idx,y=prefill,col sep=comma] {\datadir/tp4-phases.csv};
+  \addplot[fill=iris,draw=none] table[x=idx,y=decode,col sep=comma] {\datadir/tp4-phases.csv};
+  \legend{Queue,Prefill,Decode}
+\end{axis}
+\end{tikzpicture}

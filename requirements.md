@@ -31,13 +31,14 @@ Status snapshot: 2026-12-16. `[x]` means completed with the stated evidence; `[ 
 - [x] Client-side ITL (per-token gaps at the client) for the Phase 1 sweep, the matched cohort and the peak search (`evidence/final-benchmark/client-itl/`). The engine histogram's 10 ms first bucket makes engine ITL percentiles uninformative at low load (see the campaign review).
 - [x] Recheck all 101 packaged runs from raw records and quantify the HTTP KV discrepancy across cohorts. All 859 in-window HTTP KV readings in the matched cohort were zero despite nonzero engine logs; some other runs had nonzero HTTP values. The reported KV measurements use the engine logs. See [closeout verification](evidence/closeout-20261216.md).
 - [x] Bound teardown in the experimental replica launcher and verify the delayed worker case with a local mock.
+- [x] Locate the extra queue and decode time at the TP=4 throughput plateau from the accepted Iris runs (`tools/export_phase_data.py`).
+- [x] Reproduce the HTTP gauge sampling bias on one RTX 5070 Ti and verify the separate telemetry pool with 512 completed streams. The two short local throughput settings are documented and kept apart from Iris ([follow-up](evidence/rtx-followup/README.md)).
 - [x] Repeat the fresh-clone check on another machine: Aion CPU job `16836271` (Python 3.13.1) passed all 43 tests, 1,885 file checks, plot-data regeneration and the 18-run same-node recheck. See [closeout verification](evidence/closeout-20261216.md).
 
 ## Research follow-ups
 
-- Explain the HTTP KV gauge discrepancy and isolate the scaling and plateau bottlenecks with runtime instrumentation.
-- Search larger scheduler limits for TP=1/2. The reported peak covers TP=4.
-- Validate the updated replica launcher on Iris before measuring a replica comparison.
+- Isolate the Iris scaling and plateau costs with device traces. The request-phase analysis measures the latency effects.
+- Tune TP=1/2 and benchmark replicas against a matched TP run on Iris. Bounded follow-up requests timed out before GPU allocation. The V100 peak covers TP=4; the local one-GPU check does not fill the missing V100 cells.
 
 ## Corrected-version handoff
 

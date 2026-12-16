@@ -18,12 +18,16 @@ class MockServerTests(unittest.IsolatedAsyncioTestCase):
 
         self.web = web
         self.count = 0
+        self.active_streams = 0
+        self.scraped_at_full_load = asyncio.Event()
         app = web.Application()
 
         async def models(_request):
             return web.json_response({"data": [{"id": "bench-model"}]})
 
         async def metrics(_request):
+            if self.active_streams == 2:
+                self.scraped_at_full_load.set()
             return web.Response(text=(
                 f'vllm:inter_token_latency_seconds_bucket{{le="1",model="x"}} {self.count}\n'
                 f'vllm:inter_token_latency_seconds_bucket{{le="+Inf",model="x"}} {self.count}\n'
@@ -39,6 +43,13 @@ class MockServerTests(unittest.IsolatedAsyncioTestCase):
                 return web.Response(status=500, text="fixture failure")
             response = web.StreamResponse(headers={"Content-Type": "text/event-stream"})
             await response.prepare(request)
+            if body["prompt"] in ([1, 2], [3, 4]):
+                # Both streaming connections stay open until the metrics request arrives.
+                self.active_streams += 1
+                try:
+                    await asyncio.wait_for(self.scraped_at_full_load.wait(), timeout=2)
+                finally:
+                    self.active_streams -= 1
             for token in [11, 12]:
                 frame = json.dumps({"choices": [{"token_ids": [token]}]})
                 await response.write(("data: " + frame + "\n\n").encode())
@@ -93,6 +104,7 @@ class MockServerTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(result["output_tokens"], 2)
             self.assertEqual(result["output_tokens_generated"], 4)
             self.assertTrue(result["engine_itl_validated"])
+            self.assertTrue(self.scraped_at_full_load.is_set())
             self.assertEqual(result["weak_baseline_count"], 1)
             self.assertEqual(result["prefix_workload_hash"], digest([digest([1, 2])]))
             self.assertEqual(result["warmup_manifest_hash"], json.loads(warm.read_text())["manifest_hash"])

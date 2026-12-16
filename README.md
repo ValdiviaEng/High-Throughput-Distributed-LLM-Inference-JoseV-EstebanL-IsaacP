@@ -2,7 +2,7 @@
 
 One vLLM model replica is served across 1, 2 or 4 tensor-parallel (TP) GPUs of a single Iris node. A closed-loop streaming client drives it and records throughput, time to first token (TTFT), inter-token latency (ITL), KV-cache occupancy and CPU/GPU resource use. The objective is the highest verified output-token throughput from one model using all four GPUs, plus strong and weak scaling.
 
-> **Status, 2026-12-16:** benchmark executed and reviewed. The team submitted the previous version (commit `25c42d8`). This version corrects and completes the report, slides and speaker notes; no measured value changed. [CHANGES.md](CHANGES.md) lists every change. The [report](report/report.pdf) ([LaTeX source](report/report.tex), 5 pages) and [slides](presentation/slides.pdf) ([beamer source](presentation/slides.tex), 19 slides plus 1 backup) are built by `tools/build-docs.sh`, which also turns [presentation/notes.md](presentation/notes.md) into `slides.pdfpc` (pdfpc and Podium) and [slides.pptx](presentation/slides.pptx) (PowerPoint, one picture per slide, with notes). See [requirements.md](requirements.md).
+> **Status, 2026-12-16:** benchmark executed and reviewed. The team submitted the previous version (commit `25c42d8`). This revision retains the Iris results and adds a request-phase analysis and a [short RTX follow-up](evidence/rtx-followup/README.md). [CHANGES.md](CHANGES.md) lists the corrections. The [report](report/report.pdf) (5 pages) and [slides](presentation/slides.pdf) (19 slides plus 1 backup) are built by `tools/build-docs.sh`, which also exports the [speaker notes](presentation/notes.md) to pdfpc and [PowerPoint](presentation/slides.pptx). See [requirements.md](requirements.md).
 
 ## Results
 
@@ -19,6 +19,8 @@ Pythia 1.4B, FP16, 512 input and 128 output tokens, one pinned node (`iris-184`,
 | | Output tokens/s | 560 | 1,105 | 2,216 |
 
 **Peak throughput, TP=4:** 5,170 output tokens/s, 40.4 requests/s (5,159–5,183 tokens/s over three repeats) with `max_num_seqs=384`, `max_num_batched_tokens=8192`, C=384, N=2,048; steady-state 5,544 tokens/s; TTFT p95 2,796 ms. `max_num_seqs=256` with 16,384 batched tokens reached 5,142 tokens/s at TTFT p95 1,759 ms. This peak uses larger scheduler limits than the matched cohort and is not a speedup over TP=1; TP=1 and TP=2 were not searched at larger limits (the TP=1 KV pool holds about 89 sequences of 640 tokens).
+
+**Plateau:** with the 8,192-token limit fixed, raising C from 256 to 384 added 0.9% throughput. Mean engine queue time rose from 0.74 to 1.15 s and decode time from 5.24 to 7.38 s (medians of run means). Prefill stayed near 0.13 s. This locates the extra request time; it does not separate kernel, communication and host costs.
 
 ## What was built
 
@@ -105,7 +107,7 @@ Inspect `audit.json` before using `accepted.csv`, `strong-pairs.json`, `weak-pai
 - **Throughput** is output tokens divided by the client's window from the first request sent to the last terminal event; startup and warmup are excluded. **Steady-state throughput** covers the window from when the first C streams have all produced a token until the last request is sent, so ramp-up and drain are excluded; chunk timing makes it approximate to one stream chunk.
 - **TTFT** is client-observed, send to first streamed token event. Stream chunks can hold several tokens.
 - **ITL** is the client-observed gap between consecutive streamed events of one request, pooled per run (`python tools/client_itl.py RUNS_DIR`). It is a per-token interval only when every event carries one token (true in all accepted final runs); it includes API-server and client-loop delay. The engine histogram gives only bucket **upper bounds** (first bucket 10 ms) and its count must equal `N × (output_tokens − 1)`; it is kept as a cross-check.
-- **KV** is the mean of fully in-window, UTC-aligned engine-log snapshots, nominally every five seconds, rounded to 0.1%; not time-weighted and not total VRAM. Pool capacities differ with TP. The HTTP gauge was zero in all 18 matched runs despite nonzero engine logs; some other runs had nonzero HTTP readings ([audit](evidence/closeout-20261216.md)).
+- **KV** in the Iris study uses fully in-window engine-log snapshots, nominally every five seconds, rounded to 0.1%; it is not time-weighted or total VRAM. The HTTP gauge read zero in all 18 matched runs. A [paired RTX check](evidence/rtx-followup/README.md) reproduced the bias: the shared load pool gave 16 zeros, while a separate connection saw nonzero KV use in 90 of 97 scrapes. The client now uses a separate pool for metrics.
 - **CPU and memory** are task-cgroup samples; **GPU utilization and memory** are per-UUID samples.
 - **Strong speedup** is `T(TP=1) / T(TP=P)` for identical work; efficiency is speedup / P. **Weak serving efficiency** is `T1 / TP` with concurrency and request count both scaled by P; it is a different comparison from strong scaling.
 
@@ -113,7 +115,7 @@ Inspect `audit.json` before using `accepted.csv`, `strong-pairs.json`, `weak-pai
 
 - One node type (V100-SXM2-16GB), one 1.4B model, fixed-length synthetic prompts, a closed-loop client on the same node; cells last about one to two minutes with three repeats.
 - The matched cohort used one scheduler setting (`max_num_seqs=64`, 4,096 batched tokens). The peak search was run for TP=4 only.
-- Causes of sub-linear scaling and of the plateau near 5,100–5,200 tokens/s were not isolated; no profiling of communication, kernels or host scheduling was done.
+- Request-phase timings locate the latency increase at the plateau. No device trace isolated communication, kernel or host costs. On a separate RTX 5070 Ti, two short TP=1 runs found +1.2% throughput and +26% TTFT p95 when both concurrency and the batch-token limit increased. The RTX points are excluded from Iris scaling comparisons.
 - KV values are sparse log snapshots. Client ITL includes API-server and client-loop delay; the engine histogram is too coarse at low load.
 - The launcher derives its port from the Slurm job ID with no fallback. One attempt failed on a port clash before starting the server and was repeated (see evidence).
 - The two-replica implementation (`slurm/serve-replicas.sh`, `llm_bench/replica_*.py`) passed a routing smoke but failed a later cleanup gate. The updated launcher waits for process-group shutdown and passes a local regression check. It still needs an Iris smoke before a measured replica comparison. Batching beyond the peak search and prefix caching were not evaluated.

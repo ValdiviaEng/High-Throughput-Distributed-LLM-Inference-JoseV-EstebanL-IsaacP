@@ -14,6 +14,7 @@ Reviewed measurement data and analysis for every result in the report. A run is 
 | `tp4-n1024-cross-node/` | TP=4, C=32/64, N=1,024 | 6 | iris-184 |
 | `cross-node-tp1-tp2-tp4-n1024/` | Analysis only: pairs the two rows above. **Cross-node cross-check, not the headline** | – | – |
 | `baseline-replacement-tp1-tp2/` | Earlier placement-instrumented TP=1/2 baseline, C=1–16, N=256/512 | 27 | iris-183 |
+| `rtx-followup/` | Separate one-GPU check: two throughput settings, paired KV diagnosis and telemetry-fix verification | 4 completed | RTX 5070 Ti / WSL2 |
 
 `final-benchmark/results-tables.md` holds the tables generated from these analyses. `final-benchmark/client-itl/` holds client-side inter-token latency per run (JSON) and per cohort (`client-itl-tables.md`), computed from the raw request records by `tools/client_itl.py`; the numbers for the Phase 1 sweep agree with the team's review of the original campaign. `final-benchmark/release-main.sha256` and `release-extra.sha256` list the files of the two staged releases used on Iris; every listed file is byte-identical to commit `c9c7eed` of this repository. The extra release adds only two peak-search configurations.
 
