@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ReplicaLauncherTests(unittest.TestCase):
-    def test_partial_startup_stops_first_server(self):
+    def test_partial_startup_waits_for_first_server_and_its_worker(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             fake = root / "bin"
@@ -38,6 +38,8 @@ class ReplicaLauncherTests(unittest.TestCase):
                     "#!/bin/bash\n"
                     "printf '%s\\n' \"$$\" >> \"$REPLICA_TEST_PID_FILE\"\n"
                     "if [[ \"$CUDA_VISIBLE_DEVICES\" == 1 ]]; then sleep 0.2; exit 23; fi\n"
+                    # Model a worker that outlives its server during teardown.
+                    "(trap '' TERM; exec sleep 2) &\n"
                     "trap 'exit 0' TERM\n"
                     "while :; do sleep 0.1; done\n"
                 ),
@@ -52,6 +54,7 @@ class ReplicaLauncherTests(unittest.TestCase):
                        CONCURRENCY="2", REQUESTS="2", REPEAT="1", SCOPE="pilot",
                        SLURM_JOB_ID="9876543", REPLICA_TEST_PID_FILE=str(pid_file),
                        CUDA_VISIBLE_DEVICES="0,1")
+            env.pop("BASH_FUNC_module%%", None)
             result = subprocess.run(["bash", "slurm/serve-replicas.sh"], cwd=ROOT, env=env,
                                     capture_output=True, text=True, timeout=15)
             self.assertNotEqual(result.returncode, 0)

@@ -11,12 +11,16 @@ import sys
 import tomllib
 from llm_bench.launch_config import launch_options
 with open("configs/experiment.toml", "rb") as f:
-    m = tomllib.load(f)["model"]
+    config = tomllib.load(f)
+m = config["model"]
 m["path"] = os.environ.get("MODEL_DIR") or m["path"]
-print(*launch_options(m, sys.argv[1]))
+drain_timeout = config["telemetry"]["drain_timeout_seconds"]
+if type(drain_timeout) is not int or drain_timeout < 1:
+    raise ValueError("drain timeout must be a positive integer")
+print(*launch_options(m, sys.argv[1]), drain_timeout)
 PY
 )
-read -r max_batched_tokens prefix_flag max_seqs <<< "$options"
+read -r max_batched_tokens prefix_flag max_seqs drain_timeout <<< "$options"
 
 run="$RUN_PARENT/job-${SLURM_JOB_ID}-replicas2-c${CONCURRENCY}-r${REPEAT}"
 mkdir "$run"
@@ -66,26 +70,46 @@ finally:
 PY
 
 servers=()
+replica_running() {
+  kill -0 -- "-$1" 2>/dev/null || kill -0 "$1" 2>/dev/null
+}
+
 cleanup() {
-  local status=$? server remaining=0
+  local status=$? server deadline forced=no remaining=0
   trap - EXIT
-  for server in "${servers[@]}"; do kill -TERM -- "-$server" 2>/dev/null || true; done
-  for server in "${servers[@]}"; do wait "$server" 2>/dev/null || true; done
+  deadline=$((SECONDS + drain_timeout))
+  for server in "${servers[@]}"; do
+    kill -TERM "$server" 2>/dev/null || kill -TERM -- "-$server" 2>/dev/null || true
+  done
+  for server in "${servers[@]}"; do
+    while replica_running "$server" && (( SECONDS < deadline )); do sleep 0.2; done
+    if replica_running "$server"; then
+      forced=yes
+      kill -KILL -- "-$server" 2>/dev/null || kill -KILL "$server" 2>/dev/null || true
+    fi
+  done
+  deadline=$((SECONDS + 5))
   {
     for server in "${servers[@]}"; do
-      if kill -0 -- "-$server" 2>/dev/null; then
+      while replica_running "$server" && (( SECONDS < deadline )); do sleep 0.2; done
+      if replica_running "$server"; then
         printf 'process_group_%s=present\n' "$server"
         remaining=1
       else
+        wait "$server" 2>/dev/null || true
         printf 'process_group_%s=absent\n' "$server"
       fi
     done
-  } > "$run/post-cleanup-groups.txt"
+  } > "$run/post-cleanup-groups.txt" || status=1
   ps -eo pid,ppid,pgid,args > "$run/post-cleanup-processes.txt" || remaining=1
-  nvidia-smi --query-compute-apps=pid,gpu_uuid --format=csv,noheader \
+  timeout 5 nvidia-smi --query-compute-apps=pid,gpu_uuid --format=csv,noheader \
     > "$run/post-cleanup-gpu-processes.csv" || remaining=1
   if (( remaining )); then
     echo "Cleanup evidence incomplete or a server process group remains" >&2
+    status=1
+  fi
+  if [[ "$forced" == yes ]]; then
+    echo "A replica did not shut down normally" >&2
     status=1
   fi
   exit "$status"
